@@ -1,0 +1,8 @@
+services:
+  viettimeline:
+    build: .
+    image: viettimeline
+    # Đổi cổng: PORT=3000 docker compose up -d
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped

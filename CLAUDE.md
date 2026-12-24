@@ -21,4 +21,5 @@ POC lịch sử Việt Nam cho học sinh lớp 1–12: dòng thời gian 33 m�
 - Hai mức hình, người chơi chọn ở màn tóm tắt (`src/world/quality.ts`): **Nhẹ** (không bóng đổ, bớt người và cây) và **Đẹp**. Mức Đẹp tự làm mịn mọi hình khối sau khi cảnh dựng xong (`refine.ts`) và trồng cỏ, nên cảnh cứ dựng bằng `kit` như thường. Trong `kit` không được đổi số lần gọi `kit.rand()` theo mức hình, nếu không đồ vật sẽ nằm khác chỗ.
 - Xem riêng một cảnh: `?canh=<id>&poster=1` hoặc `&cao-trao=1`.
 - `npm run dev -- --port 5199` rồi: `npm run chup-canh` chụp lại ảnh thẻ sau khi sửa cảnh, `npm run e2e` kiểm tra giao diện, `npm run e2e -- --canh` chơi thử các cảnh đơn, `npm run truyen` chơi thử truyện nhiều hồi (`-- --phim` để chụp từng bước).
+- Đóng gói: `docker compose up -d --build` rồi mở http://localhost:8080 (đổi cổng bằng biến `PORT`). Build bằng Node, phục vụ file tĩnh bằng Nginx (`docker/nginx.conf`). `.dockerignore` chỉ cho vào những gì cần để build; thêm file cấu hình mới ở gốc thì phải khai ở đó và trong `Dockerfile`.
 - `npm run phieu-duyet` tạo lại phiếu cho giáo viên sau khi sửa nội dung.
