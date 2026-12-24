@@ -1,7 +1,7 @@
 // Chơi thử truyện nhiều hồi như học sinh: làm sai một lần, rồi làm đúng. Cần `npm run dev -- --port 5199`.
 //   npm run truyen                 mọi hồi, bỏ qua phim
 //   npm run truyen -- --phim       xem hết phim, chụp từng bước vào tests/screenshots/truyen
-//   thêm --hoi=2 để chạy một phần; --may=dien-thoai để thử màn hình điện thoại
+//   thêm --hoi=2 để chạy một phần; --may=dien-thoai để thử màn hình điện thoại; --hinh=nhe|dep chọn mức hình
 import { mkdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
@@ -23,6 +23,7 @@ const say = (ok, name, extra = '') => {
 
 async function start() {
   const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 720 } })
+  if (arg('hinh')) await ctx.addInitScript((q) => localStorage.setItem('viettimeline-hinh', q), arg('hinh'))
   const page = await ctx.newPage()
   page.on('pageerror', (e) => say(false, 'lỗi trang', e.message))
   page.on('console', (m) => m.type() === 'error' && say(false, 'lỗi console', m.text()))

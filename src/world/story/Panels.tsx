@@ -17,7 +17,7 @@ const mixed = <T,>(a: T[]) => a.map((x, i) => ({ x, i })).sort((p, q) => ((p.i *
 export function Panel(p: Props<AnyPanel>) {
   const { panel } = p
   return (
-    <section aria-label={panel.title} className="hien max-h-full w-full max-w-3xl overflow-y-auto rounded-lg border border-white/15 bg-dem/92 p-4 md:p-6">
+    <section aria-label={panel.title} className="khung hien max-h-full w-full max-w-3xl overflow-y-auto rounded-lg border border-white/15 bg-dem/92 p-4 md:p-6">
       <h3 className="font-serif text-2xl leading-snug font-semibold md:text-3xl">{panel.title}</h3>
       {panel.kind === 'order' && <Order {...p} panel={panel} />}
       {panel.kind === 'sort' && <Sort {...p} panel={panel} />}
@@ -120,7 +120,7 @@ function Sort({ panel, onDone }: Props<SortPanel>) {
             onClick={() => drop(col)}
             className={`flex min-h-32 flex-col gap-1.5 rounded-lg border border-dashed p-3 text-left transition-colors ${held === null ? 'border-white/25' : 'border-[#f0c987] hover:bg-white/10'}`}
           >
-            <span className="font-serif text-xl font-semibold text-[#f0c987]">{c}</span>
+            <span className="font-serif text-xl font-semibold ten-nguoi text-[#f0c987]">{c}</span>
             {placed
               .filter((i) => panel.items[i]!.col === col)
               .map((i) => (
@@ -167,7 +167,7 @@ function Card({ panel, onDone }: Props<CardPanel>) {
     <>
       <p className="mt-3 max-w-[60ch] font-serif text-xl leading-relaxed">{panel.text}</p>
       {panel.source && <p className="mt-2 text-sm text-white/75">{panel.source}</p>}
-      {panel.question && <p className="mt-4 max-w-[60ch] text-lg text-[#f0c987]">{panel.question}</p>}
+      {panel.question && <p className="mt-4 max-w-[60ch] text-lg ten-nguoi text-[#f0c987]">{panel.question}</p>}
       <Foot done onDone={onDone} note="" />
     </>
   )

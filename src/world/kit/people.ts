@@ -245,7 +245,19 @@ function figure(kit: Kit, look: Look, pose: Pose, lo: boolean): Fig {
   return { root, body, head, arms, armPose, legs, bag, cap, item: held }
 }
 
+function blob(kit: Kit, g: THREE.Group) {
+  if (kit.quality !== 'nhe' && !kit.spec.style) return g
+  const m = new THREE.Mesh(new THREE.CircleGeometry(0.42, 14).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#000000', transparent: true, opacity: 0.28, depthWrite: false }))
+  m.position.y = kit.spec.style ? 0.1 : 0.05
+  g.add(m)
+  return g
+}
+
 export function person(kit: Kit, x: number, z: number, look: Look = {}, o: PersonOpts = {}): THREE.Group {
+  return blob(kit, makePerson(kit, x, z, look, o))
+}
+
+function makePerson(kit: Kit, x: number, z: number, look: Look, o: PersonOpts): THREE.Group {
   const pose = o.pose ?? 'stand'
   const f = figure(kit, look, pose, false)
   const gear = (n: THREE.Group | null) => {
@@ -346,6 +358,7 @@ export function crowd(kit: Kit, area: Area, n: number, look: Look = {}, o: Crowd
       m.castShadow = true
       m.receiveShadow = true
       m.frustumCulled = false
+      m.userData.net = 'dan'
       g.add(m)
       return m
     }
@@ -357,7 +370,10 @@ export function crowd(kit: Kit, area: Area, n: number, look: Look = {}, o: Crowd
       body.setColorAt(i, c)
       legs.forEach((l) => l.mesh.setColorAt(i, c))
     })
-    return { men: k.men, body, legs }
+    // Mức nhẹ: đám đông thưa đi một nửa. Lọc sau khi đã rút số ngẫu nhiên để cảnh không đổi chỗ.
+    const shown = kit.quality === 'nhe' && total > 24 ? k.men.filter((_, i) => i % 2 === 0) : k.men
+    for (const m of [body, ...legs.map((l) => l.mesh)]) m.count = shown.length
+    return { men: shown, body, legs }
   })
 
   let gone = 0
@@ -397,9 +413,11 @@ export function crowd(kit: Kit, area: Area, n: number, look: Look = {}, o: Crowd
     }
   }
   update(0)
+  let odd = false
   kit.onTick((t, dt) => {
     if (march) gone += Math.hypot(march[0], march[1]) * dt
-    if (g.visible) update(t)
+    odd = !odd
+    if (g.visible && (odd || kit.quality !== 'nhe')) update(t)
   })
   /** Đổi vận tốc hành quân, null để dừng lại tại chỗ. */
   g.userData.setMarch = (v: XZ | null) => {

@@ -15,10 +15,10 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k
 
 const EM: Look = { top: '#C9A26A', bottom: '#4A3B30', hat: 'none', child: true }
 const ME: Look = { top: '#7D6652', bottom: '#2F2A26', hat: 'turban' }
-const BA: Look = { top: '#5E4636', bottom: '#2F2A26', hat: 'turban' }
+const BA: Look = { old: 'ba', top: '#5E4636', bottom: '#2F2A26', hat: 'turban' }
 const LUC: Look = { top: '#8E5A3A', bottom: '#3E342C', hat: 'none' }
 const DO: Look = { top: '#5C6B45', bottom: '#3E342C', hat: 'turban' }
-const TRUONG_LANG: Look = { top: '#4C5A63', bottom: '#EDE3CF', hat: 'turban', robe: true, hold: 'staff' }
+const TRUONG_LANG: Look = { old: 'ong', top: '#4C5A63', bottom: '#EDE3CF', hat: 'turban', robe: true, hold: 'staff' }
 const LINH: Look = { top: '#A62C2B', bottom: '#4A3B30', hat: 'turban', hold: 'spear' }
 const LINH_TAY_KHONG: Look = { ...LINH, hold: 'none' }
 const DAN: Look = { top: '#8A6B4A', bottom: '#4A3B30', hat: 'non' }
@@ -199,7 +199,7 @@ const lang1: Chapter = {
     ],
     map: { here: 'bach-dang', caption: 'Đường quân Nguyên kéo vào', routes: [[[106.76, 21.9], [106.55, 21.5], [106.34, 21.2]], [[106.24, 21.12], [106.05, 21.1], [105.93, 21.06]], [[108.1, 21.1], [107.62, 20.83], [107.12, 20.68], [106.9, 20.8]]] },
   },
-  world: { time: 'dawn', weather: 'mist', ground: 'grass', spawn: [0, 30], bounds: 43, terrain: { water: true, shape: villageGround } },
+  world: { style: 'dong-ho', time: 'dawn', weather: 'mist', ground: 'grass', spawn: [0, 30], bounds: 43, terrain: { water: true, shape: villageGround } },
   player: EM,
   people: [
     { id: 'truong-lang', name: 'Ông trưởng làng', at: [-2, 21], look: TRUONG_LANG },

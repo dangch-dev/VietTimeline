@@ -5,6 +5,7 @@ import * as buildings from './kit/buildings'
 import * as nature from './kit/nature'
 import { dress } from './models'
 import * as people from './kit/people'
+import type { Quality } from './quality'
 import type { Look, WorldSpec, XZ } from './types'
 
 export const WATER_Y = -0.6
@@ -62,6 +63,7 @@ export class Kit {
   constructor(
     readonly spec: WorldSpec,
     readonly theme: EraTheme,
+    readonly quality: Quality = 'dep',
   ) {}
 
   /** Số ngẫu nhiên cố định 0–1, để mỗi lần vào cảnh đều giống nhau. */
@@ -90,7 +92,7 @@ export class Kit {
     const key = `${color}|${opts.emissive ?? ''}|${opts.opacity ?? 1}`
     let m = this.mats.get(key)
     if (!m) {
-      m = new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.9, side: THREE.DoubleSide })
+      m = new THREE.MeshStandardMaterial({ color, flatShading: this.quality === 'nhe', roughness: 0.9, side: THREE.DoubleSide })
       if (opts.emissive) {
         m.emissive.set(opts.emissive)
         m.emissiveIntensity = 1.6

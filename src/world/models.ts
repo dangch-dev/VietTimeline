@@ -26,6 +26,9 @@ export function loadModels(): Promise<void> {
           o.receiveShadow = true
           // Dùng chung cho mọi cảnh nên không được giải phóng khi rời cảnh.
           o.geometry.dispose = () => {}
+          o.geometry.userData.shared = true
+          // Nhà, cổng, tháp đã có pháp tuyến đúng từ Blender; mái nhiều lớp mà bo cong thì cắt vào nhau.
+          if (/^(house|gate|tower)/.test(n)) o.geometry.userData.min = true
         })
         ready.set(n, g)
       } catch (e) {

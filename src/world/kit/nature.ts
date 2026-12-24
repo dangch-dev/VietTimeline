@@ -218,6 +218,7 @@ export function forest(kit: Kit, kind: TreeKind, area: Area, n: number, o: { s?:
     })
     m.castShadow = true
     m.receiveShadow = true
+    if (kit.quality === 'nhe') m.count = Math.ceil(list.length * 0.6)
     g.add(m)
   })
   return g
@@ -286,6 +287,7 @@ export function karst(kit: Kit, x: number, z: number, o: { s?: number } = {}): T
   }
   const g = new THREE.Group()
   const m = solid(kit, merge(out))
+  m.geometry.userData.blend = true
   m.scale.setScalar(s)
   g.add(m)
   kit.block(x, z, 7 * s)
@@ -336,6 +338,7 @@ export function range(kit: Kit, o: RangeOpts): THREE.Group {
       col.setXYZ(i, c.r, c.g, c.b)
     }
     const m = solid(kit, flat, false)
+    m.geometry.userData = { blend: true, far: true }
     m.receiveShadow = false
     m.position.z = -l * 26
     g.add(m)
@@ -400,7 +403,14 @@ export function field(kit: Kit, x: number, z: number, w: number, d: number): THR
   if (!parts.length) return g
   g.add(solid(kit, merge(parts), false))
   const blades = Array.from({ length: 6 }, (_, i) => leaf(0.3, 0.075, 0.78, 0.22, 2).rotateY(i * 1.05))
+  // Mức nhẹ: một nửa số khóm, mỗi khóm to hơn.
+  if (kit.quality === 'nhe') {
+    const half = tufts.filter((_, i) => i % 2 === 0)
+    for (const t of half) t.m.scale(new THREE.Vector3(1.35, 1, 1.35))
+    tufts.splice(0, tufts.length, ...half)
+  }
   const rice = new THREE.InstancedMesh(paint(merge(blades), '#ffffff', 0.4), vertexMat(kit), tufts.length)
+  rice.userData.net = 'san'
   tufts.forEach((t, i) => {
     rice.setMatrixAt(i, t.m)
     rice.setColorAt(i, t.c)
@@ -424,7 +434,9 @@ export function path(kit: Kit, points: XZ[], width: number, color = '#b59d76'): 
     const a = at[Math.max(0, i - 1)]!, b = at[Math.min(n, i + 1)]!
     const l = Math.hypot(b.x - a.x, b.z - a.z) || 1
     const px = -(b.z - a.z) / l, pz = (b.x - a.x) / l
-    const e0 = (kit.rand() - 0.5) * 0.35, e1 = (kit.rand() - 0.5) * 0.35
+    // Mức Đẹp: mép đường uốn nhẹ thay vì răng cưa.
+    const rough = kit.quality === 'dep' ? 0.1 : 0.35
+    const e0 = (kit.rand() - 0.5) * rough, e1 = (kit.rand() - 0.5) * rough
     for (let k = 0; k <= across; k++) {
       const off = (k / across - 0.5) * width + (k === 0 ? e0 : k === across ? e1 : 0)
       const x = p.x + px * off, z = p.z + pz * off
@@ -444,6 +456,9 @@ export function path(kit: Kit, points: XZ[], width: number, color = '#b59d76'): 
     const c = jitter(color, kit.rand(), 0.045)
     for (let k = 0; k < 3; k++) col.setXYZ(i + k, c.r, c.g, c.b)
   }
-  g.add(solid(kit, flat, false))
+  flat.userData = { blend: true, far: true }
+  const road = solid(kit, flat, false)
+  road.userData.net = 'san'
+  g.add(road)
   return g
 }

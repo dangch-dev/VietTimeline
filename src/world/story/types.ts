@@ -161,7 +161,7 @@ export interface Chapter {
   title: string
   when: string
   brief: ChapterBrief
-  world: Pick<WorldSpec, 'time' | 'timeTo' | 'weather' | 'ground' | 'terrain' | 'spawn' | 'bounds'>
+  world: Pick<WorldSpec, 'style' | 'time' | 'timeTo' | 'weather' | 'ground' | 'terrain' | 'spawn' | 'bounds'>
   yaw?: number
   player: Look
   people: Person[]

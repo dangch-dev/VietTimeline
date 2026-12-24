@@ -1,7 +1,10 @@
 import * as THREE from 'three'
 import type { EraTheme } from '../content/themes'
-import { buildEnvironment } from './environment'
+import { DongHo } from './dongho'
+import { buildEnvironment, growGrass } from './environment'
 import { Kit } from './kit'
+import { getQuality, markSlow, type Quality } from './quality'
+import { polish, version, type Polished } from './refine'
 import type { Npc, WorldAnimation, WorldSpec } from './types'
 
 export type Phase = 'intro' | 'walk' | 'talk' | 'finale' | 'end'
@@ -37,6 +40,14 @@ export class WorldEngine {
   protected npcs = new Map<string, { spec: Npc; body: THREE.Group; mark: THREE.Group }>()
   protected beam: THREE.Mesh
   protected level = 0
+  private slow = 0
+  readonly quality: Quality
+  /** Các bậc giảm độ nét khi máy chậm. */
+  private ratios: number[]
+  private polished: Polished[] = []
+  private grass: ((t: number) => void) | null = null
+  /** Lối vẽ Đông Hồ, nếu cảnh có chọn. */
+  protected print: DongHo | null = null
   protected counted = 0
   protected since = 0
   protected keys = new Set<string>()
@@ -63,16 +74,20 @@ export class WorldEngine {
     theme: EraTheme,
     protected opts: Options,
   ) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6))
-    this.renderer.shadowMap.enabled = true
+    const q = (this.quality = opts.still ? 'dep' : getQuality())
+    this.ratios = (q === 'dep' ? [opts.still ? 2 : 1.75, 1.25, 1, 0.8] : [1.25, 1, 0.75]).map((r) => Math.min(devicePixelRatio, r)).filter((r, i, a) => r !== a[i - 1])
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: q === 'dep' || devicePixelRatio < 1.5, powerPreference: 'high-performance' })
+    this.renderer.setPixelRatio(this.ratios[0]!)
+    this.renderer.shadowMap.enabled = q === 'dep' && !spec.style
     this.renderer.shadowMap.type = THREE.PCFShadowMap
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 1.05
 
-    this.kit = new Kit(spec, theme)
+    if (spec.style === 'dong-ho') this.print = new DongHo(this.renderer, spec, q)
+
+    this.kit = new Kit(spec, theme, q)
     this.scene.add(this.kit.root)
-    this.env = buildEnvironment(this.scene, spec, theme, this.kit)
+    this.env = buildEnvironment(this.scene, spec, theme, this.kit, this.renderer)
     this.anim = spec.build(this.kit, THREE) ?? undefined
 
     for (const n of spec.npcs) {
@@ -98,6 +113,12 @@ export class WorldEngine {
       shaft,
       new THREE.MeshBasicMaterial({ color: '#ffd77a', vertexColors: true, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }),
     )
+    if (this.print) {
+      // Pha cộng sẽ chìm trên nền giấy, nên cột chỉ đường là một dải son mảnh.
+      shaft.deleteAttribute('color')
+      shaft.scale(0.14, 0.42, 0.14)
+      this.beam.material = new THREE.MeshBasicMaterial({ color: '#d0261f', transparent: true, opacity: 0.5, depthWrite: false })
+    }
     this.scene.add(this.beam)
 
     this.bindInput()
@@ -110,12 +131,22 @@ export class WorldEngine {
       for (const n of this.npcs.values()) n.mark.visible = false
       this.beam.visible = false
     } else if (calm()) this.setPhase('walk')
+    if (new.target === WorldEngine) this.finish()
     this.raf = requestAnimationFrame(this.loop)
+  }
+
+  /** Mức Đẹp: làm mịn hình khối và trồng cỏ, gọi khi cảnh đã có đủ đồ vật. */
+  protected finish() {
+    if (this.quality === 'dep') {
+      this.polished = polish(this.scene)
+      this.grass = growGrass(this.scene, this.spec, this.kit, this.renderer)
+    }
+    this.print?.paint(this.scene)
   }
 
   /** Máy yếu: giảm độ nét, rồi tắt bóng đổ, để đi lại vẫn mượt. */
   protected adapt() {
-    if (this.opts.still || this.level > 1) return
+    if (this.opts.still || this.level > this.ratios.length - 1) return
     this.counted++
     const now = performance.now()
     if (now - this.since < 2500) return
@@ -123,9 +154,14 @@ export class WorldEngine {
     const measured = this.since > 0 && now - this.since < 4000
     this.since = now
     this.counted = 0
-    if (!measured || fps >= 28) return
-    if (this.level === 0) this.renderer.setPixelRatio(Math.min(devicePixelRatio, 0.85))
-    else {
+    // Chậm hai lần liền mới hạ, để không nhầm với lúc cảnh vừa mở.
+    this.slow = measured && fps < 28 ? this.slow + 1 : 0
+    if (this.slow < 2) return
+    this.slow = 0
+    const next = this.ratios[this.level + 1]
+    if (next) this.renderer.setPixelRatio(next)
+    else if (this.quality === 'dep') {
+      markSlow()
       this.renderer.shadowMap.autoUpdate = false
       this.scene.traverse((o) => {
         if (o instanceof THREE.Light && 'castShadow' in o) o.castShadow = false
@@ -289,6 +325,7 @@ export class WorldEngine {
     // Màn dọc cần góc rộng hơn để không mất cảnh.
     this.camera.fov = w < h ? 68 : 52
     this.camera.updateProjectionMatrix()
+    this.print?.resize()
   }
 
   protected move(dt: number) {
@@ -394,6 +431,9 @@ export class WorldEngine {
     const dt = Math.min(0.05, (now - (this.last || now)) / 1000)
     this.last = now
     if (this.paused) return
+    // Cờ, buồm tự uốn mỗi khung hình thì trả lại hình cũ để còn cử động.
+    if (this.frames % 30 === 0) for (const p of this.polished) if (p.mesh.geometry !== p.old && version(p.old) !== p.seen) p.mesh.geometry = p.old
+    this.grass?.(this.t)
     this.t += dt
     this.phaseT += dt
     this.frame(dt)
@@ -433,7 +473,12 @@ export class WorldEngine {
     this.adapt()
     this.updateCamera(dt)
     this.env(this.t, dt, cinematic ? this.look : this.player.position)
-    this.renderer.render(this.scene, this.camera)
+    this.draw()
+  }
+
+  protected draw() {
+    if (this.print) this.print.render(this.scene, this.camera, this.t)
+    else this.renderer.render(this.scene, this.camera)
   }
 
   protected updateNear() {
@@ -513,6 +558,7 @@ export class WorldEngine {
       const mats = m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : []
       mats.forEach((x) => x.dispose())
     })
+    this.print?.dispose()
     this.renderer.dispose()
   }
 }

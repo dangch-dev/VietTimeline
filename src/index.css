@@ -87,3 +87,57 @@
   to { transform: scale(1); opacity: 1; }
 }
 .vong-nhip { animation: vong-nhip 1.2s linear both; }
+
+/*
+ * Hồi vẽ lối Đông Hồ (world.style = 'dong-ho'): đảo nền tối chữ trắng thành giấy điệp chữ mực,
+ * khung và nút viền nét khắc.
+ */
+.tranh {
+  --color-dem: #f6e8c6;
+  --color-white: #231a17;
+  --color-giay: #f8edd0;
+  --color-nhan: #c43720;
+  --color-chu: #a92c18;
+  --color-toc: rgb(35 26 23 / 0.35);
+  --to-giay: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .36 0 0 0 0 .18 .5 0 0 0 -.13'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.tranh .khung,
+.tranh .nut {
+  border-color: transparent;
+  background: none;
+  isolation: isolate;
+}
+.tranh .khung:not(.absolute),
+.tranh .nut { position: relative; }
+.tranh .khung::before,
+.tranh .nut::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid #231a17;
+  border-radius: 5px;
+  background: var(--to-giay) #f8edd0;
+  filter: url(#net-khac);
+}
+.tranh .khung::before { border-width: 4px; box-shadow: inset 0 0 0 3px #f8edd0, inset 0 0 0 4.5px #c43720; }
+.tranh .khung { padding: 1.5rem; }
+/* Bảng cuộn được thì khung phải nằm yên theo hộp, không trôi theo chữ. */
+.tranh .khung.overflow-y-auto { background: var(--to-giay) #f8edd0; border: 4px solid #231a17; }
+.tranh .khung.overflow-y-auto::before { display: none; }
+.tranh .nut { font-weight: 600; }
+.tranh .nut:hover::before { background: #f5cf73; }
+.tranh .nut.bg-nhan { color: #fff6df; }
+.tranh .nut.bg-nhan::before { background: #c43720; }
+.tranh .nut.bg-nhan:hover::before { background: #a42a16; }
+.tranh .nut:has(:checked) { color: #fff6df; }
+.tranh .nut:has(:checked)::before { background: #2f5f7d; }
+.tranh :focus-visible { outline-color: #231a17; }
+.tranh .ten-nguoi { color: #a92c18; }
+.tranh .dai-chu {
+  width: fit-content;
+  padding: 0.15em 0.7em;
+  border-radius: 3px;
+  background: #f8edd0;
+  text-shadow: none;
+}

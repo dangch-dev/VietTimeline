@@ -119,6 +119,7 @@ export class StoryEngine extends WorldEngine {
     this.scene.add(this.load, this.pole)
 
     chapter.ready?.(stage, THREE)
+    this.finish()
     this.ready = true
     this.state.phase = 'talk'
     if (o.photo) {
@@ -681,7 +682,7 @@ export class StoryEngine extends WorldEngine {
     this.updateCamera(dt)
     this.flyBird(dt)
     this.env(this.t, dt, this.state.phase === 'walk' ? this.player.position : this.look)
-    this.renderer.render(this.scene, this.camera)
+    this.draw()
   }
 
   private strollers(dt: number) {

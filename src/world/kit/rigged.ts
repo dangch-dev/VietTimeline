@@ -40,10 +40,12 @@ export function riggedPerson(kit: Kit, look: Look, o: PersonOpts, gear: Gear): T
     Giay: '#4a382b',
     Mat: '#1d1714',
   }
-  const smooth = (name: string) => {
-    const key = `nguoi|${colors[name] ?? '#888888'}`
+  const old = kit.spec.style === 'dong-ho' ? look.old : undefined
+  const smooth = (part: string) => {
+    const name = !old ? part : part === 'Da' ? (old === 'ong' ? 'DaOng' : 'DaBa') : part === 'Toc' ? 'TocBac' : part
+    const key = `nguoi|${name}|${colors[name] ?? '#888888'}`
     let m = kit.root.userData[key] as THREE.MeshStandardMaterial | undefined
-    if (!m) kit.root.userData[key] = m = new THREE.MeshStandardMaterial({ color: colors[name] ?? '#888888', roughness: 0.85, side: THREE.DoubleSide })
+    if (!m) kit.root.userData[key] = m = new THREE.MeshStandardMaterial({ name, color: colors[name] ?? '#888888', roughness: 0.85, side: THREE.DoubleSide })
     return m
   }
   const bones: Record<string, THREE.Object3D> = {}
@@ -54,6 +56,8 @@ export function riggedPerson(kit: Kit, look: Look, o: PersonOpts, gear: Gear): T
       n.frustumCulled = false
     }
   })
+  // Tranh Đông Hồ vẽ mắt thẳng lên mặt.
+  if (kit.spec.style === 'dong-ho') fig.traverse((n) => n instanceof THREE.Mesh && n.material === smooth('Mat') && (n.visible = false))
   // Từ 1945: sơ mi, áo dài, không còn cổ chéo, thắt lưng vải và vạt áo.
   const today = kit.theme === themes['hien-dai']
   if (today) fig.traverse((n) => n instanceof THREE.Mesh && n.material === smooth('Vien') && (n.visible = false))

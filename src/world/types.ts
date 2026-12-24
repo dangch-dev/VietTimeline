@@ -5,6 +5,8 @@ import type { Kit } from './kit'
 export type XZ = [x: number, z: number]
 
 export interface Look {
+  /** Người già: tóc bạc; 'ong' thêm râu. Hiện chỉ lối Đông Hồ vẽ. */
+  old?: 'ong' | 'ba'
   /** Màu áo và quần, mã hex. */
   top?: string
   bottom?: string
@@ -41,6 +43,8 @@ export interface WorldSpec {
   timeTo?: TimeOfDay
   weather?: 'clear' | 'mist' | 'rain' | 'embers' | 'petals'
   ground: 'grass' | 'mud' | 'sand' | 'stone' | 'forest'
+  /** Lối vẽ: tranh Đông Hồ (dongho.ts). Bỏ trống là 3D thường. */
+  style?: 'dong-ho'
   terrain?: {
     /** Lòng sông, nước ở y = -0.6. Người chơi không lội được, chỉ đi trên cầu hoặc kit.deck. */
     rivers?: { path: XZ[]; width: number }[]

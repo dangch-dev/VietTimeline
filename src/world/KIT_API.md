@@ -1,7 +1,7 @@
 # Kit dựng cảnh (src/world/kit.ts, class Kit)
 
 Mọi hàm đặt vật tự lấy độ cao mặt đất, trả về `THREE.Group` đã thêm vào cảnh (đổi position/rotation/scale sau được).
-Mặc định rot = 0 là mặt trước hướng về +z. `s` là hệ số cỡ, mặc định 1. Low-poly, flatShading, đổ bóng.
+Mặc định rot = 0 là mặt trước hướng về +z. `s` là hệ số cỡ, mặc định 1. Hình khối ít mặt, đổ bóng; mức hình Đẹp tự làm mịn (refine.ts).
 
 ```ts
 kit.theme: EraTheme                 // màu thời kỳ: nen, nhan, nhan2, phu, chu, giay

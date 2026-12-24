@@ -1,5 +1,6 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { Hud } from '../components/Hud'
+import { getQuality, setQuality, wasSlow, type Quality } from './quality'
 import type { BriefMap, LonLat, StoryMap } from './story/types'
 
 interface Props {
@@ -12,17 +13,26 @@ interface Props {
   /** Chữ trên nút: "Vào chơi" lúc đầu, "Chơi tiếp" khi mở lại. */
   action: string
   onStart: () => void
+  /** Chỉ đổi được mức hình khi chưa vào cảnh. */
+  choose?: boolean
 }
 
+const LOOKS: { value: Quality; label: string }[] = [
+  { value: 'nhe', label: 'Nhẹ' },
+  { value: 'dep', label: 'Đẹp' },
+]
+
 /** Màn tóm tắt trước khi chơi: ở đâu, vì sao, chuyện gì, em làm gì. */
-export function Brief({ image, when, title, rows, words = [], map, action, onStart }: Props) {
+export function Brief({ image, when, title, rows, words = [], map, action, onStart, choose = true }: Props) {
+  const [look, setLook] = useState(getQuality)
+  const [slow] = useState(wasSlow)
   return (
     <section aria-label={`Tóm tắt: ${title}`} data-testid="tom-tat" className="absolute inset-0 flex flex-col bg-dem">
       <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
       <div aria-hidden="true" className="absolute inset-0 bg-dem/55" />
       <div className="relative min-h-0 grow overflow-y-auto px-3 pt-20 pb-2 md:px-10">
         <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center">
-          <div className={`space-y-5 rounded-lg bg-giay p-5 text-muc md:p-8 ${map ? '' : 'mx-auto w-full max-w-3xl'}`}>
+          <div className={`khung space-y-5 rounded-lg bg-giay p-5 text-muc md:p-8 ${map ? '' : 'mx-auto w-full max-w-3xl'}`}>
           <header className="hien">
             <p className="text-lg font-medium text-muc-nhat">{when}</p>
             <h2 className="font-serif text-4xl font-semibold text-balance md:text-5xl">{title}</h2>
@@ -51,7 +61,29 @@ export function Brief({ image, when, title, rows, words = [], map, action, onSta
           </div>
         </div>
       </div>
-      <div className="relative flex shrink-0 justify-center p-4">
+      <div className="relative flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-3 p-4">
+        {choose && (
+          <fieldset className="flex items-center gap-2">
+            <legend className="sr-only">Hình ảnh</legend>
+            <span aria-hidden="true" className="dai-chu font-medium">Hình ảnh</span>
+            {LOOKS.map((l) => (
+              <label key={l.value} className="nut flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-dem/80 px-4 font-medium transition-colors has-checked:border-white has-checked:bg-white has-checked:text-dem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white">
+                <input
+                  type="radio"
+                  name="hinh"
+                  className="sr-only"
+                  checked={look === l.value}
+                  onChange={() => {
+                    setQuality(l.value)
+                    setLook(l.value)
+                  }}
+                />
+                {l.label}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        {choose && slow && look === 'dep' && <p className="font-medium">Lần trước máy chạy hơi chậm, nên chọn Nhẹ.</p>}
         <Hud primary autoFocus onClick={onStart}>
           <span className="px-6 text-lg">{action}</span>
         </Hud>

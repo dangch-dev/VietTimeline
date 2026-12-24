@@ -81,8 +81,13 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
     return () => removeEventListener('keydown', onKey)
   }, [brief, menu, notes, onExit])
 
+  const now = typeof place === 'number' ? story?.chapters[place] : undefined
+  /** Hồi vẽ lối Đông Hồ thì khung chữ, nút cũng theo giấy điệp và nét khắc. */
+  const folk = now?.world.style === 'dong-ho'
+
   const shell = (children: React.ReactNode) => (
-    <div role="dialog" aria-modal="true" aria-label={`Truyện: ${event.title}`} style={themeStyle(theme)} className="fixed inset-0 z-50 overflow-hidden bg-dem text-white">
+    <div role="dialog" aria-modal="true" aria-label={`Truyện: ${event.title}`} style={themeStyle(theme)} className={`fixed inset-0 z-50 overflow-hidden bg-dem text-white ${folk ? 'tranh' : ''}`}>
+      {folk && <RoughEdge />}
       {children}
     </div>
   )
@@ -93,7 +98,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
   }
 
   const resume = saved(event.id)
-  const chapter = typeof place === 'number' ? story?.chapters[place] : undefined
+  const chapter = now
 
   return shell(
     <>
@@ -124,6 +129,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
             ]}
             words={chapter.brief.words}
             map={story.map && chapter.brief.map && { base: story.map, view: chapter.brief.map }}
+            choose={brief === 'truoc'}
             action={brief === 'lai' ? 'Chơi tiếp' : 'Vào chơi'}
             onStart={() => setBrief(null)}
           />
@@ -201,7 +207,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
       </header>
 
       {menu && story && (
-        <nav aria-label="Các hồi" className="hien absolute top-16 right-3 z-10 w-72 rounded-lg border border-white/20 bg-dem/95 p-2 md:top-20 md:right-4">
+        <nav aria-label="Các hồi" className="khung hien absolute top-16 right-3 z-10 w-72 rounded-lg border border-white/20 bg-dem/95 p-2 md:top-20 md:right-4">
           {chapter && !brief && (
             <button
               type="button"
@@ -221,7 +227,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
                   type="button"
                   aria-current={place === c.to}
                   onClick={() => go(c.to)}
-                  className="min-h-11 w-full rounded-md px-3 py-2 text-left transition-colors hover:bg-white/15 aria-[current=true]:text-[#f0c987]"
+                  className="min-h-11 w-full rounded-md px-3 py-2 text-left transition-colors hover:bg-white/15 aria-[current=true]:ten-nguoi text-[#f0c987]"
                 >
                   {c.name}
                 </button>
@@ -241,6 +247,18 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
         />
       )}
     </>,
+  )
+}
+
+/** Bộ lọc làm mép khung răng cưa nhẹ như nét dao khắc gỗ. */
+function RoughEdge() {
+  return (
+    <svg aria-hidden="true" className="absolute size-0">
+      <filter id="net-khac" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" />
+        <feDisplacementMap in="SourceGraphic" scale="4.5" />
+      </filter>
+    </svg>
   )
 }
 
@@ -300,17 +318,21 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
   const [error, setError] = useState(false)
 
   useEffect(() => {
+    // Chờ một nhịp để dòng "Đang dựng cảnh" kịp hiện, vì mức Đẹp cần 1–3 giây.
+    const wait = setTimeout(() => {
     try {
       const e = new StoryEngine(canvas.current!, story.eventId, chapter, theme, { index, onChange: setS, onSound: (c) => sound.current?.play(c) })
       engine.current = e
       Object.assign(window, { __truyen: e })
-      return () => {
-        e.dispose()
-        engine.current = null
-      }
     } catch (err) {
       console.error(err)
       setError(true)
+    }
+    }, 60)
+    return () => {
+      clearTimeout(wait)
+      engine.current?.dispose()
+      engine.current = null
     }
   }, [chapter, index, story.eventId, theme])
 
@@ -364,18 +386,19 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
         <div key={side} aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bg-dem transition-[height] duration-700 ease-out ${side}`} style={{ height: film ? '9vh' : 0 }} />
       ))}
       <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-dem transition-opacity duration-[900ms] ${over || !s ? 'opacity-100' : 'opacity-0'}`} />
+      {!s && !error && <p className="absolute inset-0 flex items-center justify-center font-serif text-2xl">Đang dựng cảnh…</p>}
       {error && <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-serif text-2xl">Máy này không mở được cảnh 3D.</p>}
 
       {film && s && (
         <div className="absolute inset-x-0 bottom-[12vh] flex flex-col items-center gap-4 px-6 text-center [text-shadow:0_2px_18px_rgb(0_0_0/.85)]">
           {s.line && (
-            <p key={s.line.text} className="hien max-w-[46ch] font-serif text-2xl text-balance">
-              <span className="mr-2 font-sans text-base font-semibold text-[#f0c987]">{s.speaker}</span>
+            <p key={s.line.text} className="dai-chu hien max-w-[46ch] font-serif text-2xl text-balance">
+              <span className="mr-2 font-sans text-base font-semibold ten-nguoi text-[#f0c987]">{s.speaker}</span>
               {s.line.text}
             </p>
           )}
           {s.caption && (
-            <p key={s.caption} className="hien max-w-[30ch] font-serif text-3xl font-semibold text-balance md:text-5xl">
+            <p key={s.caption} className="dai-chu hien max-w-[30ch] font-serif text-3xl font-semibold text-balance md:text-5xl">
               {s.caption}
             </p>
           )}
@@ -385,8 +408,8 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
 
       {s?.line && (mode === 'talk' || mode === 'reply') && (
         <div className="absolute inset-x-0 bottom-0 flex justify-center p-3 md:pb-10">
-          <div className="w-full max-w-2xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
-            <p className="text-sm font-semibold text-[#f0c987]">{s.speaker}</p>
+          <div className="khung w-full max-w-2xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
+            <p className="text-sm font-semibold ten-nguoi text-[#f0c987]">{s.speaker}</p>
             <p key={s.line.text} aria-live="polite" className="hien mt-1 min-h-[2.6em] font-serif text-[1.45rem] leading-snug md:text-[1.7rem]">
               {s.line.text}
             </p>
@@ -402,7 +425,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
 
       {mode === 'choose' && step?.kind === 'choose' && (
         <div className="absolute inset-x-0 bottom-0 flex justify-center p-3 md:pb-10">
-          <div className="hien w-full max-w-3xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
+          <div className="khung hien w-full max-w-3xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
             <p className="font-serif text-[1.45rem] leading-snug md:text-[1.7rem]">{step.question}</p>
             <div className="mt-3 flex flex-wrap gap-2" onPointerLeave={() => engine.current?.glance(null)}>
               {step.options.map((o, i) => (
@@ -428,15 +451,15 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
       )}
 
       {s?.note && mode === 'game' && (
-        <p key={s.note.text} aria-live="polite" className="hien absolute inset-x-0 top-20 mx-auto w-fit max-w-[92vw] rounded-lg border border-white/15 bg-dem/88 px-4 py-3 font-serif text-xl text-balance">
-          <span className="mr-2 font-sans text-sm font-semibold text-[#f0c987]">{s.noteName}</span>
+        <p key={s.note.text} aria-live="polite" className="khung hien absolute inset-x-0 top-20 mx-auto w-fit max-w-[92vw] rounded-lg border border-white/15 bg-dem/88 px-4 py-3 font-serif text-xl text-balance">
+          <span className="mr-2 font-sans text-sm font-semibold ten-nguoi text-[#f0c987]">{s.noteName}</span>
           {s.note.text}
         </p>
       )}
 
       {s && (mode === 'walk' || mode === 'game') && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 pb-6 [&_button]:pointer-events-auto">
-          {mode === 'game' && step && 'goal' in step && <p className="text-center font-serif text-2xl text-balance [text-shadow:0_1px_10px_rgb(0_0_0/.9)]">{step.goal}</p>}
+          {mode === 'game' && step && 'goal' in step && <p className="dai-chu text-center font-serif text-2xl text-balance [text-shadow:0_1px_10px_rgb(0_0_0/.9)]">{step.goal}</p>}
 
           {mode === 'game' && step?.kind === 'steer' && (
             <>
@@ -468,7 +491,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
               <Gauge level={s.hud.level ?? 1} />
               <ul className="flex flex-col gap-1.5">
                 {s.hud.signs?.map((g) => (
-                  <li key={g.text} className={`rounded-lg border px-3 py-1.5 transition-colors duration-500 ${g.on ? 'border-[#f0c987] bg-dem/90 text-[#f0c987]' : 'border-white/15 bg-dem/60 text-white/70'}`}>
+                  <li key={g.text} className={`rounded-lg border px-3 py-1.5 transition-colors duration-500 ${g.on ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60 text-white/70'}`}>
                     {g.text}
                   </li>
                 ))}
@@ -505,7 +528,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
               <Hud key={`${s.near}-${s.target}`} primary autoFocus onClick={act}>
                 {mode === 'game' ? (s.near ? s.hud.action : `Đi tới ${s.target}`) : s.near ? (typeof step?.at === 'string' ? `Nói chuyện với ${s.target}` : 'Tới nơi rồi') : `Đi tới ${s.target}`}
               </Hud>
-              <p className="text-center text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.85)]">
+              <p className="dai-chu text-center text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.85)]">
                 <span className="pointer-coarse:hidden">Đi bằng WASD hoặc phím mũi tên, kéo chuột để nhìn quanh.</span>
                 <span className="hidden pointer-coarse:inline">Chạm để đi, kéo để nhìn quanh.</span>
               </p>

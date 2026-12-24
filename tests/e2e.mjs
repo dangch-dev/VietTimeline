@@ -1,6 +1,6 @@
 // Kiểm tra giao diện bằng Chrome cài sẵn. Cần `npm run dev -- --port 5199` đang chạy.
 //   npm run e2e            bố cục dòng thời gian, lọc lớp, đổi màu, Sổ tay
-//   npm run e2e -- --canh  chơi thử mọi cảnh từ lúc vào tới hết phim (thêm id để chọn cảnh)
+//   npm run e2e -- --canh  chơi thử mọi cảnh từ lúc vào tới hết phim (thêm id để chọn cảnh, --hinh=nhe|dep chọn mức hình)
 import { mkdirSync, readFileSync, readdirSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
@@ -18,6 +18,8 @@ const ok = (name, pass, extra = '') => {
 }
 async function open([width, height], hash = '', opts = {}) {
   const ctx = await browser.newContext({ viewport: { width, height }, ...opts })
+  const look = args.find((a) => a.startsWith('--hinh='))?.slice(7)
+  if (look) await ctx.addInitScript((q) => localStorage.setItem('viettimeline-hinh', q), look)
   const page = await ctx.newPage()
   page.on('pageerror', (e) => ok(`lỗi trang ${hash}`, false, e.message))
   page.on('console', (m) => m.type() === 'error' && ok(`lỗi console ${hash}`, false, m.text()))

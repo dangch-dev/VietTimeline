@@ -32,6 +32,7 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
   const [error, setError] = useState<string | null>(null)
   const [notes, setNotes] = useState(false)
   /** Đã đọc xong tóm tắt, bắt đầu vào cảnh. */
+  const [built, setBuilt] = useState(false)
   const [ready, setReady] = useState(!!still)
   const [muted, setMuted] = useState(false)
   const theme = themeOf(event.eraId)
@@ -49,16 +50,21 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
 
   useEffect(() => {
     if (!spec || !ready || !canvas.current) return
-    try {
-      const e = new WorldEngine(canvas.current, spec, theme, { still, onChange: setState })
-      engine.current = e
-      return () => {
-        e.dispose()
-        engine.current = null
+    // Chờ một nhịp để dòng "Đang dựng khung cảnh" kịp hiện, vì mức Đẹp cần 1–3 giây.
+    const wait = setTimeout(() => {
+      try {
+        engine.current = new WorldEngine(canvas.current!, spec, theme, { still, onChange: setState })
+        setBuilt(true)
+      } catch (err) {
+        console.error(err)
+        setError('Máy này không mở được cảnh 3D.')
       }
-    } catch (err) {
-      console.error(err)
-      setError('Máy này không mở được cảnh 3D.')
+    }, 60)
+    return () => {
+      clearTimeout(wait)
+      engine.current?.dispose()
+      engine.current = null
+      setBuilt(false)
     }
   }, [ready, spec, still, theme])
 
@@ -123,7 +129,7 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
             <Hud onClick={() => setNotes(true)}>Sổ tay</Hud>
           </header>
 
-          {!spec && !error && <p className="absolute inset-0 flex items-center justify-center font-serif text-2xl">Đang dựng khung cảnh…</p>}
+          {(!spec || (ready && !built)) && !error && <p className="absolute inset-0 flex items-center justify-center font-serif text-2xl">Đang dựng khung cảnh…</p>}
           {error && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
               <p className="font-serif text-2xl">{error}</p>
@@ -148,7 +154,7 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
             />
           )}
 
-          {spec && ready && phase === 'intro' && (
+          {spec && built && phase === 'intro' && (
             <div className="absolute inset-x-0 bottom-[15vh] flex flex-col items-center gap-2 px-6 text-center [text-shadow:0_2px_18px_rgb(0_0_0/.75)]">
               <p className="hien font-serif text-3xl tabular-nums md:text-5xl">{event.yearDisplay}</p>
               <h2 className="hien font-serif text-4xl font-semibold md:text-7xl" style={{ animationDelay: '.35s' }}>
