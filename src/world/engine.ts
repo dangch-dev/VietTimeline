@@ -477,7 +477,7 @@ export class WorldEngine {
   }
 
   protected draw() {
-    if (this.print) this.print.render(this.scene, this.camera, this.t)
+    if (this.print) this.print.render(this.scene, this.camera, this.t, this.kit.hour)
     else this.renderer.render(this.scene, this.camera)
   }
 

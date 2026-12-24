@@ -305,7 +305,7 @@ const vanDon: Chapter = {
     map: { here: 'van-don', caption: 'Đường thuyền lương của địch', routes: [[[108.1, 20.98], [107.85, 20.94], [107.6, 20.98]]] },
   },
   world: {
-    time: 'dusk', weather: 'clear', ground: 'sand', spawn: [4, 33], bounds: 43,
+    style: 'dong-ho', time: 'dusk', weather: 'clear', ground: 'sand', spawn: [4, 33], bounds: 43,
     terrain: {
       water: true,
       shape: (x, z) => -3 + 4.2 * smooth((33 - Math.hypot(x, z - 24)) / 8) + 7.5 * smooth((15 - Math.hypot(x + 17, z - 10)) / 11),
@@ -524,7 +524,7 @@ const baiCoc: Chapter = {
     ],
     map: { here: 'bach-dang', caption: 'Đường quân Nguyên rút về', routes: [[[106.36, 21.22], [106.55, 21.5], [106.76, 21.86]], [[106.4, 21.1], [106.65, 21.0], [106.74, 20.94]]] },
   },
-  world: { time: 'day', weather: 'mist', ground: 'mud', spawn: [-36, 31], bounds: 52, terrain: { water: true, shape: riverGround, minY: -0.8 } },
+  world: { style: 'dong-ho', time: 'day', weather: 'mist', ground: 'mud', spawn: [-36, 31], bounds: 52, terrain: { water: true, shape: riverGround, minY: -0.8 } },
   player: EM, yaw: -0.6,
   people: [
     { id: 'ba-nuoc', name: 'Bà hàng nước', at: [-38, 20], rot: 0.6, look: BA },
@@ -708,7 +708,7 @@ const tranDanh: Chapter = {
     ],
     map: { here: 'bach-dang', caption: 'Đường thuyền Ô Mã Nhi rút', routes: [[[106.4, 21.1], [106.65, 21.0], [106.74, 20.94]]] },
   },
-  world: { time: 'dawn', timeTo: 'dusk', weather: 'clear', ground: 'mud', spawn: [-38, 40], bounds: 60, terrain: { water: true, shape: riverGround } },
+  world: { style: 'dong-ho', time: 'dawn', timeTo: 'dusk', weather: 'clear', ground: 'mud', spawn: [-38, 40], bounds: 60, terrain: { water: true, shape: riverGround } },
   player: EM,
   people: [
     { id: 'luc', name: 'Anh Lực', at: [-37, 44], look: LUC },
@@ -910,7 +910,7 @@ const lang5: Chapter = {
     ],
     map: { here: 'bach-dang', caption: 'Nơi xảy ra câu chuyện' },
   },
-  world: { time: 'day', weather: 'clear', ground: 'grass', spawn: [0, 30], bounds: 43, terrain: { water: true, shape: villageGround } },
+  world: { style: 'dong-ho', time: 'day', weather: 'clear', ground: 'grass', spawn: [0, 30], bounds: 43, terrain: { water: true, shape: villageGround } },
   player: EM,
   people: [
     { id: 'ba-nuoc', name: 'Bà hàng nước', at: VILLAGE_PEOPLE_AT.ba, look: BA },

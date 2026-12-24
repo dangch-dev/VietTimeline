@@ -29,7 +29,7 @@ export function Brief({ image, when, title, rows, words = [], map, action, onSta
   return (
     <section aria-label={`Tóm tắt: ${title}`} data-testid="tom-tat" className="absolute inset-0 flex flex-col bg-dem">
       <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-dem/55" />
+      <div aria-hidden="true" className="man-mo absolute inset-0 bg-dem/55" />
       <div className="relative min-h-0 grow overflow-y-auto px-3 pt-20 pb-2 md:px-10">
         <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center">
           <div className={`khung space-y-5 rounded-lg bg-giay p-5 text-muc md:p-8 ${map ? '' : 'mx-auto w-full max-w-3xl'}`}>

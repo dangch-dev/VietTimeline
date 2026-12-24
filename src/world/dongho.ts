@@ -5,7 +5,7 @@ import type { WorldSpec } from './types'
 
 /**
  * Lối vẽ tranh Đông Hồ: mỗi vật tô phẳng một màu trong bảng màu cố định, không sáng tối, không bóng đổ;
- * nét khắc đen vẽ sau từ độ sâu và ranh giới màu; cả bức in trên giấy điệp.
+ * nét khắc đen vẽ sau từ độ sâu và ranh giới màu; nền trời là màu giấy điệp.
  * Kênh alpha của ảnh màu không phải độ trong mà là "mã nét": loại * 32 + số thứ tự màu.
  */
 
@@ -37,6 +37,7 @@ const PIGMENTS: [from: string, to: string][] = [
   ['#4c5a63', '#2f5f7d'], // áo chàm
   ['#7b9099', '#8db4b4'], // núi xa, chàm nhạt
   ['#8f8b82', '#c3b898'], // đá
+  ['#434b53', '#34485a'], // buồm đen của địch
 ]
 /** Vật liệu có tên trong mô hình Blender thì chỉ định thẳng. */
 const NAMED: Record<string, string> = {
@@ -47,9 +48,9 @@ const GROUND = { grass: '#b4c078', mud: '#d3ad74', sand: '#f0d79c', stone: '#d9c
 const BANK = '#e2bf82'
 const NUOC = '#9cc3bd'
 
-/** dat: nền đất; san: đường, vẽ theo màu riêng; dan: người trong đám đông; co: khóm cỏ, không viền. */
-export type Kind = 'dat' | 'san' | 'nuoc' | 'vat' | 'nguoi' | 'dan' | 'co'
-const CODE: Record<Kind, number> = { dat: 1, san: 1, nuoc: 2, vat: 3, nguoi: 4, dan: 4, co: 1 }
+/** dat: nền đất; san: đường, vẽ theo màu riêng; dan, linh: người trong đám đông, lính mặc đồng phục; co: khóm cỏ, không viền. */
+export type Kind = 'dat' | 'san' | 'nuoc' | 'vat' | 'nguoi' | 'dan' | 'linh' | 'co'
+const CODE: Record<Kind, number> = { dat: 1, san: 1, nuoc: 2, vat: 3, nguoi: 4, dan: 4, linh: 4, co: 1 }
 
 const srgb = (hex: string) => {
   const n = parseInt(hex.slice(1), 16)
@@ -165,10 +166,10 @@ const TURF = `
 
 const WAVES = `
   vec3 waves(vec3 c, vec3 w, float far){
-    float ink = 0.0, pale = 0.0;
+    float ink = 0.0;
     for (int i = 0; i < 2; i++) {
       float k = float(i);
-      vec2 q = w.xz * (i == 0 ? vec2(1.0) : vec2(0.8, 1.0)) + vec2(uT * (0.35 - 0.6 * k), k * 1.15);
+      vec2 q = w.xz * (i == 0 ? vec2(1.5) : vec2(1.25, 1.5)) + vec2(uT * (0.35 - 0.6 * k), k * 1.15);
       float row = floor(q.y / 2.3), v = fract(q.y / 2.3) - 0.5;
       float u = q.x / 2.6 + sin(row * 12.7) * 3.0, id = floor(u), f = fract(u);
       float h = fract(sin(row * 91.7 + id * 37.3 + k * 5.0) * 4375.5);
@@ -176,29 +177,35 @@ const WAVES = `
       float curve = 0.17 * sin(f * 3.1416) - 0.06;
       float len = smoothstep(0.02, 0.16, f) * smoothstep(0.98, 0.7, f);
       float d = abs(v - curve), aa = max(fwidth(q.y) / 2.3, 0.0006);
-      float on = step(0.42, h) * len * smoothstep(0.09, 0.015, aa);
-      ink = max(ink, smoothstep(0.028 * len + aa, 0.028 * len - aa, d) * on);
-      pale = max(pale, smoothstep(0.04 + aa, 0.04 - aa, abs(v - curve + 0.095)) * on);
+      float on = step(0.58, h) * step(0.05, len) * smoothstep(0.075, 0.03, aa);
+      ink = max(ink, (1.0 - smoothstep(-0.6 * aa, 0.6 * aa, d - max(0.017 * len, 0.7 * aa))) * on);
     }
-    c = mix(c, vec3(.97,.95,.87), pale * 0.75 * far);
-    return mix(c, vec3(.16,.29,.36), ink * 0.85 * far);
+    return mix(c, vec3(.27,.47,.53), ink * far);
   }`
 
 /** Dân thường trong đám đông: mỗi người một màu áo. Lính mặc đồng phục thì giữ nguyên. */
 const DRESS = `
   #ifdef USE_INSTANCING
-    if (abs(vPig.a - 17.0) < 0.5 || abs(vPig.a - 11.0) < 0.5 || (abs(vPig.a - 9.0) < 0.5 && position.y > 0.5)) {
+    if (abs(vPig.a - 17.0) < 0.5 || abs(vPig.a - 9.0) < 0.5) {
       float who = fract(sin(float(gl_InstanceID) * 12.9898 + floor(modelMatrix[3].x)) * 43758.5453) * 5.0;
       vPig.rgb = who < 1.0 ? vec3(.44,.57,.34) : who < 2.0 ? vec3(.64,.34,.20) : who < 3.0 ? vec3(.24,.42,.53) : who < 4.0 ? vec3(.91,.70,.36) : vec3(.80,.47,.36);
     }
   #endif`
 
+/** Màu trời theo giờ: trên cao, chân trời, mặt trời hoặc trăng. */
+const SKY: Record<WorldSpec['time'], [top: string, low: string, disc: string]> = {
+  dawn: [GIAY, '#f3bd8b', '#d63f24'],
+  day: [GIAY, '#cfdcc6', '#e2572f'],
+  dusk: ['#f0c48c', '#e8916a', '#c9321d'],
+  night: ['#2c4660', '#6f93a0', '#f7e6b4'],
+}
+
 /** Bầu trời: nền giấy, mặt trời son và mây cuộn viền nét. */
 function skyMaterial(dir: THREE.Vector3, time: WorldSpec['time']) {
-  const night = time === 'night'
+  const [top, low, disc] = SKY[time].map(srgb)
   return new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false, toneMapped: false, blending: THREE.NoBlending,
-    uniforms: { dir: { value: dir }, uT: { value: 0 }, top: { value: srgb(night ? '#2c4660' : time === 'dusk' ? '#eeb583' : GIAY) }, low: { value: srgb(night ? '#6f93a0' : time === 'day' ? '#cfdcc6' : '#f3bd8b') }, disc: { value: srgb(night ? '#f7e6b4' : '#d63f24') } },
+    uniforms: { dir: { value: dir }, uT: { value: 0 }, top: { value: top }, low: { value: low }, disc: { value: disc } },
     vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: `
       varying vec3 d; uniform vec3 dir, top, low, disc; uniform float uT;
@@ -236,56 +243,19 @@ function skyMaterial(dir: THREE.Vector3, time: WorldSpec['time']) {
   })
 }
 
-/** Giấy điệp: r là vết in mòn, g là thớ giấy, b là vảy điệp óng ánh. */
-function paper() {
-  const S = 512
-  const px = new Uint8Array(S * S * 4)
-  let seed = 5
-  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  // Nhiễu mịn lặp lại được, cộng nhiều cỡ hạt.
-  const soft = (cells: number[], stretch = 1) => {
-    const out = new Float32Array(S * S)
-    let amp = 0.5
-    for (const c of cells) {
-      const cy = Math.round(c * stretch)
-      const g = Float32Array.from({ length: c * cy }, rand)
-      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
-        const u = (x / S) * c, v = (y / S) * cy
-        const i = Math.floor(u), j = Math.floor(v)
-        const a = u - i, b = v - j
-        const s = a * a * (3 - 2 * a), t = b * b * (3 - 2 * b)
-        const at = (p: number, q: number) => g[(q % cy) * c + (p % c)]!
-        out[y * S + x]! += amp * ((at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t)
-      }
-      amp *= 0.62
-    }
-    return out
-  }
-  const worn = soft([12, 40, 128, 256])
-  const fibre = soft([6, 14], 24)
-  for (let i = 0; i < S * S; i++) px.set([Math.min(255, worn[i]! * 215), Math.min(255, fibre[i]! * 300), rand() > 0.9965 ? 255 : 0, 255], i * 4)
-  const t = new THREE.DataTexture(px, S, S)
-  t.wrapS = t.wrapT = THREE.RepeatWrapping
-  t.magFilter = t.minFilter = THREE.LinearFilter
-  t.needsUpdate = true
-  return t
-}
-
 const PRINT = `
-  varying vec2 vUv; uniform sampler2D tC, tD, tP; uniform vec2 px, res; uniform float near, far, k, w, crease;
+  varying vec2 vUv; uniform sampler2D tC, tD; uniform vec2 px; uniform float near, far, k, w, crease;
   const vec3 INK = ${n3(srgb(THAN))}; const vec3 GIAY = ${n3(srgb(GIAY))};
   float inv(vec2 u){ return (far - texture2D(tD, u).r * (far - near)) / (near * far); }
   // Lá nhỏ và dày: càng xa càng bớt nét, nếu không cả khóm sẽ thành mảng đen.
   float leaf(float c){ float i = mod(c, 32.0); return step(95.5, c) * step(17.5, i) * step(i, 20.5); }
   float code(vec2 u){ return floor(texture2D(tC, u).a * 255.0 + 0.5); }
   void main(){
-    vec2 q = vUv * res;
-    vec3 pp = texture2D(tP, q / 512.0).rgb, p2 = texture2D(tP, q / 1330.0).rgb;
-    // Tay in hơi rung, và mảng màu lệch nhẹ so với bản nét.
-    vec2 u = vUv + (vec2(p2.r, texture2D(tP, q.yx / 1100.0).r) - 0.5) * px * 3.0 * w;
-    vec4 c = texture2D(tC, u + vec2(1.1, -0.8) * px * w);
+    // Không phủ vân giấy hay vết mực lên màn hình: lớp đứng yên khi cảnh di chuyển trông như kính bẩn.
+    // Mảng màu lệch nhẹ so với bản nét, như tranh in tay.
+    vec4 c = texture2D(tC, vUv + vec2(1.1, -0.8) * px * w);
     // Bám đúng tâm điểm ảnh, nếu không mặt phẳng nhìn xiên sẽ bị nhận nhầm là gờ.
-    u = (floor(u / px) + 0.5) * px;
+    vec2 u = (floor(vUv / px) + 0.5) * px;
     float me = code(u), i0 = inv(u);
     // Vật gần nhất quanh điểm này quyết định nét dày hay mảnh.
     float nearI = i0; vec2 e = px * w * 1.5;
@@ -306,6 +276,8 @@ const PRINT = `
         float soft = step(hi, 95.5);
         float lv = max(leaf(ka), leaf(kb)) + leaf(me);
         float thin = mix(1.0, lv > 1.5 ? 0.0 : 0.2, step(0.5, lv) * smoothstep(6.0, 24.0, z));
+        // Đám đông ở xa cũng vậy: giữ dáng người, bớt nét bên trong.
+        thin *= mix(1.0, 0.18, step(127.5, lo) * step(hi, 159.5) * smoothstep(14.0, 42.0, z));
         rim += (step(0.5, abs(ka - me)) + step(0.5, abs(kb - me))) * mix(1.0, 0.45, soft) * thin;
         // Độ sâu nghịch đảo là tuyến tính trên mặt phẳng, nên sai khác bậc hai chính là gờ và mép.
         float lap = abs(inv(u + o1) + inv(u - o1) - 2.0 * i0) / nearI / (l * k);
@@ -315,15 +287,9 @@ const PRINT = `
     float ink = clamp(max(rim, cut) / 7.0, 0.0, 1.0);
     ink = smoothstep(0.12, 0.62, ink);
     float haze = c.a < 0.002 ? 0.0 : smoothstep(42.0, 240.0, 1.0 / i0);
-    vec3 col = mix(c.rgb, mix(GIAY, c.rgb, 0.22), haze * 0.85);
-    // Mực in không đều: lốm đốm lộ nền giấy.
-    float worn = smoothstep(0.56, 0.86, pp.r) * 0.24 + smoothstep(0.55, 0.8, p2.r) * 0.10;
-    col = mix(col, GIAY, worn * (c.a < 0.002 ? 0.4 : 1.0));
-    ink *= (1.0 - 0.8 * smoothstep(50.0, 230.0, z)) * (1.0 - 0.45 * smoothstep(0.60, 0.80, pp.r));
+    vec3 col = mix(c.rgb, mix(GIAY, c.rgb, 0.22), haze * 0.55);
+    ink *= (1.0 - 0.8 * smoothstep(50.0, 230.0, z));
     col = mix(col, INK, ink);
-    col *= 1.0 - 0.075 * smoothstep(0.45, 0.95, pp.g);
-    col += pp.b * 0.16 * (1.0 - ink);
-    float v = length(vUv - 0.5); col *= 1.0 - 0.10 * smoothstep(0.45, 0.75, v);
     gl_FragColor = vec4(col, 1.0);
   }`
 
@@ -347,7 +313,7 @@ export class DongHo {
     const mat = new THREE.ShaderMaterial({
       depthTest: false, depthWrite: false, toneMapped: false,
       uniforms: {
-        tC: { value: this.target.texture }, tD: { value: this.target.depthTexture }, tP: { value: paper() }, px: { value: new THREE.Vector2() }, res: { value: new THREE.Vector2() },
+        tC: { value: this.target.texture }, tD: { value: this.target.depthTexture }, px: { value: new THREE.Vector2() },
         near: { value: 0.1 }, far: { value: 900 }, k: { value: 0.001 }, w: { value: 1 },
         // Mức Nhẹ hình khối ít mặt: chỉ viền mép ngoài, không viền từng mặt gấp.
         crease: { value: quality === 'dep' ? 0.8 : 6 },
@@ -368,7 +334,6 @@ export class DongHo {
     // Nét dày theo cỡ màn hình, không theo số điểm ảnh.
     const w = Math.max(0.8, Math.min(s.x * 1.25, s.y) / 800)
     u.w!.value = w
-    u.res!.value.copy(s).divideScalar(w)
   }
 
   /** Đổi vật liệu của mọi vật chưa đổi sang màu in. */
@@ -415,16 +380,17 @@ export class DongHo {
     const fixed = NAMED[src.name]
     const tag = src.name
     const draw =
-      kind === 'dat' ? `pig = vP.y < ${(WATER_Y + 0.42).toFixed(2)} ? vec4(${n3(srgb(BANK))}, 30.0) : vec4(${n3(srgb(GROUND[this.spec.ground]))}, 31.0);${this.spec.ground === 'grass' || this.spec.ground === 'forest' ? ' if (pig.a > 30.5) pig.rgb = turf(pig.rgb, vP);' : ''}`
+      kind === 'dat' ? `pig = vP.y < ${(WATER_Y + 0.42).toFixed(2)} ? vec4(${n3(srgb(BANK))}, 30.0) : vec4(${n3(srgb(GROUND[this.spec.ground]))}, 31.0);${this.spec.ground === 'mud' ? ` if (vP.y > 1.7) pig = vec4(turf(${n3(srgb(GROUND.grass))}, vP), 27.0);` : ''}${this.spec.ground === 'grass' || this.spec.ground === 'forest' ? ' if (pig.a > 30.5) pig.rgb = turf(pig.rgb, vP);' : ''}`
       : kind === 'nuoc' ? `pig = vec4(waves(${n3(srgb(NUOC))}, vP, exp(-distance(vP, cameraPosition) * 0.012)), 29.0);`
       : kind === 'co' ? `pig = vec4(${n3(srgb('#5f9450'))}, 31.0);`
+      : line && src.transparent ? `pig = vec4(${n3(srgb('#3f7187'))}, 27.0);`
       : puff ? `pig = vec4(${n3(srgb('#f7ecd2'))}, 28.0);`
-      : kind === 'dan' ? 'if (abs(pig.a - 6.0) < 0.5) pig.rgb = face(pig.rgb, vec3(vR.x * 0.8, 1.53 + (vR.y - 1.552) * 0.86, vR.z));'
+      : kind === 'dan' || kind === 'linh' ? 'if (abs(pig.a - 6.0) < 0.5) pig.rgb = face(pig.rgb, vec3(vR.x * 0.8, 1.53 + (vR.y - 1.552) * 0.86, vR.z));'
       : tag === 'Da' ? 'pig.rgb = face(pig.rgb, vR);'
       : tag === 'DaOng' || tag === 'DaBa' ? `pig.rgb = aged(face(pig.rgb, vR), vR, ${tag === 'DaOng' ? '1.0' : '0.0'});`
       : tag === 'Ao' ? 'pig.rgb = cloth(pig.rgb, vR, pig.rgb);'
       : tag === 'Quan' ? 'pig.rgb = pants(pig.rgb, vR);' : ''
-    const people = tag.startsWith('Da') || tag === 'TocBac' || tag === 'Ao' || tag === 'Quan' || tag === 'Vien' || tag === 'Toc' || tag === 'Giay' || kind === 'dan'
+    const people = tag.startsWith('Da') || tag === 'TocBac' || tag === 'Ao' || tag === 'Quan' || tag === 'Vien' || tag === 'Toc' || tag === 'Giay' || kind === 'dan' || kind === 'linh'
     const code = CODE[people ? 'nguoi' : kind] * 32
     m.onBeforeCompile = (s, r) => {
       // Lấy lại phần lay động (gió, sóng) của vật liệu cũ, bỏ phần tính sáng.
@@ -442,14 +408,14 @@ export class DongHo {
         #if defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) || defined( USE_INSTANCING_COLOR )
           base *= vColor.rgb;
         #endif
-        vPig = ${fixed ? `vec4(${n3(srgb(fixed))}, ${(24 + (Object.keys(NAMED).indexOf(tag) % 4)).toFixed(1)})` : 'pigment(base)'};
+        vPig = ${fixed ? `vec4(${n3(srgb(fixed))}, ${(25 + (Object.keys(NAMED).indexOf(tag) % 3)).toFixed(1)})` : 'pigment(base)'};
         ${kind === 'dan' ? DRESS : ''}`)
       s.fragmentShader = `flat varying vec4 vPig; varying vec3 vP, vR; uniform float uT;\n${people ? FIGURE : ''}${kind === 'nuoc' ? WAVES : ''}${kind === 'dat' ? TURF : ''}\n` + s.fragmentShader
         .replace('#include <opaque_fragment>', `vec4 pig = vPig; ${draw}
           gl_FragColor = vec4(pig.rgb, ${solid ? `(${code.toFixed(1)} + pig.a) / 255.0` : 'diffuseColor.a'});`)
         .replace('#include <tonemapping_fragment>', '').replace('#include <colorspace_fragment>', '')
     }
-    const id = `dong-ho|${kind}|${tag}|${solid}|${puff}|${src.onBeforeCompile.toString().length}`
+    const id = `dong-ho|${kind}|${tag}|${solid}|${puff}|${line && src.transparent}|${src.onBeforeCompile.toString().length}`
     m.customProgramCacheKey = () => id
     this.made.set(src.uuid + kind, m)
     this.old.add(src)
@@ -457,12 +423,16 @@ export class DongHo {
     return m
   }
 
-  render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, t: number) {
+  render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, t: number, hour = 0) {
     // Vật thêm vào giữa chừng cũng phải đổi màu.
     if (this.count++ % 20 === 0) this.paint(scene)
     for (const [a, b] of this.live) b.opacity = a.opacity
     this.time.value = t
-    if (this.sky) this.sky.uniforms.uT!.value = t
+    if (this.sky) {
+      const s = this.sky.uniforms
+      s.uT!.value = t
+      if (this.spec.timeTo) ['top', 'low', 'disc'].forEach((k, i) => s[k]!.value.copy(srgb(SKY[this.spec.time][i]!)).lerp(srgb(SKY[this.spec.timeTo!][i]!), hour))
+    }
     const u = this.quad.material.uniforms
     u.near!.value = camera.near
     u.far!.value = camera.far
@@ -476,7 +446,6 @@ export class DongHo {
   dispose() {
     this.target.depthTexture?.dispose()
     this.target.dispose()
-    this.quad.material.uniforms.tP!.value.dispose()
     this.quad.material.dispose()
     this.quad.geometry.dispose()
     for (const m of this.old) m.dispose()

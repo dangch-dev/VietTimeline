@@ -358,7 +358,7 @@ export function crowd(kit: Kit, area: Area, n: number, look: Look = {}, o: Crowd
       m.castShadow = true
       m.receiveShadow = true
       m.frustumCulled = false
-      m.userData.net = 'dan'
+      m.userData.net = ['none', 'basket'].includes(look.hold ?? 'none') ? 'dan' : 'linh'
       g.add(m)
       return m
     }

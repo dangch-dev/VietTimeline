@@ -82,8 +82,8 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
   }, [brief, menu, notes, onExit])
 
   const now = typeof place === 'number' ? story?.chapters[place] : undefined
-  /** Hồi vẽ lối Đông Hồ thì khung chữ, nút cũng theo giấy điệp và nét khắc. */
-  const folk = now?.world.style === 'dong-ho'
+  /** Truyện vẽ lối Đông Hồ thì khung chữ, nút cũng theo giấy điệp và nét khắc. */
+  const folk = !story || (now ?? story.chapters[0])?.world.style === 'dong-ho'
 
   const shell = (children: React.ReactNode) => (
     <div role="dialog" aria-modal="true" aria-label={`Truyện: ${event.title}`} style={themeStyle(theme)} className={`fixed inset-0 z-50 overflow-hidden bg-dem text-white ${folk ? 'tranh' : ''}`}>
@@ -139,6 +139,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
           <>
             <Backdrop id={event.id} />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 overflow-y-auto px-5 py-20 text-center">
+              <div className="khung flex max-w-4xl flex-col items-center gap-4 md:px-14">
               <p className="font-serif text-2xl tabular-nums md:text-3xl">{event.yearDisplay}</p>
               <h2 className="font-serif text-4xl font-semibold text-balance md:text-7xl">{story?.title ?? event.title}</h2>
               {story ? (
@@ -163,6 +164,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
               ) : (
                 <p className="font-serif text-2xl">{error ?? 'Đang mở truyện…'}</p>
               )}
+              </div>
             </div>
           </>
         )}
@@ -170,7 +172,8 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
         {place === 'on-bai' && story && <Review story={story} onDone={() => go('ket')} />}
 
         {place === 'ket' && story && (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+            <div className="khung flex max-w-4xl flex-col items-center gap-4 md:px-14">
             <h2 className="hien font-serif text-4xl font-semibold text-balance md:text-6xl">{story.title}</h2>
             <p className="hien max-w-[42ch] font-serif text-xl text-balance md:text-2xl">{story.ending}</p>
             <div className="mt-2 flex flex-wrap justify-center gap-2">
@@ -181,6 +184,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
               )}
               <Hud onClick={() => go(0)}>Chơi lại</Hud>
               <Hud onClick={onExit}>Về dòng thời gian</Hud>
+            </div>
             </div>
           </div>
         )}
@@ -266,7 +270,7 @@ function Backdrop({ id }: { id: string }) {
   return (
     <>
       <img src={photoUrl(id, 'the')} alt="" className="absolute inset-0 size-full object-cover" />
-      <div aria-hidden="true" className="absolute inset-0 bg-dem/70" />
+      <div aria-hidden="true" className="man-mo absolute inset-0 bg-dem/70" />
     </>
   )
 }
@@ -291,7 +295,7 @@ function Review({ story, onDone }: { story: Story; onDone: () => void }) {
   const [i, setI] = useState(0)
   return (
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-3 pt-20">
-      <p className="tabular-nums">
+      <p className="dai-chu tabular-nums">
         Ôn bài {i + 1}/{list.length}
       </p>
       <div className="flex min-h-0 w-full justify-center">
@@ -470,7 +474,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
                   <button
                     key={k.key}
                     type="button"
-                    className="min-h-14 min-w-16 touch-none rounded-lg border border-white/25 bg-dem/75 px-3 font-medium select-none active:bg-white active:text-dem"
+                    className="nut min-h-14 min-w-16 touch-none rounded-lg border border-white/25 bg-dem/75 px-3 font-medium select-none active:bg-white active:text-dem"
                     onPointerDown={(e) => {
                       e.currentTarget.setPointerCapture(e.pointerId)
                       engine.current?.press(k.key, true)
@@ -491,7 +495,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
               <Gauge level={s.hud.level ?? 1} />
               <ul className="flex flex-col gap-1.5">
                 {s.hud.signs?.map((g) => (
-                  <li key={g.text} className={`rounded-lg border px-3 py-1.5 transition-colors duration-500 ${g.on ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60 text-white/70'}`}>
+                  <li key={g.text} data-on={g.on} className={`dau-hieu rounded-lg border px-3 py-1.5 transition-colors duration-500 ${g.on ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60 text-white/70'}`}>
                     {g.text}
                   </li>
                 ))}
@@ -514,12 +518,12 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
                   e.preventDefault()
                   act()
                 }}
-                className="relative flex size-32 items-center justify-center rounded-full border-4 border-[#f0c987] bg-dem/80 font-serif text-2xl font-semibold"
+                className="relative flex size-32 items-center justify-center rounded-full border-4 border-[#f0c987] bg-dem/80 vong-tron font-serif text-2xl font-semibold"
               >
                 {step.word}
                 <span key={s.hud.beat} aria-hidden="true" className="vong-nhip absolute inset-[-4px] rounded-full border-4 border-white" style={{ animationDuration: `${step.period}s` }} />
               </button>
-              <p className="text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">Bấm khi vòng trắng chạm vòng vàng.</p>
+              <p className="dai-chu text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">Bấm khi hai vòng chạm nhau.</p>
             </>
           )}
 
@@ -544,8 +548,8 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
 
 function Bar({ value, label }: { value: number; label: string }) {
   return (
-    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value * 100)} className="h-2.5 w-64 max-w-[70vw] overflow-hidden rounded-full bg-dem/80">
-      <div className="h-full rounded-full bg-[#f0c987] transition-[width] duration-150" style={{ width: `${value * 100}%` }} />
+    <div role="progressbar" aria-label={label} aria-valuenow={Math.round(value * 100)} className="thanh h-2.5 w-64 max-w-[70vw] overflow-hidden rounded-full bg-dem/80">
+      <div className="muc-day h-full rounded-full bg-[#f0c987] transition-[width] duration-150" style={{ width: `${value * 100}%` }} />
     </div>
   )
 }
@@ -556,13 +560,13 @@ function Gap({ value, near, far, max }: { value: number; near: number; far: numb
   const good = value >= near && value <= far
   return (
     <div className="w-72 max-w-[80vw]">
-      <div className="flex justify-between text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">
+      <div className="dai-chu flex justify-between gap-6 text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">
         <span>Gần quá</span>
         <span>Vừa tầm</span>
         <span>Xa quá</span>
       </div>
-      <div className="relative mt-1 h-4 rounded-full bg-dem/80">
-        <div className="absolute inset-y-0 bg-[#f0c987]/60" style={{ left: at(near), width: at(far - near) }} />
+      <div className="thanh relative mt-1 h-4 rounded-full bg-dem/80">
+        <div className="muc-day absolute inset-y-0 bg-[#f0c987]/60" style={{ left: at(near), width: at(far - near) }} />
         <div className={`absolute -top-1 h-6 w-2 -translate-x-1/2 rounded-full ${good ? 'bg-white' : 'bg-[#ff8d7a]'}`} style={{ left: at(value) }} />
       </div>
     </div>
@@ -572,7 +576,7 @@ function Gap({ value, near, far, max }: { value: number; near: number; far: numb
 /** Cột đo nước. */
 function Gauge({ level }: { level: number }) {
   return (
-    <div role="img" aria-label={`Mực nước ${Math.round(level * 100)} phần trăm`} className="relative h-36 w-12 overflow-hidden rounded-lg border-2 border-[#c9a26a] bg-dem/80">
+    <div role="img" aria-label={`Mực nước ${Math.round(level * 100)} phần trăm`} className="thanh relative h-36 w-12 overflow-hidden rounded-lg border-2 border-[#c9a26a] bg-dem/80">
       <div className="absolute inset-x-0 bottom-0 bg-[#5d9aa5] transition-[height] duration-150" style={{ height: `${12 + level * 82}%` }} />
       {[1, 2, 3, 4, 5].map((i) => (
         <span key={i} className="absolute left-0 h-0.5 w-4 bg-[#f0dcb4]" style={{ bottom: `${i * 16}%` }} />

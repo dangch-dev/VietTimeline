@@ -453,7 +453,7 @@ export function path(kit: Kit, points: XZ[], width: number, color = '#b59d76'): 
   const flat = paint(geo, '#ffffff')
   const col = flat.getAttribute('color')
   for (let i = 0; i < col.count; i += 3) {
-    const c = jitter(color, kit.rand(), 0.045)
+    const c = jitter(color, kit.rand(), kit.spec.style ? 0 : 0.045)
     for (let k = 0; k < 3; k++) col.setXYZ(i + k, c.r, c.g, c.b)
   }
   flat.userData = { blend: true, far: true }
