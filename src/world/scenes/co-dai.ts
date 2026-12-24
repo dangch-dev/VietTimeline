@@ -104,6 +104,7 @@ const nguoiCo: WorldSpec = {
   time: 'dawn',
   weather: 'mist',
   ground: 'grass',
+  style: 'dong-son',
   terrain: {
     rivers: [{ path: [[-140, -14], [-60, -24], [0, -30], [60, -26], [140, -40]], width: 17 }],
     hills: [
@@ -178,8 +179,9 @@ const nguoiCo: WorldSpec = {
     kit.person(-12, 10.5, { ...LONG_THU, child: true }, { rot: 2.4 })
     kit.person(14.5, 0.5, { ...LONG_THU, hold: 'basket' }, { rot: -1.2, pose: 'kneel' })
     kit.person(15, -3, { ...LONG_THU, child: true }, { rot: -0.6 })
-    kit.crowd({ x: 9, z: -13, w: 11, d: 3 }, 9, LONG_THU, { rot: Math.PI })
-    kit.crowd({ x: -13, z: -9, w: 9, d: 4 }, 7, LONG_THU, { rot: Math.PI })
+    // Người thời đá cũ chỉ khoác da thú, không đổi màu áo theo từng người.
+    for (const c of [kit.crowd({ x: 9, z: -13, w: 11, d: 3 }, 9, LONG_THU, { rot: Math.PI }), kit.crowd({ x: -13, z: -9, w: 9, d: 4 }, 7, LONG_THU, { rot: Math.PI })])
+      c.children.forEach((m) => (m.userData.net = 'linh'))
     // Rừng bốn phía
     kit.forest('broad', { x: -34, z: 12, w: 24, d: 54 }, 48, { s: 1.4 })
     kit.forest('broad', { x: 36, z: 12, w: 24, d: 54 }, 48, { s: 1.4 })
@@ -225,6 +227,7 @@ const vanLang: WorldSpec = {
   time: 'day',
   weather: 'petals',
   ground: 'grass',
+  style: 'dong-son',
   terrain: {
     rivers: [{ path: [[-150, -44], [-70, -34], [0, -31], [70, -36], [150, -52]], width: 28 }],
     hills: [
@@ -401,6 +404,7 @@ const auLac: WorldSpec = {
   time: 'dusk',
   weather: 'clear',
   ground: 'grass',
+  style: 'dong-son',
   terrain: {
     rivers: [
       { path: loop(70.5, 28), width: 8 },

@@ -84,6 +84,7 @@ const baDinh: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'grass',
+  style: 'co-dong',
   spawn: [0, 34],
   bounds: 40,
   goal: 'Đi về phía lễ đài gỗ',
@@ -190,6 +191,7 @@ const dienBien: WorldSpec = {
   time: 'dusk',
   weather: 'embers',
   ground: 'mud',
+  style: 'co-dong',
   terrain: {
     hills: [
       { at: [-52, 16], r: 40, h: 22 }, { at: [54, 22], r: 40, h: 24 }, { at: [-58, -30], r: 38, h: 20 },
@@ -335,6 +337,7 @@ const cuChi: WorldSpec = {
   time: 'night',
   weather: 'mist',
   ground: 'forest',
+  style: 'co-dong',
   terrain: {
     hills: [
       { at: [-24, 24], r: 17, h: 3.4 }, { at: [24, 24], r: 17, h: 3.4 }, { at: [-25, 4], r: 17, h: 3.8 },
@@ -483,6 +486,7 @@ const thongNhat: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'stone',
+  style: 'co-dong',
   spawn: [0, 34],
   bounds: 42,
   goal: 'Theo đại lộ tới Dinh Độc Lập',
@@ -629,6 +633,7 @@ const doiMoi: WorldSpec = {
   time: 'dusk',
   weather: 'clear',
   ground: 'stone',
+  style: 'hien-dai',
   spawn: [0, 34],
   bounds: 40,
   goal: 'Đi từ hàng chờ tới khu chợ',
@@ -770,6 +775,7 @@ const hoiNhap: WorldSpec = {
   time: 'dawn',
   weather: 'clear',
   ground: 'stone',
+  style: 'hien-dai',
   terrain: { seaBeyondZ: -24 },
   spawn: [0, 34],
   bounds: 42,

@@ -76,6 +76,7 @@ const hue: WorldSpec = {
   time: 'dawn',
   weather: 'petals',
   ground: 'stone',
+  style: 'tranh-in',
   terrain: { rivers: [{ path: [[-110, -14], [110, -14]], width: 8 }] },
   spawn: [0, 32],
   goal: 'Đi qua cầu, tới trước Ngọ Môn',
@@ -161,6 +162,7 @@ const cuuDinh: WorldSpec = {
   time: 'night',
   weather: 'embers',
   ground: 'mud',
+  style: 'tranh-in',
   terrain: { rivers: [{ path: [[-110, -62], [110, -62]], width: 26 }] },
   spawn: [0, 32],
   goal: 'Tìm nơi đúc chiếc đỉnh lớn',
@@ -280,6 +282,7 @@ const nhatTao: WorldSpec = {
   eventId: 'khang-phap-1858',
   time: 'day',
   ground: 'grass',
+  style: 'tranh-in',
   terrain: { rivers: [{ path: [[-120, -40], [-50, -30], [0, -34], [50, -28], [120, -44]], width: 40 }] },
   spawn: [0, 32],
   goal: 'Theo nghĩa quân ra bờ sông',
@@ -368,6 +371,7 @@ const huongKhe: WorldSpec = {
   time: 'dusk',
   weather: 'mist',
   ground: 'forest',
+  style: 'tranh-in',
   terrain: {
     rivers: [{ path: [[-100, -14], [-30, -2], [0, -4], [30, -7], [100, 6]], width: 6 }],
     hills: [
@@ -482,6 +486,7 @@ const nhaRong: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'stone',
+  style: 'tranh-in',
   terrain: { rivers: [{ path: [[-130, -42], [130, -42]], width: 50 }] },
   spawn: [0, 34],
   goal: 'Ra bến xem con tàu lớn',
@@ -596,6 +601,7 @@ const ngheTinh: WorldSpec = {
   time: 'dawn',
   weather: 'mist',
   ground: 'grass',
+  style: 'tranh-in',
   terrain: {
     // Con đê dài: nhiều gò nhỏ nối liền
     hills: Array.from({ length: 35 }, (_, i) => ({ at: [-102 + i * 6, DE] as [number, number], r: 9, h: 2 })),

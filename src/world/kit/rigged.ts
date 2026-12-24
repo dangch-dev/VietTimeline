@@ -40,7 +40,7 @@ export function riggedPerson(kit: Kit, look: Look, o: PersonOpts, gear: Gear): T
     Giay: '#4a382b',
     Mat: '#1d1714',
   }
-  const old = kit.spec.style === 'dong-ho' ? look.old : undefined
+  const old = kit.spec.style ? look.old : undefined
   const smooth = (part: string) => {
     const name = !old ? part : part === 'Da' ? (old === 'ong' ? 'DaOng' : 'DaBa') : part === 'Toc' ? 'TocBac' : part
     const key = `nguoi|${name}|${colors[name] ?? '#888888'}`
@@ -57,7 +57,7 @@ export function riggedPerson(kit: Kit, look: Look, o: PersonOpts, gear: Gear): T
     }
   })
   // Tranh Đông Hồ vẽ mắt thẳng lên mặt.
-  if (kit.spec.style === 'dong-ho') fig.traverse((n) => n instanceof THREE.Mesh && n.material === smooth('Mat') && (n.visible = false))
+  if (kit.spec.style) fig.traverse((n) => n instanceof THREE.Mesh && n.material === smooth('Mat') && (n.visible = false))
   // Từ 1945: sơ mi, áo dài, không còn cổ chéo, thắt lưng vải và vạt áo.
   const today = kit.theme === themes['hien-dai']
   if (today) fig.traverse((n) => n instanceof THREE.Mesh && n.material === smooth('Vien') && (n.visible = false))

@@ -7,6 +7,7 @@ import type { HistoryEvent } from '../../content/types'
 import { markVisited } from '../../lib/visited'
 import { Brief } from '../Brief'
 import { loadModels } from '../models'
+import { RoughEdge } from '../RoughEdge'
 import { Ambience } from '../sound'
 import { loadStory, photoUrl } from '.'
 import { StoryEngine, type StoryState } from './engine'
@@ -82,11 +83,12 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
   }, [brief, menu, notes, onExit])
 
   const now = typeof place === 'number' ? story?.chapters[place] : undefined
-  /** Truyện vẽ lối Đông Hồ thì khung chữ, nút cũng theo giấy điệp và nét khắc. */
-  const folk = !story || (now ?? story.chapters[0])?.world.style === 'dong-ho'
+  /** Khung chữ, nút theo cùng lối vẽ với hồi đang chơi. */
+  const style = (now ?? story?.chapters[0])?.world.style
+  const folk = !story || !!style
 
   const shell = (children: React.ReactNode) => (
-    <div role="dialog" aria-modal="true" aria-label={`Truyện: ${event.title}`} style={themeStyle(theme)} className={`fixed inset-0 z-50 overflow-hidden bg-dem text-white ${folk ? 'tranh' : ''}`}>
+    <div role="dialog" aria-modal="true" data-loi={style} aria-label={`Truyện: ${event.title}`} style={themeStyle(theme)} className={`fixed inset-0 z-50 overflow-hidden bg-dem text-white ${folk ? 'tranh' : ''}`}>
       {folk && <RoughEdge />}
       {children}
     </div>
@@ -251,18 +253,6 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
         />
       )}
     </>,
-  )
-}
-
-/** Bộ lọc làm mép khung răng cưa nhẹ như nét dao khắc gỗ. */
-function RoughEdge() {
-  return (
-    <svg aria-hidden="true" className="absolute size-0">
-      <filter id="net-khac" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" />
-        <feDisplacementMap in="SourceGraphic" scale="4.5" />
-      </filter>
-    </svg>
   )
 }
 

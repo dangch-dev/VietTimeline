@@ -40,6 +40,7 @@ const haiBaTrung: WorldSpec = {
   time: 'dawn',
   weather: 'mist',
   ground: 'grass',
+  style: 'dat-nung',
   terrain: {
     rivers: [{ path: [[62, 90], [46, 30], [44, -20], [60, -90]], width: 22 }],
     hills: [
@@ -159,6 +160,7 @@ const phuNam: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'sand',
+  style: 'dat-nung',
   terrain: {
     seaBeyondZ: -46,
     rivers: [
@@ -275,6 +277,7 @@ const chamPa: WorldSpec = {
   time: 'dusk',
   weather: 'petals',
   ground: 'grass',
+  style: 'dat-nung',
   terrain: {
     rivers: [{ path: [[-100, 12], [-20, 10], [20, 14], [100, 8]], width: 6 }],
     hills: [
@@ -322,7 +325,9 @@ const chamPa: WorldSpec = {
     kit.bridge([0, 18], [0, 6], { width: 4.5, kind: 'wood' })
     kit.range({ z: -150, n: 9, h: 50, color: '#4F4A5C', spread: 320 })
     // Đỉnh núi nhọn phía sau thánh địa
-    kit.add(kit.cone(52, 74, '#75687C', 7), 14, -158).position.y = -3
+    const peak = kit.add(kit.cone(52, 74, '#A3BDB6', 7), 14, -158)
+    peak.position.y = -3
+    peak.userData.net = 'nui'
     // Sân gạch và cụm tháp
     kit.add(kit.box(44, 0.16, 22, '#A5694D'), 0, -34, -0.04)
     kit.add(kit.box(26, 1.2, 20, '#8C5642'), 0, -56)
@@ -393,6 +398,7 @@ const baTrieu: WorldSpec = {
   time: 'day',
   weather: 'mist',
   ground: 'forest',
+  style: 'dat-nung',
   terrain: {
     hills: [
       { at: [0, -84], r: 72, h: 34 },
@@ -496,6 +502,7 @@ const lyBi: WorldSpec = {
   time: 'night',
   weather: 'mist',
   ground: 'mud',
+  style: 'dat-nung',
   terrain: {
     seaBeyondZ: -36,
     rivers: [

@@ -83,7 +83,7 @@ export class WorldEngine {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping
     this.renderer.toneMappingExposure = 1.05
 
-    if (spec.style === 'dong-ho') this.print = new DongHo(this.renderer, spec, q)
+    if (spec.style) this.print = new DongHo(this.renderer, spec, q)
 
     this.kit = new Kit(spec, theme, q)
     this.scene.add(this.kit.root)

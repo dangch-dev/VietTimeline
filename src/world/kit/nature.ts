@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { LOOKS } from '../looks'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { Area, Kit } from '../kit'
 import type { XZ } from '../types'
@@ -304,6 +305,9 @@ export function range(kit: Kit, o: RangeOpts): THREE.Group {
   g.position.set(0, -3, o.z)
   kit.root.add(g)
   const LAYERS = 3
+  // Tranh vẽ: mỗi dãy một màu, dãy sau nhạt hơn.
+  const [cool, warm, fade] = LOOKS[kit.spec.style ?? 'dong-ho'].hills.map((h) => new THREE.Color(h)) as [THREE.Color, THREE.Color, THREE.Color]
+  const flatTone = base.b > base.r * 1.12 ? cool : warm
   for (let l = 0; l < LAYERS; l++) {
     const peaks = Array.from({ length: n }, (_, i) => ({
       x: ((i + 0.5 + (kit.rand() - 0.5) * 0.8) / n - 0.5) * spread,
@@ -335,11 +339,13 @@ export function range(kit: Kit, o: RangeOpts): THREE.Group {
     for (let i = 0; i < fp.count; i++) {
       const k = Math.min(1, fp.getY(i) / (h * 0.55))
       c.copy(mist).lerp(tone, 0.25 + 0.75 * k)
+      if (kit.spec.style) c.copy(flatTone).lerp(fade, 0.18 + l * 0.2)
       col.setXYZ(i, c.r, c.g, c.b)
     }
     const m = solid(kit, flat, false)
     m.geometry.userData = { blend: true, far: true }
     m.receiveShadow = false
+    m.userData.net = 'nui'
     m.position.z = -l * 26
     g.add(m)
   }
@@ -401,7 +407,9 @@ export function field(kit: Kit, x: number, z: number, w: number, d: number): THR
         }
     }
   if (!parts.length) return g
-  g.add(solid(kit, merge(parts), false))
+  const soil = solid(kit, merge(parts), false)
+  soil.userData.net = 'san'
+  g.add(soil)
   const blades = Array.from({ length: 6 }, (_, i) => leaf(0.3, 0.075, 0.78, 0.22, 2).rotateY(i * 1.05))
   // Mức nhẹ: một nửa số khóm, mỗi khóm to hơn.
   if (kit.quality === 'nhe') {
@@ -410,7 +418,7 @@ export function field(kit: Kit, x: number, z: number, w: number, d: number): THR
     tufts.splice(0, tufts.length, ...half)
   }
   const rice = new THREE.InstancedMesh(paint(merge(blades), '#ffffff', 0.4), vertexMat(kit), tufts.length)
-  rice.userData.net = 'san'
+  rice.userData.net = 'hat'
   tufts.forEach((t, i) => {
     rice.setMatrixAt(i, t.m)
     rice.setColorAt(i, t.c)

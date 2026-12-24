@@ -18,7 +18,8 @@ const queue = [...ids]
 let bad = 0
 await Promise.all(
   Array.from({ length: 3 }, async () => {
-    const page = await browser.newPage({ viewport: { width: 960, height: 600 } })
+    // Dựng gấp đôi rồi thu về 960 x 600 để nét vẽ mảnh và gọn.
+    const page = await browser.newPage({ viewport: { width: 960, height: 600 }, deviceScaleFactor: 2 })
     let errors = []
     page.on('pageerror', (e) => errors.push(e.message))
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
@@ -27,14 +28,14 @@ await Promise.all(
       try {
         await page.goto(`${process.env.URL ?? 'http://localhost:5199'}/?canh=${id}&${finale ? 'cao-trao' : 'poster'}=1`)
         await page.waitForFunction(() => window.__sanSang, null, { timeout: 25000 })
-        await page.screenshot({ path: `${out}/${id}.jpg`, type: 'jpeg', quality: 82 })
+        await page.screenshot({ path: `${out}/${id}.jpg`, type: 'jpeg', quality: 82, scale: 'css' })
         // Truyện nhiều hồi: thêm ảnh cho trò xếp thứ tự và ôn bài.
         const more = finale ? [] : ((await page.evaluate(() => window.__anh)) ?? []).filter((n) => n !== 'the')
         if (more.length) mkdirSync(`${out}/${id}`, { recursive: true })
         for (const n of more) {
           await page.goto(`${process.env.URL ?? 'http://localhost:5199'}/?canh=${id}&anh=${n}`)
           await page.waitForFunction(() => window.__sanSang, null, { timeout: 25000 })
-          await page.screenshot({ path: `${out}/${id}/${n}.jpg`, type: 'jpeg', quality: 82 })
+          await page.screenshot({ path: `${out}/${id}/${n}.jpg`, type: 'jpeg', quality: 82, scale: 'css' })
         }
       } catch (e) {
         errors.push(e.message.split('\n')[0])

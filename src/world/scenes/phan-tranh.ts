@@ -51,6 +51,7 @@ const trinhNguyen: WorldSpec = {
   time: 'day',
   weather: 'mist',
   ground: 'mud',
+  style: 'men-lam',
   terrain: {
     rivers: [{ path: [[-150, -30], [-40, -26], [40, -30], [150, -24]], width: 32 }],
     hills: [{ at: [-62, 34], r: 34, h: 12 }, { at: [66, 40], r: 36, h: 14 }],
@@ -147,6 +148,7 @@ const hoiAn: WorldSpec = {
   time: 'dusk',
   weather: 'clear',
   ground: 'stone',
+  style: 'men-lam',
   terrain: { rivers: [{ path: [[-150, -38], [150, -38]], width: 48 }, { path: [[-150, 6], [150, 6]], width: 7 }] },
   spawn: [0, 34],
   goal: 'Qua cầu, xuống bến thuyền',
@@ -244,6 +246,7 @@ const hoangSa: WorldSpec = {
   time: 'dawn',
   weather: 'clear',
   ground: 'sand',
+  style: 'men-lam',
   terrain: {
     seaBeyondZ: -12,
     hills: [{ at: [-58, 30], r: 40, h: 24 }, { at: [62, 14], r: 34, h: 18 }],
@@ -327,6 +330,7 @@ const khaiPha: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'grass',
+  style: 'men-lam',
   terrain: { rivers: [{ path: [[-150, -18], [-50, -30], [10, -32], [60, -44], [150, -90]], width: 34 }, { path: [[32, -34], [36, 10], [70, 60]], width: 9 }] },
   spawn: [0, 34],
   goal: 'Gặp những người dựng làng',
@@ -416,6 +420,7 @@ const rachGam: WorldSpec = {
   time: 'night',
   weather: 'embers',
   ground: 'mud',
+  style: 'men-lam',
   terrain: {
     rivers: [
       { path: [[-160, -28], [160, -28]], width: 34 },
@@ -519,6 +524,7 @@ const dongDa: WorldSpec = {
   time: 'day',
   weather: 'petals',
   ground: 'grass',
+  style: 'men-lam',
   terrain: { hills: [{ at: [-66, -8], r: 26, h: 9 }, { at: [70, 6], r: 28, h: 10 }] },
   spawn: [0, 36],
   goal: 'Theo đại quân vào Thăng Long',

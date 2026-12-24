@@ -591,6 +591,7 @@ export function fire(kit: Kit, x: number, z: number, o: PuffOpts = {}): THREE.Gr
   })
   const N = 16
   const sparks = new THREE.InstancedMesh(new THREE.TetrahedronGeometry(0.045), new THREE.MeshBasicMaterial({ color: '#ffb03a' }), N)
+  sparks.userData.net = 'hat'
   sparks.frustumCulled = false
   g.add(sparks)
   const sp = Array.from({ length: N }, () => ({ k: kit.rand(), a: kit.rand() * 6.28, v: 0.35 + kit.rand() * 0.4 }))
@@ -835,7 +836,9 @@ function riggedElephant(kit: Kit, g: THREE.Group, src: NonNullable<ReturnType<ty
   const fig = cloneRig(src.scene)
   g.add(fig)
   fig.traverse((n) => {
-    if (n instanceof THREE.Mesh) n.frustumCulled = false
+    if (!(n instanceof THREE.Mesh)) return
+    n.frustumCulled = false
+    n.userData.net = 'voi'
   })
   deco.position.set(neck[0], neck[1] + 0.05, neck[2] + 0.03)
   g.add(deco)

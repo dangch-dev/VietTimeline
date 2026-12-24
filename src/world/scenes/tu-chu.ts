@@ -36,6 +36,7 @@ const bachDang938: WorldSpec = {
   time: 'dawn',
   weather: 'mist',
   ground: 'mud',
+  style: 'dong-ho',
   terrain: {
     rivers: [{ path: [[-160, -40], [160, -40]], width: 68 }],
     hills: [{ at: [-34, 26], r: 22, h: 5 }, { at: [38, 24], r: 20, h: 4 }],
@@ -234,6 +235,7 @@ const doiDo1010: WorldSpec = {
   time: 'day',
   weather: 'petals',
   ground: 'grass',
+  style: 'dong-ho',
   terrain: {
     rivers: [{ path: [[90, 60], [40, 24], [32, -18], [62, -70], [150, -100]], width: 26 }],
   },
@@ -342,6 +344,7 @@ const chongTong1077: WorldSpec = {
   time: 'dusk',
   weather: 'clear',
   ground: 'grass',
+  style: 'dong-ho',
   terrain: {
     rivers: [{ path: [[-160, -22], [-50, -34], [0, -31], [50, -36], [160, -20]], width: 28 }],
     hills: [{ at: [0, 1], r: 16, h: 3 }, { at: [-44, 14], r: 18, h: 6 }, { at: [44, 12], r: 18, h: 5 }],
@@ -449,6 +452,7 @@ const nhaHo1400: WorldSpec = {
   time: 'day',
   weather: 'clear',
   ground: 'sand',
+  style: 'dong-ho',
   terrain: { hills: [{ at: [-70, -50], r: 34, h: 14 }, { at: [72, -60], r: 36, h: 16 }] },
   spawn: [0, 33],
   goal: 'Khám phá tòa thành đá khổng lồ',
@@ -587,6 +591,7 @@ const lamSon1418: WorldSpec = {
   time: 'dawn',
   weather: 'mist',
   ground: 'forest',
+  style: 'dong-ho',
   terrain: {
     hills: [
       { at: [-46, -8], r: 34, h: 17 }, { at: [46, -14], r: 34, h: 18 },
@@ -692,6 +697,7 @@ const leThanhTong1460: WorldSpec = {
   time: 'day',
   weather: 'petals',
   ground: 'stone',
+  style: 'dong-ho',
   spawn: [0, 34],
   goal: 'Tìm tên người đỗ trên bia đá',
   npcs: [

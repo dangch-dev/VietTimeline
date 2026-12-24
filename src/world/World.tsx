@@ -8,6 +8,7 @@ import { markVisited } from '../lib/visited'
 import { Brief } from './Brief'
 import { WorldEngine, type EngineState } from './engine'
 import { loadModels } from './models'
+import { RoughEdge } from './RoughEdge'
 import { loadScene } from './scenes'
 import { Ambience } from './sound'
 import { photoUrl } from './story'
@@ -106,10 +107,13 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
   const talking = spec?.npcs.find((n) => n.id === state.talking)
   const next = events[events.findIndex((e) => e.id === event.id) + 1]
   const film = phase === 'intro' || phase === 'finale' || phase === 'end'
+  /** Khung chữ, nút theo cùng lối vẽ với cảnh. */
+  const folk = !spec || !!spec.style
   const remaining = spec ? spec.npcs.length - state.met.length : 0
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={`Khung cảnh: ${event.title}`} style={themeStyle(theme)} className="fixed inset-0 z-50 overflow-hidden bg-dem text-white">
+    <div role="dialog" aria-modal="true" data-loi={spec?.style} aria-label={`Khung cảnh: ${event.title}`} style={themeStyle(theme)} className={`fixed inset-0 z-50 overflow-hidden bg-dem text-white ${folk ? 'tranh' : ''}`}>
+      {folk && <RoughEdge />}
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full touch-none outline-none" />
       {!still && (
         <>
@@ -121,7 +125,7 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
 
           <header className="absolute inset-x-0 top-0 z-10 flex items-center gap-2 p-3 md:p-4">
             <Hud onClick={onExit}>Dòng thời gian</Hud>
-            <p className="ml-2 min-w-0 truncate text-sm font-medium [text-shadow:0_1px_6px_rgb(0_0_0/.7)] max-sm:hidden">
+            <p className="dai-chu ml-2 min-w-0 truncate text-sm font-medium [text-shadow:0_1px_6px_rgb(0_0_0/.7)] max-sm:hidden">
               {event.yearDisplay}, {event.title}
             </p>
             <span className="ml-auto" />
@@ -156,11 +160,11 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
 
           {spec && built && phase === 'intro' && (
             <div className="absolute inset-x-0 bottom-[15vh] flex flex-col items-center gap-2 px-6 text-center [text-shadow:0_2px_18px_rgb(0_0_0/.75)]">
-              <p className="hien font-serif text-3xl tabular-nums md:text-5xl">{event.yearDisplay}</p>
-              <h2 className="hien font-serif text-4xl font-semibold md:text-7xl" style={{ animationDelay: '.35s' }}>
+              <p className="dai-chu hien font-serif text-3xl tabular-nums md:text-5xl">{event.yearDisplay}</p>
+              <h2 className="dai-chu hien font-serif text-4xl font-semibold md:text-7xl" style={{ animationDelay: '.35s' }}>
                 {event.title}
               </h2>
-              <p className="hien text-lg" style={{ animationDelay: '.9s' }}>
+              <p className="dai-chu hien text-lg" style={{ animationDelay: '.9s' }}>
                 {spec.goal}
               </p>
               <Hud autoFocus onClick={() => engine.current?.skipIntro()}>
@@ -184,7 +188,7 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
                   Xem lại đoạn phim
                 </Hud>
               )}
-              <p className="text-center text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.85)]">
+              <p className="dai-chu text-center text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.85)]">
                 <span className="tabular-nums">
                   Đã gặp {state.met.length}/{spec.npcs.length}.
                 </span>{' '}
@@ -198,10 +202,10 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
 
           {spec && (phase === 'finale' || phase === 'end') && (
             <div className="absolute inset-x-0 bottom-[12vh] flex flex-col items-center gap-3 px-6 text-center [text-shadow:0_2px_18px_rgb(0_0_0/.8)]">
-              <h2 className="hien font-serif text-4xl font-semibold md:text-6xl" style={{ animationDelay: '1s' }}>
+              <h2 className="dai-chu hien font-serif text-4xl font-semibold md:text-6xl" style={{ animationDelay: '1s' }}>
                 {spec.finale.title}
               </h2>
-              <p className="hien max-w-[40ch] text-lg text-balance" style={{ animationDelay: '2.4s' }}>
+              <p className="dai-chu hien max-w-[40ch] text-lg text-balance" style={{ animationDelay: '2.4s' }}>
                 {spec.finale.line}
               </p>
               {phase === 'end' ? (
@@ -245,8 +249,8 @@ function Dialogue({ npc, onEnd }: { npc: WorldSpec['npcs'][number]; onEnd: () =>
 
   return (
     <div className="absolute inset-x-0 bottom-0 flex justify-center p-3 md:pb-10">
-      <div className="hien w-full max-w-2xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
-        <p className="text-sm font-semibold text-[#f0c987]">{npc.name}</p>
+      <div className="khung hien w-full max-w-2xl rounded-lg border border-white/15 bg-dem/88 p-4 md:p-6">
+        <p className="ten-nguoi text-sm font-semibold text-[#f0c987]">{npc.name}</p>
         <p key={`${step}-${answer}`} aria-live="polite" className="hien mt-1 min-h-[2.6em] font-serif text-[1.45rem] leading-snug md:text-[1.7rem]">
           {text}
         </p>

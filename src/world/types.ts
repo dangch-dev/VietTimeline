@@ -1,5 +1,6 @@
 import type * as THREE from 'three'
 import type { Kit } from './kit'
+import type { Style } from './looks'
 
 /** Hệ tọa độ: mét, y hướng lên. Người chơi xuất phát quanh z = +30 và nhìn về -z (phía xa). */
 export type XZ = [x: number, z: number]
@@ -43,8 +44,8 @@ export interface WorldSpec {
   timeTo?: TimeOfDay
   weather?: 'clear' | 'mist' | 'rain' | 'embers' | 'petals'
   ground: 'grass' | 'mud' | 'sand' | 'stone' | 'forest'
-  /** Lối vẽ: tranh Đông Hồ (dongho.ts). Bỏ trống là 3D thường. */
-  style?: 'dong-ho'
+  /** Lối vẽ theo thời kỳ (looks.ts). Bỏ trống là 3D thường. */
+  style?: Style
   terrain?: {
     /** Lòng sông, nước ở y = -0.6. Người chơi không lội được, chỉ đi trên cầu hoặc kit.deck. */
     rivers?: { path: XZ[]; width: number }[]
