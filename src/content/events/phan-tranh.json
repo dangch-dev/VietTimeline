@@ -1,0 +1,168 @@
+[
+  {
+    "id": "trinh-nguyen",
+    "eraId": "phan-tranh",
+    "yearStart": 1533,
+    "yearEnd": 1672,
+    "yearDisplay": "1533 – 1672",
+    "dynasty": "Lê trung hưng",
+    "title": "Trịnh – Nguyễn phân tranh",
+    "hook": "Vì sao một dòng sông chia đôi đất nước?",
+    "keywords": ["Nam – Bắc triều", "Sông Gianh", "Lũy Thầy"],
+    "causes": [{ "eventId": "le-thanh-tong-1460", "label": "Sau thời thịnh trị, nhà Lê sơ suy yếu" }],
+    "detail": {
+      "context": "Năm 1527, Mạc Đăng Dung lập nhà Mạc. Năm 1533, Nguyễn Kim lập lại nhà Lê ở Thanh Hóa, hình thành Nam triều và Bắc triều.",
+      "course": "Nam triều thắng thế năm 1592. Sau đó họ Trịnh và họ Nguyễn mâu thuẫn, đánh nhau bảy lần từ năm 1627 đến năm 1672.",
+      "result": "Không bên nào thắng hẳn. Sông Gianh thành ranh giới giữa Đàng Ngoài và Đàng Trong.",
+      "meaning": "Chiến tranh kéo dài làm dân khổ cực, gia đình li tán, đất nước bị chia cắt."
+    },
+    "curriculumLinks": [
+      { "grade": 8, "topic": "Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn", "lesson": "Bài 5", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Bài 5. Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn, Lịch sử 8 (Loigiaihay)", "url": "https://loigiaihay.com/bai-5-cuoc-xung-dot-nam-bac-trieu-va-trinh-nguyen-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a149622.html" },
+      { "title": "Đàng Trong, Đàng Ngoài và sông Gianh, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-ct/lich-su-lop-8-trang-28.jsp" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "hoi-an",
+    "eraId": "phan-tranh",
+    "yearStart": 1600,
+    "yearEnd": 1700,
+    "yearDisplay": "Thế kỉ XVII",
+    "dynasty": "Chúa Nguyễn",
+    "title": "Thương cảng Hội An",
+    "hook": "Thuyền buôn khắp nơi cập một bến sông.",
+    "keywords": ["Thương cảng", "Chùa Cầu", "Giao thương"],
+    "causes": [{ "eventId": "trinh-nguyen", "label": "Chúa Nguyễn khuyến khích buôn bán" }],
+    "detail": {
+      "context": "Hội An nằm gần cửa sông Thu Bồn, thuận đường biển. Chúa Nguyễn cho thương nhân nước ngoài đến buôn bán, lập phố.",
+      "course": "Thuyền Nhật Bản, Trung Hoa và phương Tây đến mua bán tơ lụa, gốm sứ, trầm hương. Phố Nhật, phố Hoa, phố Việt ở cạnh nhau.",
+      "result": "Thế kỉ XVII, Hội An là thương cảng sầm uất của Đàng Trong. Từ cuối thế kỉ XVIII, cảng suy tàn dần.",
+      "meaning": "Hội An là nơi nhiều nền văn hóa gặp gỡ. Phố cổ được UNESCO ghi danh Di sản Văn hóa Thế giới năm 1999."
+    },
+    "curriculumLinks": [
+      { "grade": 4, "topic": "Phố cổ Hội An", "lesson": "Bài 20", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI – XVIII", "lesson": "Bài 9", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Nhớ về thương cảng Hội An (Báo Pháp luật Việt Nam)", "url": "https://baophapluat.vn/nho-ve-thuong-cang-hoi-an-post551040.html" },
+      { "title": "Về phố cổ Hội An (Báo Văn hóa)", "url": "https://baovanhoa.vn/ve-pho-co-hoi-an-103851.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "hoang-sa",
+    "eraId": "phan-tranh",
+    "yearStart": 1650,
+    "yearEnd": 1802,
+    "yearDisplay": "Thế kỉ XVII – XVIII",
+    "dynasty": "Chúa Nguyễn",
+    "title": "Hải đội Hoàng Sa",
+    "hook": "Những con thuyền nhỏ ra giữ biển lớn.",
+    "keywords": ["Hoàng Sa", "Trường Sa", "Chủ quyền"],
+    "causes": [{ "eventId": "trinh-nguyen", "label": "Chúa Nguyễn quản lý biển Đàng Trong" }],
+    "detail": {
+      "context": "Từ thế kỉ XVII, chúa Nguyễn lập đội Hoàng Sa, sau có thêm đội Bắc Hải, để quản lý Hoàng Sa và Trường Sa.",
+      "course": "Mỗi năm, 70 suất đinh đội Hoàng Sa ra đảo từ tháng Hai đến tháng Tám âm lịch, thu sản vật và hàng hóa từ tàu đắm.",
+      "result": "Hoạt động có tổ chức, liên tục nhiều đời. Tây Sơn rồi nhà Nguyễn tiếp tục duy trì.",
+      "meaning": "Đây là bằng chứng Việt Nam đã xác lập, thực thi chủ quyền với Hoàng Sa và Trường Sa từ sớm."
+    },
+    "curriculumLinks": [
+      { "grade": 2, "topic": "Tiếng Việt: Khám phá đáy biển ở Trường Sa", "lesson": "Bài 28", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Biển, đảo Việt Nam", "lesson": "Bài 3", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII", "lesson": "Bài 6", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Việt Nam và Biển Đông", "lesson": "Bài 13", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Chúa Nguyễn thực thi chủ quyền ở Hoàng Sa, Trường Sa, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-kn/lich-su-lop-8-trang-29.jsp" },
+      { "title": "Đội hùng binh Hoàng Sa trong sâu thẳm Lý Sơn (Tuổi Trẻ)", "url": "https://tuoitre.vn/doi-hung-binh-hoang-sa-trong-sau-tham-ly-son-20190420175810263.htm" },
+      { "title": "Lễ khao lề thế lính Hoàng Sa ở đảo Lý Sơn (Đại Đoàn Kết)", "url": "https://daidoanket.vn/le-khao-le-the-linh-hoang-sa-o-dao-ly-son-10065485.html" },
+      { "title": "Tưởng niệm Hải đội Hoàng Sa (VnExpress)", "url": "https://vnexpress.net/tuong-niem-hai-doi-hoang-sa-2227738.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "khai-pha-nam-bo",
+    "eraId": "phan-tranh",
+    "yearStart": 1698,
+    "yearEnd": 1698,
+    "yearDisplay": "1698",
+    "dynasty": "Chúa Nguyễn",
+    "title": "Lập phủ Gia Định",
+    "hook": "Nhiều cộng đồng cùng dựng xóm làng bên sông.",
+    "keywords": ["Nguyễn Hữu Cảnh", "Gia Định", "Khai hoang"],
+    "causes": [{ "eventId": "trinh-nguyen", "label": "Tránh binh đao, nhiều người vào Nam" }],
+    "detail": {
+      "context": "Trước năm 1698, vùng đất này đã có người Khmer và các cư dân bản địa. Người Việt, người Hoa lần lượt đến làm ăn.",
+      "course": "Năm 1698, chúa Nguyễn cử Nguyễn Hữu Cảnh vào kinh lược. Ông lập phủ Gia Định, gồm hai huyện Phước Long và Tân Bình.",
+      "result": "Làng xóm được tổ chức, ruộng đất ghi vào sổ. Đến năm 1757, chính quyền chúa Nguyễn hoàn thiện trên đất Nam Bộ.",
+      "meaning": "Người Việt, Khmer, Chăm, Hoa cùng khai khẩn, chung sống, tạo nên vùng đất trù phú và văn hóa đa dạng."
+    },
+    "curriculumLinks": [
+      { "grade": 4, "topic": "Thành phố Hồ Chí Minh", "lesson": "Bài 25", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII", "lesson": "Bài 6", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Bài 6. Khai phá vùng đất phía Nam, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-kn/lich-su-lop-8-trang-29.jsp" },
+      { "title": "Lễ Thành hầu Nguyễn Hữu Cảnh (Báo Pháp luật Việt Nam)", "url": "https://baophapluat.vn/le-thanh-hau-nguyen-huu-canh-danh-tuong-co-cong-mo-coi-phuong-nam-post411674.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "rach-gam-1785",
+    "eraId": "phan-tranh",
+    "yearStart": 1785,
+    "yearEnd": 1785,
+    "yearDisplay": "1785",
+    "dynasty": "Tây Sơn",
+    "title": "Rạch Gầm – Xoài Mút",
+    "hook": "Cả khúc sông Tiền biến thành một chiếc bẫy.",
+    "keywords": ["Nguyễn Huệ", "Tây Sơn", "Phục kích"],
+    "causes": [{ "eventId": "trinh-nguyen", "label": "Chia cắt lâu dài, dân nghèo nổi dậy" }],
+    "detail": {
+      "context": "Năm 1771, ba anh em Tây Sơn khởi nghĩa. Nguyễn Ánh thua trận, cầu viện vua Xiêm. Giữa năm 1784, quân Xiêm kéo vào Gia Định.",
+      "course": "Đêm 18 rạng 19 – 1 – 1785, Nguyễn Huệ nhử thuyền địch vào khúc sông từ Rạch Gầm đến Xoài Mút, rồi chặn đánh hai đầu.",
+      "result": "Phần lớn thủy quân Xiêm bị đánh tan. Số còn lại rút chạy về nước.",
+      "meaning": "Một trong những trận thủy chiến lớn nhất của dân tộc, cho thấy tài cầm quân của Nguyễn Huệ."
+    },
+    "curriculumLinks": [
+      { "grade": 8, "topic": "Phong trào Tây Sơn", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Nhìn lại trận Rạch Gầm – Xoài Mút năm 1785 (Giáo dục Việt Nam)", "url": "https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-rach-gam-xoai-mut-nam-1785-post205619.gd" },
+      { "title": "Bài 8. Phong trào Tây Sơn, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-kn/bai-8-phong-trao-tay-son.jsp" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "dong-da-1789",
+    "eraId": "phan-tranh",
+    "yearStart": 1789,
+    "yearEnd": 1789,
+    "yearDisplay": "1789",
+    "dynasty": "Tây Sơn",
+    "title": "Ngọc Hồi – Đống Đa",
+    "hook": "Một cái Tết hành quân thần tốc về Thăng Long.",
+    "keywords": ["Quang Trung", "Tết Kỷ Dậu", "Voi chiến"],
+    "causes": [{ "eventId": "rach-gam-1785", "label": "Tây Sơn lớn mạnh, tiến ra Bắc" }],
+    "detail": {
+      "context": "Cuối năm 1788, Lê Chiêu Thống cầu viện, 29 vạn quân Thanh tràn vào Thăng Long. Nguyễn Huệ lên ngôi, lấy hiệu Quang Trung.",
+      "course": "Quân Tây Sơn hành quân gấp ra Bắc, mở trận từ đêm giao thừa. Sáng mùng 5 Tết Kỷ Dậu, hạ đồn Ngọc Hồi và Đống Đa.",
+      "result": "Ngày 30 – 1 – 1789, Quang Trung vào Thăng Long. Tôn Sĩ Nghị bỏ chạy, quân Thanh tan vỡ.",
+      "meaning": "Nền độc lập được giữ vững. Đây là một trong những chiến thắng thần tốc nhất lịch sử dân tộc."
+    },
+    "curriculumLinks": [
+      { "grade": 2, "topic": "Tiếng Việt: Đất nước chúng mình", "lesson": "Bài 25", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Phong trào Tây Sơn", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Nhìn lại trận Ngọc Hồi – Đống Đa năm 1789 (Giáo dục Việt Nam)", "url": "https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-ngoc-hoi-dong-da-nam-1789-post195246.gd" },
+      { "title": "Bài 8. Phong trào Tây Sơn, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-kn/bai-8-phong-trao-tay-son.jsp" }
+    ],
+    "reviewStatus": "draft"
+  }
+]

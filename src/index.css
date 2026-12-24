@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+/*
+ * Dòng thời gian theo tinh thần phòng trưng bày khảo cổ: nền giấy sáng, viền tóc, chữ serif.
+ * Màu thời kỳ là biến có kiểu nên chuyển mượt khi đổi thời kỳ.
+ */
+@property --color-nen { syntax: '<color>'; inherits: true; initial-value: #f4efe2; }
+@property --color-giay { syntax: '<color>'; inherits: true; initial-value: #fcfaf3; }
+@property --color-nhan { syntax: '<color>'; inherits: true; initial-value: #a62c2b; }
+@property --color-nhan2 { syntax: '<color>'; inherits: true; initial-value: #b88a3b; }
+@property --color-phu { syntax: '<color>'; inherits: true; initial-value: #5c7a6b; }
+@property --color-chu { syntax: '<color>'; inherits: true; initial-value: #a62c2b; }
+
+@theme inline {
+  --color-nen: var(--color-nen);
+  --color-giay: var(--color-giay);
+  --color-nhan: var(--color-nhan);
+  --color-nhan2: var(--color-nhan2);
+  --color-phu: var(--color-phu);
+  --color-chu: var(--color-chu);
+}
+@theme {
+  --color-muc: #1c1b18;
+  --color-muc-nhat: #57534a;
+  --color-toc: rgb(28 27 24 / 0.16);
+  --color-dem: #14171d;
+  --font-sans: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-serif: 'Noto Serif Display Variable', 'Noto Serif', Georgia, serif;
+}
+
+/* Laptop màn thấp: dồn chỗ để thẻ không bị cắt. */
+@custom-variant thap (@media (min-width: 768px) and (max-height: 720px));
+
+@layer base {
+  body {
+    background: #f4efe2;
+    color: var(--color-muc);
+    font-family: var(--font-sans);
+  }
+  button,
+  [role='slider'] {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+.doi-mau {
+  transition:
+    --color-nen 0.6s ease-out,
+    --color-giay 0.6s ease-out,
+    --color-nhan 0.6s ease-out,
+    --color-nhan2 0.6s ease-out,
+    --color-phu 0.6s ease-out,
+    --color-chu 0.6s ease-out;
+}
+
+.hat-nhieu {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes hien {
+  from { opacity: 0; transform: translateY(10px); }
+}
+.hien { animation: hien 0.5s ease-out backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Vòng nhịp hò: thu nhỏ dần, chạm vòng vàng đúng lúc phải kéo. */
+@keyframes vong-nhip {
+  from { transform: scale(1.9); opacity: 0.15; }
+  to { transform: scale(1); opacity: 1; }
+}
+.vong-nhip { animation: vong-nhip 1.2s linear both; }

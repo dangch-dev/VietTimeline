@@ -1,0 +1,458 @@
+[
+  {
+    "id": "bach-dang-938",
+    "eraId": "tu-chu",
+    "yearStart": 938,
+    "yearEnd": 938,
+    "yearDisplay": "938",
+    "dynasty": "Ngô",
+    "title": "Chiến thắng Bạch Đằng",
+    "hook": "Bãi cọc và thủy triều chấm dứt hơn nghìn năm Bắc thuộc.",
+    "keywords": [
+      "Ngô Quyền",
+      "Bãi cọc",
+      "Độc lập"
+    ],
+    "causes": [
+      {
+        "eventId": "ly-bi",
+        "label": "Nối tiếp bao đời đấu tranh giành độc lập"
+      }
+    ],
+    "detail": {
+      "context": "Năm 937, Kiều Công Tiễn giết Dương Đình Nghệ để đoạt quyền. Năm 938, Ngô Quyền kéo quân trị tội, Công Tiễn cầu cứu Nam Hán.",
+      "course": "Cuối năm 938, Ngô Quyền nhử thủy quân Lưu Hoằng Tháo vượt bãi cọc lúc triều lên, rồi phản công khi triều rút.",
+      "result": "Thuyền địch vướng cọc và vỡ nhiều. Hoằng Tháo tử trận, vua Nam Hán rút quân.",
+      "meaning": "Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa. Thời kì độc lập lâu dài bắt đầu."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 1,
+        "topic": "Làm quen: trận Bạch Đằng",
+        "mention": "suggested",
+        "bookEdition": "Gợi ý của dự án"
+      },
+      {
+        "grade": 5,
+        "topic": "Đấu tranh giành độc lập thời kì Bắc thuộc",
+        "lesson": "Bài 8",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 6,
+        "topic": "Bước ngoặt lịch sử đầu thế kỉ X",
+        "lesson": "Bài 18",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Chiến tranh bảo vệ Tổ quốc",
+        "lesson": "Bài 7",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Nhìn lại trận chiến trên sông Bạch Đằng năm 938 (Giáo dục Việt Nam)",
+        "url": "https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-chien-tren-song-bach-dang-nam-938-post187296.gd"
+      },
+      {
+        "title": "Đất nước buổi đầu độc lập, Lịch sử 7 (Loigiaihay)",
+        "url": "https://loigiaihay.com/ly-thuyet-dat-nuoc-buoi-dau-doc-lap-lich-su-7-ket-noi-tri-thuc-a187314.html"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "doi-do-1010",
+    "eraId": "tu-chu",
+    "yearStart": 1010,
+    "yearEnd": 1010,
+    "yearDisplay": "1010",
+    "dynasty": "Lý",
+    "title": "Dời đô về Thăng Long",
+    "hook": "Vua Lý dời đô từ Hoa Lư ra Thăng Long.",
+    "keywords": [
+      "Lý Công Uẩn",
+      "Chiếu dời đô",
+      "Kinh đô"
+    ],
+    "causes": [
+      {
+        "eventId": "bach-dang-938",
+        "label": "Có độc lập, cần kinh đô để phát triển"
+      }
+    ],
+    "detail": {
+      "context": "Năm 1009, Lý Công Uẩn lên ngôi, lập ra nhà Lý. Kinh đô Hoa Lư nhiều núi, dễ phòng thủ nhưng chật hẹp.",
+      "course": "Năm 1010, vua ban Chiếu dời đô, chọn thành Đại La ở vùng đất bằng phẳng, trung tâm và thuận đường sông.",
+      "result": "Đại La được đổi tên thành Thăng Long, nghĩa là rồng bay lên.",
+      "meaning": "Đất nước chuyển từ thế phòng thủ sang phát triển. Thăng Long, nay là Hà Nội, trở thành trung tâm lâu dài."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 4,
+        "topic": "Thăng Long – Hà Nội",
+        "lesson": "Bài 12",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 5,
+        "topic": "Triều Lý và việc định đô ở Thăng Long",
+        "lesson": "Bài 9",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 7,
+        "topic": "Nhà Lý xây dựng và phát triển nước Đại Việt",
+        "lesson": "Bài 11",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 10,
+        "topic": "Văn minh Đại Việt",
+        "lesson": "Bài 10",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Chiếu dời đô năm 1010 (Cổng thông tin Thủ đô, tiếng Anh)",
+        "url": "https://thanglong.chinhphu.vn/english/the-royal-edict-on-the-transfer-of-the-capital-of-thang-long-in-the-year-1010-110109.htm"
+      },
+      {
+        "title": "Tìm thấy mộc bản khắc Chiếu dời đô cổ nhất (VnExpress)",
+        "url": "https://vnexpress.net/tim-thay-moc-ban-khac-chieu-doi-do-co-nhat-2174178.html"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "chong-tong-1077",
+    "eraId": "tu-chu",
+    "yearStart": 1075,
+    "yearEnd": 1077,
+    "yearDisplay": "1075 – 1077",
+    "dynasty": "Lý",
+    "title": "Kháng chiến chống Tống",
+    "hook": "Lý Thường Kiệt chặn quân Tống bên sông Như Nguyệt.",
+    "keywords": [
+      "Lý Thường Kiệt",
+      "Như Nguyệt",
+      "Giảng hòa"
+    ],
+    "causes": [
+      {
+        "eventId": "doi-do-1010",
+        "label": "Nhà Lý vững mạnh, chủ động giữ nước"
+      }
+    ],
+    "detail": {
+      "context": "Nhà Tống chuẩn bị đánh Đại Việt, tích trữ lương thực và khí giới ở vùng biên giới.",
+      "course": "Cuối năm 1075, quân ta đánh trước sang đất Tống, hạ thành Ung Châu. Đầu năm 1077, quân Tống bị chặn ở phòng tuyến Như Nguyệt.",
+      "result": "Quân ta bất ngờ vượt sông phản công. Lý Thường Kiệt chủ động đề nghị giảng hòa, quân Tống rút về nước.",
+      "meaning": "Nền độc lập được giữ vững. Cách đánh chủ động và kết thúc bằng hòa đàm trở thành bài học lớn."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 5,
+        "topic": "Triều Lý, qua câu chuyện Lý Thường Kiệt",
+        "lesson": "Bài 9",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 7,
+        "topic": "Cuộc kháng chiến chống quân xâm lược Tống",
+        "lesson": "Bài 12",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Chiến tranh bảo vệ Tổ quốc",
+        "lesson": "Bài 7",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kháng chiến chống Tống 1075 – 1077, Lịch sử 7 (Loigiaihay)",
+        "url": "https://loigiaihay.com/ly-thuyet-cuoc-khang-chien-chong-quan-xam-luoc-tong-1075-1077-lich-su-7-ket-noi-tri-thuc-a187366.html"
+      },
+      {
+        "title": "Hệ thống di tích phòng tuyến sông Như Nguyệt (Tạp chí Quản lý nhà nước)",
+        "url": "https://www.quanlynhanuoc.vn/?p=69210"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "bach-dang-1288",
+    "eraId": "tu-chu",
+    "yearStart": 1288,
+    "yearEnd": 1288,
+    "yearDisplay": "1288",
+    "dynasty": "Trần",
+    "title": "Đại thắng Bạch Đằng",
+    "hook": "Kế cọc gỗ năm xưa lại đánh tan thủy quân Nguyên.",
+    "keywords": [
+      "Trần Quốc Tuấn",
+      "Mông – Nguyên",
+      "Thủy triều"
+    ],
+    "causes": [
+      {
+        "eventId": "bach-dang-938",
+        "label": "Kế thừa cách đánh cọc gỗ, 350 năm sau"
+      }
+    ],
+    "detail": {
+      "context": "Cuối năm 1287, quân Nguyên đánh Đại Việt lần thứ ba. Trần Khánh Dư phá đoàn thuyền lương ở Vân Đồn, quân Nguyên thiếu ăn phải rút.",
+      "course": "Tháng 4 năm 1288, thuyền Ô Mã Nhi rút theo sông Bạch Đằng. Quân Trần nhử vào bãi cọc, chờ triều rút rồi tổng tiến công.",
+      "result": "Thủy quân Nguyên bị tiêu diệt, Ô Mã Nhi bị bắt sống.",
+      "meaning": "Chấm dứt ba lần xâm lược của quân Mông – Nguyên, giữ vững độc lập của Đại Việt."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 2,
+        "topic": "Tiếng Việt: Bóp nát quả cam (Trần Quốc Toản)",
+        "lesson": "Bài 23",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 5,
+        "topic": "Triều Trần và kháng chiến chống Mông – Nguyên",
+        "lesson": "Bài 10",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 7,
+        "topic": "Ba lần kháng chiến chống quân xâm lược Mông – Nguyên",
+        "lesson": "Bài 14",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Chiến tranh bảo vệ Tổ quốc",
+        "lesson": "Bài 7",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Kháng chiến chống quân Nguyên 1287 – 1288, Lịch sử 7 (VietJack)",
+        "url": "https://www.vietjack.com/lich-su-7-kn/cau-hoi-trang-72-lich-su-lop-7-ket-noi.jsp"
+      },
+      {
+        "title": "Nghiên cứu di tích Thiên Long Uyển (Tạp chí ĐH Hạ Long)",
+        "url": "https://vjol.info.vn/halong/article/download/77139/65664/"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "nha-ho-1400",
+    "eraId": "tu-chu",
+    "yearStart": 1400,
+    "yearEnd": 1407,
+    "yearDisplay": "1400 – 1407",
+    "dynasty": "Hồ",
+    "title": "Nhà Hồ và cải cách",
+    "hook": "Hồ Quý Ly cải cách táo bạo nhưng chưa được lòng dân.",
+    "keywords": [
+      "Hồ Quý Ly",
+      "Tiền giấy",
+      "Hạn điền"
+    ],
+    "causes": [],
+    "detail": {
+      "context": "Cuối thế kỉ XIV, nhà Trần suy yếu, mất mùa và khởi nghĩa nổ ra nhiều nơi. Hồ Quý Ly nắm dần quyền lực.",
+      "course": "Hồ Quý Ly phát hành tiền giấy, hạn chế ruộng tư, xây thành Tây Đô, đề cao chữ Nôm. Năm 1400, ông lên ngôi, lập nước Đại Ngu.",
+      "result": "Cải cách chưa được lòng dân. Cuối năm 1406 quân Minh xâm lược, đến giữa năm 1407 nhà Hồ thất bại.",
+      "meaning": "Là cuộc cải cách táo bạo và toàn diện, đồng thời là bài học về lòng dân khi giữ nước."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 7,
+        "topic": "Nước Đại Ngu thời Hồ",
+        "lesson": "Bài 15",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Cuộc cải cách của Hồ Quý Ly và triều Hồ",
+        "lesson": "Bài 9",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cải cách của Hồ Quý Ly, Lịch sử 11 (VietJack)",
+        "url": "https://vietjack.com/lich-su-11-cd/lich-su-11-trang-65.jsp"
+      },
+      {
+        "title": "Hồ Quý Ly và triều Hồ, Lịch sử 11 (VietJack)",
+        "url": "https://vietjack.com/lich-su-11-kn/ly-thuyet-bai-9-cuoc-cach-mang-cua-ho-quy-ly-va-trieu-ho.jsp"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "lam-son-1418",
+    "eraId": "tu-chu",
+    "yearStart": 1418,
+    "yearEnd": 1427,
+    "yearDisplay": "1418 – 1427",
+    "dynasty": "Thuộc Minh",
+    "title": "Khởi nghĩa Lam Sơn",
+    "hook": "Lê Lợi cùng nghĩa quân mười năm đánh đuổi quân Minh.",
+    "keywords": [
+      "Lê Lợi",
+      "Nguyễn Trãi",
+      "Chi Lăng"
+    ],
+    "causes": [
+      {
+        "eventId": "nha-ho-1400",
+        "label": "Nhà Hồ thất bại, nhà Minh đô hộ"
+      }
+    ],
+    "detail": {
+      "context": "Từ năm 1407, nhà Minh đô hộ và bóc lột nặng nề. Nhiều cuộc nổi dậy bị dập tắt.",
+      "course": "Năm 1418, Lê Lợi dựng cờ ở Lam Sơn. Nghĩa quân thắng lớn ở Tốt Động, Chúc Động (1426) và Chi Lăng, Xương Giang (1427).",
+      "result": "Tháng 12 năm 1427, Vương Thông xin hòa ở Hội thề Đông Quan. Tháng 1 năm 1428, quân Minh rút hết về nước.",
+      "meaning": "Kết thúc 20 năm đô hộ của nhà Minh. Năm 1428, Lê Lợi lên ngôi, lập ra nhà Lê sơ."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 2,
+        "topic": "Tiếng Việt: Hồ Gươm",
+        "lesson": "Bài 29",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 5,
+        "topic": "Khởi nghĩa Lam Sơn và triều Hậu Lê",
+        "lesson": "Bài 12",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 7,
+        "topic": "Khởi nghĩa Lam Sơn",
+        "lesson": "Bài 16",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Chiến tranh giải phóng dân tộc: khởi nghĩa Lam Sơn",
+        "lesson": "Bài 8",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Khởi nghĩa Lam Sơn, Lịch sử 7 (VietJack)",
+        "url": "https://vietjack.com/lich-su-7-kn/ly-thuyet-bai-16-khoi-nghia-lam-son-1418-1427.jsp"
+      },
+      {
+        "title": "Lê Thái Tổ, người anh hùng giải phóng dân tộc (Nhân Dân)",
+        "url": "https://nhandan.vn/le-thai-to-nguoi-anh-hung-giai-phong-dan-toc-post484763.html"
+      }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "le-thanh-tong-1460",
+    "eraId": "tu-chu",
+    "yearStart": 1460,
+    "yearEnd": 1497,
+    "yearDisplay": "1460 – 1497",
+    "dynasty": "Lê sơ",
+    "title": "Cải cách Lê Thánh Tông",
+    "hook": "Vua ban luật, trọng học hành, đưa Đại Việt tới thịnh trị.",
+    "keywords": [
+      "Luật Hồng Đức",
+      "Đạo thừa tuyên",
+      "Bia Tiến sĩ"
+    ],
+    "causes": [
+      {
+        "eventId": "lam-son-1418",
+        "label": "Nhà Lê sơ cần bộ máy vững để trị nước"
+      }
+    ],
+    "detail": {
+      "context": "Nhà Lê sơ được lập năm 1428 nhưng bộ máy còn nhiều hạn chế, quyền lực tập trung vào một số đại thần.",
+      "course": "Vua nắm sáu bộ, chia nước thành các đạo thừa tuyên, tuyển quan chủ yếu qua thi cử và ban hành Quốc triều hình luật.",
+      "result": "Bộ máy thống nhất và chặt chẽ hơn. Từ năm 1484, tên người đỗ Tiến sĩ được khắc bia ở Văn Miếu.",
+      "meaning": "Nhà nước quân chủ Đại Việt phát triển tới đỉnh cao, để lại mô hình cho các triều đại sau."
+    },
+    "curriculumLinks": [
+      {
+        "grade": 4,
+        "topic": "Văn Miếu – Quốc Tử Giám",
+        "lesson": "Bài 13",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 5,
+        "topic": "Triều Hậu Lê, qua câu chuyện vua Lê Thánh Tông",
+        "lesson": "Bài 12",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 7,
+        "topic": "Đại Việt thời Lê sơ",
+        "lesson": "Bài 17",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 10,
+        "topic": "Văn minh Đại Việt",
+        "lesson": "Bài 10",
+        "mention": "indirect",
+        "bookEdition": "Kết nối tri thức"
+      },
+      {
+        "grade": 11,
+        "topic": "Cuộc cải cách của Lê Thánh Tông",
+        "lesson": "Bài 10",
+        "mention": "direct",
+        "bookEdition": "Kết nối tri thức"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Cải cách của Lê Thánh Tông, Lịch sử 11 (VietJack)",
+        "url": "https://vietjack.com/lich-su-11-kn/ly-thuyet-bai-10-cuoc-cai-cach-cua-le-thanh-tong-the-ki-xv.jsp"
+      },
+      {
+        "title": "Những dòng chữ trên bia Tiến sĩ (Tuổi Trẻ)",
+        "url": "https://tuoitre.vn/bi-mat-nhung-dong-chu-tren-bia-tien-si-bi-duc-bo-20260211012805844.htm"
+      }
+    ],
+    "reviewStatus": "draft"
+  }
+]

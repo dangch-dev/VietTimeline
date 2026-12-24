@@ -1,0 +1,8 @@
+[
+  { "id": "co-dai", "title": "Tiền sử & Văn minh cổ", "yearStart": -700, "yearEnd": -179, "span": "Trước 179 TCN", "summary": "Trống đồng, thuyền và những nhà nước đầu tiên." },
+  { "id": "bac-thuoc", "title": "Bắc thuộc & Giành độc lập", "yearStart": -179, "yearEnd": 938, "span": "179 TCN – 938", "summary": "Hơn một nghìn năm không ngừng đứng dậy." },
+  { "id": "tu-chu", "title": "Kỷ nguyên Tự chủ", "yearStart": 938, "yearEnd": 1527, "span": "938 – 1527", "summary": "Giành độc lập, dựng nước Đại Việt." },
+  { "id": "phan-tranh", "title": "Phân tranh & Khai phá phương Nam", "yearStart": 1527, "yearEnd": 1802, "span": "1527 – 1802", "summary": "Đất nước chia cắt, thương cảng và vùng đất mới." },
+  { "id": "can-dai", "title": "Triều Nguyễn & Cận đại", "yearStart": 1802, "yearEnd": 1945, "span": "1802 – 1945", "summary": "Kinh thành Huế và cuộc đối đầu với phương Tây." },
+  { "id": "hien-dai", "title": "Hiện đại & Đổi mới", "yearStart": 1945, "yearEnd": 2026, "span": "1945 – nay", "summary": "Độc lập, thống nhất và mở cửa ra thế giới." }
+]

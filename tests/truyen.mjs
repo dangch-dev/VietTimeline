@@ -1,0 +1,203 @@
+// Chơi thử truyện nhiều hồi như học sinh: làm sai một lần, rồi làm đúng. Cần `npm run dev -- --port 5199`.
+//   npm run truyen                 mọi hồi, bỏ qua phim
+//   npm run truyen -- --phim       xem hết phim, chụp từng bước vào tests/screenshots/truyen
+//   thêm --hoi=2 để chạy một phần; --may=dien-thoai để thử màn hình điện thoại
+import { mkdirSync } from 'node:fs'
+import { chromium } from 'playwright-core'
+
+const URL = process.env.URL ?? 'http://localhost:5199/'
+const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')[1]
+const film = process.argv.includes('--phim')
+const id = arg('truyen') ?? 'bach-dang-1288'
+const phone = arg('may') === 'dien-thoai'
+const chapters = arg('hoi') ? [Number(arg('hoi')) - 1] : [0, 1, 2, 3, 4]
+const OUT = 'tests/screenshots/truyen'
+mkdirSync(OUT, { recursive: true })
+
+const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
+let bad = 0
+const say = (ok, name, extra = '') => {
+  if (!ok) bad++
+  console.log(`${ok ? 'ĐẠT ' : 'HỎNG'} ${name} ${extra}`)
+}
+
+async function start() {
+  const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 720 } })
+  const page = await ctx.newPage()
+  page.on('pageerror', (e) => say(false, 'lỗi trang', e.message))
+  page.on('console', (m) => m.type() === 'error' && say(false, 'lỗi console', m.text()))
+  await page.goto(`${URL}#muc=deep&sk=${id}`)
+  await page.getByRole('button', { name: 'Bắt đầu' }).waitFor({ timeout: 25000 })
+  await page.getByRole('button', { name: 'Bắt đầu' }).click()
+  return page
+}
+
+const state = (page) => page.evaluate(() => {
+  const d = window.__truyen?.debug()
+  return d && { chapter: d.chapter, mode: d.mode, index: d.index, kind: d.step?.kind, line: d.line?.text, near: d.near, panel: d.step?.panel, step: JSON.parse(JSON.stringify(d.step ?? null)), gameT: d.gameT, gap: d.gap, boat: d.boat, v: d.v, caption: d.caption }
+})
+const btn = (page, name) => page.getByRole('button', { name, exact: true })
+
+async function panel(page, p, wrong = true) {
+  if (p.kind === 'order') {
+    if (wrong) await btn(page, p.items[1].text).click()
+    for (const [i, x] of p.items.entries()) await page.locator('section button', { hasText: x.text }).nth(0).click({ timeout: 3000 }).catch((e) => { throw Error(`thẻ ${i}: ${e.message}`) })
+  } else if (p.kind === 'pick') {
+    if (wrong) await page.locator('section button', { hasText: p.options.find((o) => !o.right).text }).click()
+    await page.locator('section button', { hasText: p.options.find((o) => o.right).text }).click()
+  } else if (p.kind === 'sort') {
+    for (const [i, x] of p.items.entries()) {
+      await btn(page, x.text).click()
+      const cols = page.locator('section button.border-dashed')
+      if (wrong && i === 0) await cols.nth((x.col + 1) % p.columns.length).click()
+      await cols.nth(x.col).click()
+    }
+  }
+}
+
+const words = (s) => s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0
+
+/** Màn tóm tắt: đủ chữ cần có, không quá dài, không tràn ngang; mở lại giữa chừng thì cảnh dừng. */
+async function brief(page, n, snap) {
+  const box = page.getByTestId('tom-tat')
+  await box.getByRole('heading', { name: new RegExp(`^Hồi ${n + 1}\\.`) }).waitFor({ timeout: 15000 })
+  const b = await page.evaluate(async ([x, k]) => JSON.parse(JSON.stringify((await import(`/src/world/stories/${x}.ts`)).story.chapters[k].brief)), [id, n])
+  for (const t of [b.before, b.now, b.task]) {
+    if (words(t) > 28) throw Error(`tóm tắt dài ${words(t)} từ: ${t}`)
+    await box.getByText(t, { exact: true }).waitFor({ timeout: 2000 })
+  }
+  for (const w of b.words) if (words(w.means) > 14) throw Error(`nghĩa từ "${w.word}" dài ${words(w.means)} từ`)
+  if (await box.evaluate((e) => [...e.querySelectorAll('*')].some((x) => x.getBoundingClientRect().right > innerWidth + 1 && !x.closest('svg')))) throw Error('tóm tắt tràn ngang')
+  await page.waitForFunction(() => [...document.querySelectorAll('[data-testid=tom-tat] img')].every((i) => i.complete && i.naturalWidth), null, { timeout: 8000 })
+  await page.waitForTimeout(film ? 900 : 0)
+  await snap('tom-tat')
+  await btn(page, 'Vào chơi').click()
+  await page.waitForFunction((k) => window.__truyen?.debug().chapter === k, n)
+  if (phone) {
+    await page.getByRole('button', { name: /^Hồi \d/ }).click()
+    await btn(page, 'Xem tóm tắt hồi này').click()
+  } else await btn(page, 'Tóm tắt').click()
+  await btn(page, 'Chơi tiếp').waitFor()
+  await btn(page, 'Chơi tiếp').click()
+}
+
+async function chapter(n) {
+  const page = await start()
+  const tag = `${phone ? "điện thoại" : "máy tính"} hồi ${n + 1}`
+  const t0 = Date.now()
+  let shot = 0
+  const snap = async (name) => film && page.screenshot({ path: `${OUT}/${phone ? 'dt-' : ''}h${n + 1}-${String(++shot).padStart(2, '0')}-${name}.jpg`, type: 'jpeg', quality: 80 })
+  const failed = new Set()
+  let last = ''
+  try {
+    if (n > 0) {
+      await page.getByRole('button', { name: /^Hồi 1/ }).click()
+      await page.getByRole('navigation', { name: 'Các hồi' }).getByRole('button').nth(n).click()
+    }
+    await brief(page, n, snap)
+    await page.waitForFunction((k) => window.__truyen?.debug().chapter === k, n)
+    let stuck = Date.now()
+    while (true) {
+      const s = await state(page)
+      if (!s || s.mode === 'done' || s.chapter !== n) break
+      const key = `${s.index}|${s.mode}|${s.line ?? ''}|${s.caption}`
+      if (key !== last) {
+        last = key
+        stuck = Date.now()
+        if (film) {
+          await page.waitForTimeout(s.mode === 'film' ? 2200 : 1500)
+          await snap(`${s.index}-${s.mode}-${s.kind}`)
+        }
+      }
+      if (Date.now() - stuck > 70000) throw Error(`đứng ở bước ${key}`)
+      if (s.mode === 'film') {
+        if (!film) await btn(page, 'Bỏ qua').click({ timeout: 800 }).catch(() => {})
+        else await page.waitForTimeout(250)
+      } else if (s.mode === 'talk' || s.mode === 'reply') await btn(page, 'Nghe tiếp').click({ timeout: 800 }).catch(() => {})
+      else if (s.mode === 'walk' || (s.mode === 'game' && s.kind === 'errand')) {
+        await page.locator('button.bg-nhan').first().click({ timeout: 800 }).catch(() => {})
+        await page.waitForTimeout(120)
+      } else if (s.mode === 'choose') {
+        const w = s.step.options.findIndex((o, i) => !o.right && !failed.has(`${s.index}-${i}`))
+        const pick = w >= 0 ? w : s.step.options.findIndex((o) => o.right)
+        failed.add(`${s.index}-${pick}`)
+        await btn(page, s.step.options[pick].text).click()
+      } else if (s.mode === 'panel') {
+        await panel(page, s.panel)
+        await btn(page, 'Đi tiếp').click()
+      } else if (s.kind === 'steer') {
+        // Lái ngay trong trang để kịp phản xạ.
+        await page.evaluate(() => new Promise((done) => {
+          const e = window.__truyen
+          const st = e.debug().step
+          const hold = (k, on) => e.press(k, on)
+          const tick = () => {
+            const d = e.debug()
+            if (d.step !== st || d.mode !== 'game') return done()
+            const [x, , z] = d.boat
+            let want = 0
+            if (st.lane) want = st.lane.x(z - 6)
+            const rock = (st.rocks ?? []).find((r) => r.z < z + 1 && r.z > z - 16)
+            if (rock && !window.__dam) { want = rock.x; if (z - rock.z < 3.2) window.__dam = true }
+            else if (rock) want = rock.x > 0 ? rock.x - 6 : rock.x + 6
+            const sign = st.chase ? -1 : 1
+            for (const k of ['left', 'right', 'up', 'down']) hold(k, false)
+            if (Math.abs(want - x) > 0.7) hold((want - x) * sign > 0 ? 'right' : 'left', true)
+            if (st.chase) hold(d.gap < 20 ? 'up' : d.gap > 28 ? 'down' : 'up', true)
+            requestAnimationFrame(tick)
+          }
+          tick()
+        }))
+      } else if (s.kind === 'rhythm') {
+        await page.evaluate(() => new Promise((done) => {
+          const e = window.__truyen
+          const st = e.debug().step
+          let hit = 0, missed = false
+          const tick = () => {
+            const d = e.debug()
+            if (d.step !== st) return done()
+            const n = Math.floor(d.gameT / st.period), frac = d.gameT / st.period - n
+            if (!missed && frac > 0.45 && n > 0) { missed = true; hit = n + 1; e.act() }
+            if (frac > 0.93 && n + 1 > hit) { hit = n + 1; e.act() }
+            requestAnimationFrame(tick)
+          }
+          tick()
+        }))
+      } else if (s.kind === 'watch') {
+        if (!failed.has('watch')) {
+          failed.add('watch')
+          await btn(page, s.step.action).click()
+        } else {
+          await page.waitForFunction(() => { const v = window.__truyen.debug().v.trieu; return v < 0.5 && v > 0.37 }, null, { timeout: 30000 })
+          await snap('watch-dung')
+          await btn(page, s.step.action).click()
+        }
+      }
+    }
+    say(true, tag, `${Math.round((Date.now() - t0) / 1000)}s`)
+    if (n === 4) await review(page)
+  } catch (e) {
+    await page.screenshot({ path: `${OUT}/ket-${n + 1}.png` })
+    say(false, tag, `${last} :: ${e.message.split('\n')[0]}`)
+  }
+  await page.context().close()
+}
+
+async function review(page) {
+  const { review: list } = await page.evaluate(async (x) => (await import(`/src/world/stories/${x}.ts`)).story, id).then((s) => JSON.parse(JSON.stringify({ review: s.review })))
+  for (const [i, p] of list.entries()) {
+    await page.getByText(`Ôn bài ${i + 1}/${list.length}`).waitFor({ timeout: 8000 })
+    await panel(page, p)
+    if (film) await page.screenshot({ path: `${OUT}/${phone ? 'dt-' : ''}on-${i + 1}.jpg`, type: 'jpeg', quality: 80 })
+    await btn(page, 'Đi tiếp').click()
+  }
+  await btn(page, 'Chơi lại').waitFor({ timeout: 5000 })
+  if (film) await page.screenshot({ path: `${OUT}/ket-thuc.jpg`, type: 'jpeg', quality: 80 })
+  say(true, 'ôn bài và màn kết', `${list.length} câu`)
+}
+
+const jobs = chapters.map((c) => () => chapter(c))
+await Promise.all(Array.from({ length: 5 }, async () => { while (jobs.length) await jobs.shift()() }))
+await browser.close()
+console.log(bad ? `${bad} mục hỏng` : 'Tất cả đạt')
+process.exitCode = bad ? 1 : 0

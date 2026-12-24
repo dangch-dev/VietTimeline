@@ -1,0 +1,122 @@
+[
+  {
+    "id": "hai-ba-trung", "eraId": "bac-thuoc", "yearStart": 40, "yearEnd": 43, "yearDisplay": "40 – 43", "dynasty": "Trưng Vương",
+    "title": "Khởi nghĩa Hai Bà Trưng",
+    "hook": "Hai chị em phất cờ, cả một vùng đứng dậy.",
+    "keywords": ["Trưng Trắc, Trưng Nhị", "Hát Môn", "Mê Linh"],
+    "causes": [{ "eventId": "au-lac", "label": "Âu Lạc mất, ách đô hộ bắt đầu" }],
+    "detail": {
+      "context": "Nhà Hán cai trị nặng nề. Thái thú Tô Định tàn bạo, lại giết Thi Sách, chồng bà Trưng Trắc.",
+      "course": "Mùa xuân năm 40, Hai Bà dựng cờ ở Hát Môn, làm chủ Mê Linh, Cổ Loa rồi đánh chiếm Luy Lâu.",
+      "result": "Tô Định bỏ chạy. Trưng Trắc lên làm vua ở Mê Linh. Năm 42, Mã Viện kéo quân sang; năm 43, Hai Bà hi sinh.",
+      "meaning": "Cuộc khởi nghĩa lớn mở đầu truyền thống giành độc lập thời Bắc thuộc, cho thấy vai trò của phụ nữ Việt."
+    },
+    "curriculumLinks": [
+      { "grade": 1, "topic": "Làm quen: Hai Bà Trưng", "mention": "suggested", "bookEdition": "Gợi ý của dự án" },
+      { "grade": 2, "topic": "Tiếng Việt: Đất nước chúng mình", "lesson": "Bài 25", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 3, "topic": "Tiếng Việt: Hai Bà Trưng", "lesson": "Bài 23", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Đấu tranh giành độc lập thời kì Bắc thuộc", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Một số cuộc khởi nghĩa và chiến tranh giải phóng", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Hai Bà Trưng (Báo Nhân Dân)", "url": "https://nhandan.vn/hai-ba-trung-post484759.html" },
+      { "title": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X, Lịch sử 6 (Loigiaihay)", "url": "https://loigiaihay.com/ly-thuyet-cac-cuoc-khoi-nghia-tieu-bieu-gianh-doc-lap-truoc-the-ki-x-lich-su-6-ket-noi-tri-thuc-voi-cuoc-song-a90045.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "phu-nam", "eraId": "bac-thuoc", "yearStart": 50, "yearEnd": 627, "yearDisplay": "Thế kỉ I – VII", "dynasty": "Phù Nam",
+    "title": "Vương quốc Phù Nam",
+    "hook": "Bến cảng Óc Eo đón thuyền buôn từ những phương trời xa.",
+    "keywords": ["Óc Eo", "Kênh đào", "Buôn bán đường biển"],
+    "causes": [],
+    "detail": {
+      "context": "Khoảng thế kỉ I, trên nền văn hóa Óc Eo, vương quốc Phù Nam ra đời ở hạ lưu sông Mê Công.",
+      "course": "Từ thế kỉ III đến V, Phù Nam hùng mạnh. Cảng Óc Eo buôn bán với Trung Quốc, Ấn Độ và nhiều nơi khác.",
+      "result": "Thế kỉ VI, Phù Nam suy yếu. Khoảng đầu thế kỉ VII, vương quốc bị Chân Lạp thôn tính.",
+      "meaning": "Phù Nam là một trung tâm giao thương, văn hóa lớn của Đông Nam Á, để lại nhiều hiện vật quý ở Nam Bộ."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Vương quốc Phù Nam", "lesson": "Bài 6", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Vương quốc Phù Nam", "lesson": "Bài 20", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 10, "topic": "Một số nền văn minh cổ trên đất nước Việt Nam", "lesson": "Bài 9", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Vương quốc Phù Nam, Lịch sử 6 (Loigiaihay)", "url": "https://loigiaihay.com/ly-thuyet-vuong-quoc-phu-nam-lich-su-6-ket-noi-tri-thuc-voi-cuoc-song-a90049.html" },
+      { "title": "Phù Nam từ một góc nhìn mới (Thư viện Nguyễn Văn Hưởng)", "url": "https://thuviennguyenvanhuong.vn/phu-nam-tu-mot-goc-nhin-moi.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "cham-pa", "eraId": "bac-thuoc", "yearStart": 192, "yearEnd": 938, "yearDisplay": "Từ năm 192", "dynasty": "Chăm-pa",
+    "title": "Vương quốc Chăm-pa",
+    "hook": "Những tháp gạch đỏ rực lên giữa thung lũng Mỹ Sơn.",
+    "keywords": ["Lâm Ấp", "Khu Liên", "Mỹ Sơn"],
+    "causes": [],
+    "detail": {
+      "context": "Huyện Tượng Lâm ở xa nhất phía nam quận Nhật Nam. Người dân nơi đây chịu ách cai trị của nhà Hán.",
+      "course": "Năm 192, theo sử sách phổ biến, Khu Liên lãnh đạo dân Tượng Lâm nổi dậy, lập nước Lâm Ấp, về sau gọi là Chăm-pa.",
+      "result": "Vương quốc giỏi trồng lúa, đi biển, dựng đền tháp. Chăm-pa còn tồn tại nhiều thế kỉ sau năm 938.",
+      "meaning": "Văn hóa Chăm là một phần quý của văn hóa Việt Nam. Mỹ Sơn được công nhận là Di sản thế giới năm 1999."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Vương quốc Chăm-pa", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X", "lesson": "Bài 19", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 7, "topic": "Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI", "lesson": "Bài 18", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 10, "topic": "Một số nền văn minh cổ trên đất nước Việt Nam", "lesson": "Bài 9", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Di sản văn hóa thế giới Mỹ Sơn (Ban quản lý Mỹ Sơn)", "url": "https://disanvanhoamyson.vn/" },
+      { "title": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X, Lịch sử 6 (VietJack)", "url": "https://vietjack.com/giao-an-lich-su-6/bai-19-vuong-quoc-cham-pa-tu-the-ki-ii-den-the-ki-x-kntt.jsp" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "ba-trieu", "eraId": "bac-thuoc", "yearStart": 248, "yearEnd": 248, "yearDisplay": "248", "dynasty": "Thời Ngô",
+    "title": "Khởi nghĩa Bà Triệu",
+    "hook": "Từ Núi Nưa, người con gái cưỡi voi ra trận.",
+    "keywords": ["Triệu Thị Trinh", "Núi Nưa", "Cửu Chân"],
+    "causes": [{ "eventId": "hai-ba-trung", "label": "Tiếp nối ngọn cờ của Hai Bà Trưng" }],
+    "detail": {
+      "context": "Nhà Ngô đặt thuế nặng, bắt dân cống nạp sản vật quý. Lòng dân Cửu Chân căm phẫn.",
+      "course": "Năm 248, Bà Triệu cùng anh là Triệu Quốc Đạt khởi binh từ Núi Nưa, đánh phá nhiều thành ấp của nhà Ngô.",
+      "result": "Nhà Ngô đưa thêm quân sang, vừa đánh vừa chia rẽ. Bà Triệu hi sinh ở núi Tùng, Thanh Hóa.",
+      "meaning": "Khởi nghĩa thất bại nhưng làm rung chuyển ách đô hộ, nuôi dưỡng ý chí giành độc lập của người Việt."
+    },
+    "curriculumLinks": [
+      { "grade": 2, "topic": "Tiếng Việt: Đất nước chúng mình", "lesson": "Bài 25", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Đấu tranh giành độc lập thời kì Bắc thuộc", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Một số cuộc khởi nghĩa và chiến tranh giải phóng", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Linh khí Ngàn Nưa (Báo Pháp Luật Việt Nam)", "url": "https://baophapluat.vn/linh-khi-ngan-nua-post117399.html" },
+      { "title": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X, Lịch sử 6 (Loigiaihay)", "url": "https://loigiaihay.com/ly-thuyet-cac-cuoc-khoi-nghia-tieu-bieu-gianh-doc-lap-truoc-the-ki-x-lich-su-6-ket-noi-tri-thuc-voi-cuoc-song-a90045.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "ly-bi", "eraId": "bac-thuoc", "yearStart": 542, "yearEnd": 602, "yearDisplay": "542 – 602", "dynasty": "Tiền Lý",
+    "title": "Lý Bí và nước Vạn Xuân",
+    "hook": "Một đất nước mang tên mong ước: vạn mùa xuân.",
+    "keywords": ["Lý Nam Đế", "Vạn Xuân", "Dạ Trạch"],
+    "causes": [{ "eventId": "ba-trieu", "label": "Nối tiếp ý chí giành độc lập" }],
+    "detail": {
+      "context": "Nhà Lương cai trị hà khắc. Thứ sử Tiêu Tư khiến người dân Giao Châu oán giận.",
+      "course": "Năm 542, Lý Bí khởi nghĩa thắng lợi. Năm 544, ông lên ngôi hoàng đế, đặt tên nước là Vạn Xuân.",
+      "result": "Quân Lương trở lại năm 545. Triệu Quang Phục giữ đầm Dạ Trạch, giành lại đất nước. Năm 602, nhà Tùy xâm lược, Vạn Xuân chấm dứt.",
+      "meaning": "Người Việt có nhà nước riêng, tự xưng hoàng đế, khẳng định mình ngang hàng với phương Bắc."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Đấu tranh giành độc lập thời kì Bắc thuộc", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Một số cuộc khởi nghĩa và chiến tranh giải phóng", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Người Việt đầu tiên xưng đế (Báo Pháp Luật Việt Nam)", "url": "https://baophapluat.vn/nguoi-viet-dau-tien-xung-de-post288502.html" },
+      { "title": "Đền Hóa Dạ Trạch và di tích đầm Dạ Trạch (Cổng thông tin tỉnh Hưng Yên)", "url": "https://en.hungyen.gov.vn/hoa-da-trach-temple-c235.html" }
+    ],
+    "reviewStatus": "draft"
+  }
+]

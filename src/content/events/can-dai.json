@@ -1,0 +1,170 @@
+[
+  {
+    "id": "nha-nguyen-1802",
+    "eraId": "can-dai",
+    "yearStart": 1802,
+    "yearEnd": 1802,
+    "yearDisplay": "1802",
+    "dynasty": "Nguyễn",
+    "title": "Nhà Nguyễn và kinh thành Huế",
+    "hook": "Một triều đại mới, một kinh đô bên sông Hương.",
+    "keywords": ["Gia Long", "Kinh thành Huế", "Thống nhất"],
+    "causes": [{ "eventId": "dong-da-1789", "label": "Sau Quang Trung, nhà Tây Sơn suy yếu" }],
+    "detail": {
+      "context": "Quang Trung mất năm 1792, nhà Tây Sơn suy yếu dần. Nguyễn Ánh từ Gia Định đánh ra Bắc.",
+      "course": "Năm 1802, Nguyễn Ánh lên ngôi, lấy niên hiệu Gia Long, đặt kinh đô ở Phú Xuân (Huế).",
+      "result": "Kinh thành Huế được xây trong khoảng ba mươi năm. Cửa Ngọ Môn dựng năm 1833, thời Minh Mạng.",
+      "meaning": "Đất nước về một mối. Quần thể di tích Cố đô Huế nay là Di sản Thế giới."
+    },
+    "curriculumLinks": [
+      { "grade": 4, "topic": "Cố đô Huế", "lesson": "Bài 19", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Triều Nguyễn", "lesson": "Bài 13", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Bài 16. Việt Nam dưới thời Nguyễn, Lịch sử 8 (Loigiaihay)", "url": "https://loigiaihay.com/bai-16-viet-nam-duoi-thoi-nguyen-nua-dau-the-ki-xix-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150300.html" },
+      { "title": "Ngọ Môn Huế, kiến trúc triều Nguyễn (VinWonders)", "url": "https://vinwonders.com/vi/wonderpedia/news/kiet-tac-kien-truc-ngo-mon-hue/" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "minh-mang-1831",
+    "eraId": "can-dai",
+    "yearStart": 1831,
+    "yearEnd": 1832,
+    "yearDisplay": "1831 – 1832",
+    "dynasty": "Nguyễn",
+    "title": "Cải cách Minh Mạng",
+    "hook": "Từ các trấn xa xôi thành 30 tỉnh và một phủ.",
+    "keywords": ["Minh Mạng", "30 tỉnh", "Cửu đỉnh"],
+    "causes": [{ "eventId": "nha-nguyen-1802", "label": "Đất nước rộng, cần quản lí thống nhất" }],
+    "detail": {
+      "context": "Đầu thời Nguyễn, Bắc Thành và Gia Định Thành còn nắm nhiều quyền. Triều đình khó quản lí thống nhất.",
+      "course": "Vua Minh Mạng bỏ Bắc Thành năm 1831, bỏ Gia Định Thành năm 1832, rồi chia lại địa phương.",
+      "result": "Cả nước có 30 tỉnh và phủ Thừa Thiên. Tổng đốc, Tuần phủ đứng đầu các tỉnh.",
+      "meaning": "Bộ máy thống nhất hơn, quyền lực tập trung vào nhà vua. Nhiều tên tỉnh còn được dùng về sau."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Triều Nguyễn", "lesson": "Bài 13", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)", "lesson": "Bài 11", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Lý thuyết Bài 11: Cuộc cải cách của Minh Mạng, Lịch sử 11 (VietJack)", "url": "https://vietjack.com/lich-su-11-kn/ly-thuyet-bai-11-cuoc-cai-cach-cua-minh-mang-nua-dau-the-ki-xix.jsp" },
+      { "title": "Cửu đỉnh, \"Bách khoa thư Việt Nam\" triều Nguyễn (Báo Nhân Dân)", "url": "https://special.nhandan.vn/cuu-dinh-bach-khoa-thu-viet-nam-trieu-nguyen/index.html" },
+      { "title": "Vua Minh Mệnh tổ chức lại chính quyền địa phương (Znews)", "url": "https://znews.vn/vua-minh-menh-to-chuc-lai-bo-may-chinh-quyen-dia-phuong-nhu-the-nao-post1538547.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "khang-phap-1858",
+    "eraId": "can-dai",
+    "yearStart": 1858,
+    "yearEnd": 1884,
+    "yearDisplay": "1858 – 1884",
+    "dynasty": "Nguyễn",
+    "title": "Kháng chiến chống Pháp",
+    "hook": "Thuyền gạo nhỏ áp sát tàu chiến trên sông Nhật Tảo.",
+    "keywords": ["Đà Nẵng", "Nguyễn Trung Trực", "Nhật Tảo"],
+    "causes": [],
+    "detail": {
+      "context": "Ngày 1/9/1858, liên quân Pháp – Tây Ban Nha nổ súng ở Đà Nẵng, rồi chuyển vào đánh Gia Định.",
+      "course": "Nhân dân nhiều nơi nổi dậy. Ngày 10/12/1861, nghĩa quân Nguyễn Trung Trực đốt tàu Hy Vọng ở Nhật Tảo.",
+      "result": "Triều đình lần lượt kí các hiệp ước. Với hiệp ước Pa-tơ-nốt năm 1884, Pháp áp đặt quyền bảo hộ.",
+      "meaning": "Kháng chiến chưa thành công nhưng cho thấy lòng yêu nước và ý chí không khuất phục của nhân dân."
+    },
+    "curriculumLinks": [
+      { "grade": 8, "topic": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884", "lesson": "Bài 17", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Các cuộc kháng chiến không thành công", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Cuộc kháng chiến chống Pháp 1858 – 1862, Lịch sử 8 (VietJack)", "url": "https://vietjack.com/lich-su-8-kn/lich-su-lop-8-trang-76.jsp" },
+      { "title": "Kỷ niệm ngày hy sinh anh hùng Nguyễn Trung Trực (VietnamPlus)", "url": "https://www.vietnamplus.vn/ky-niem-ngay-hy-sinh-anh-hung-nguyen-trung-truc-post225569.vnp" },
+      { "title": "Nguyễn Trung Trực và trận Nhật Tảo (Wikipedia tiếng Anh)", "url": "https://en.wikipedia.org/wiki/Nguyen_Trung_Truc" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "can-vuong-1885",
+    "eraId": "can-dai",
+    "yearStart": 1885,
+    "yearEnd": 1896,
+    "yearDisplay": "1885 – 1896",
+    "dynasty": "Thời Pháp thuộc",
+    "title": "Phong trào Cần vương",
+    "hook": "Giữa rừng sâu Hương Khê, lò rèn đỏ lửa đúc súng.",
+    "keywords": ["Hàm Nghi", "Phan Đình Phùng", "Hương Khê"],
+    "causes": [{ "eventId": "khang-phap-1858", "label": "Mất chủ quyền, vua kêu gọi cứu nước" }],
+    "detail": {
+      "context": "Năm 1885, cuộc phản công ở kinh thành Huế thất bại. Tôn Thất Thuyết đưa vua Hàm Nghi rời kinh thành.",
+      "course": "Chiếu Cần vương kêu gọi giúp vua cứu nước. Nhiều cuộc khởi nghĩa nổ ra: Ba Đình, Bãi Sậy, Hương Khê.",
+      "result": "Khởi nghĩa Hương Khê của Phan Đình Phùng kéo dài nhất, đến năm 1896 thì chấm dứt.",
+      "meaning": "Phong trào nêu cao lòng yêu nước, để lại bài học về xây dựng căn cứ và tổ chức kháng chiến."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Triều Nguyễn (vua Hàm Nghi, Phan Đình Phùng)", "lesson": "Bài 13", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 8, "topic": "Phong trào chống Pháp trong những năm 1885 – 1896", "lesson": "Bài 18", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Bài 18. Phong trào chống Pháp 1885 – 1896, Lịch sử 8 (Loigiaihay)", "url": "https://loigiaihay.com/bai-18-phong-trao-chong-phap-trong-nhung-nam-1885-1896-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150302.html" },
+      { "title": "Khu căn cứ Vũ Quang (Báo Hà Tĩnh)", "url": "https://baohatinh.vn/khu-can-cu-vu-quang-post47615.html" },
+      { "title": "Cao Thắng (1864 – 1893) (Báo Hà Tĩnh)", "url": "https://baohatinh.vn/cao-thang-1864-1893-post47589.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "tim-duong-1911",
+    "eraId": "can-dai",
+    "yearStart": 1911,
+    "yearEnd": 1911,
+    "yearDisplay": "1911",
+    "dynasty": "Thời Pháp thuộc",
+    "title": "Đi tìm đường cứu nước",
+    "hook": "Một người thanh niên lên tàu, rời bến Nhà Rồng.",
+    "keywords": ["Nguyễn Tất Thành", "Bến Nhà Rồng", "Đông Du"],
+    "causes": [{ "eventId": "can-vuong-1885", "label": "Cách đánh cũ không thành, cần đường mới" }],
+    "detail": {
+      "context": "Phan Bội Châu mở phong trào Đông Du. Phan Châu Trinh vận động cải cách. Cả hai hướng đều bị ngăn chặn.",
+      "course": "Ngày 5/6/1911, Nguyễn Tất Thành, lấy tên Văn Ba, làm phụ bếp trên tàu Amiral Latouche-Tréville, rời Sài Gòn.",
+      "result": "Anh qua nhiều nước ở châu Âu, châu Phi, châu Mỹ, vừa lao động vừa tìm hiểu.",
+      "meaning": "Chuyến đi mở đầu hành trình ba mươi năm tìm con đường giải phóng dân tộc."
+    },
+    "curriculumLinks": [
+      { "grade": 8, "topic": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917", "lesson": "Bài 19", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", "lesson": "Bài 15", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Bài 19. Phong trào yêu nước chống Pháp đầu thế kỉ XX, Lịch sử 8 (Loigiaihay)", "url": "https://loigiaihay.com/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx-den-nam-1917-sgk-lich-su-va-dia-li-8-ket-noi-tri-thuc-a150303.html" },
+      { "title": "111 năm Ngày Bác Hồ ra đi tìm đường cứu nước (Báo Nhân Dân)", "url": "https://nhandan.vn/111-nam-ngay-bac-ho-ra-di-tim-duong-cuu-nuoc-nguoi-ve-mang-toi-nhung-mua-xuan-post700073.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "thanh-lap-dang-1930",
+    "eraId": "can-dai",
+    "yearStart": 1930,
+    "yearEnd": 1930,
+    "yearDisplay": "1930",
+    "dynasty": "Thời Pháp thuộc",
+    "title": "Đảng Cộng sản Việt Nam ra đời",
+    "hook": "Ba tổ chức hợp nhất, trống làng vang bên sông Lam.",
+    "keywords": ["Nguyễn Ái Quốc", "Hợp nhất", "Nghệ Tĩnh"],
+    "causes": [{ "eventId": "tim-duong-1911", "label": "Nguyễn Ái Quốc tìm ra con đường mới" }],
+    "detail": {
+      "context": "Năm 1929 và đầu năm 1930, ba tổ chức cộng sản lần lượt ra đời, hoạt động riêng rẽ.",
+      "course": "Đầu năm 1930, Nguyễn Ái Quốc chủ trì hội nghị hợp nhất ở Hương Cảng, lập Đảng Cộng sản Việt Nam.",
+      "result": "Công nhân, nông dân đấu tranh nhiều nơi, mạnh nhất ở Nghệ Tĩnh năm 1930 – 1931, rồi bị đàn áp.",
+      "meaning": "Phong trào cách mạng có tổ chức lãnh đạo thống nhất. Ngày 3/2 là ngày kỉ niệm thành lập Đảng."
+    },
+    "curriculumLinks": [
+      { "grade": 9, "topic": "Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam", "lesson": "Bài 6", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh", "lesson": "Bài 15", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Hành trình tìm về nơi khai sinh Đảng Cộng sản Việt Nam (Báo Nhân Dân)", "url": "https://nhandan.vn/hanh-trinh-tim-ve-noi-khai-sinh-dang-cong-san-viet-nam-post857299.html" },
+      { "title": "Tiếp bước hào khí Xô viết Nghệ Tĩnh (Cổng thông tin Hà Tĩnh)", "url": "https://hatinh.gov.vn/vi/bai-viet/tiep-buoc-hao-khi-xo-viet-nghe-tinh" },
+      { "title": "Cuộc biểu tình Thái Lão ngày 12/9/1930 (Báo Nghệ An, tiếng Anh)", "url": "https://baonghean.vn/en/print/10217486.html" }
+    ],
+    "reviewStatus": "draft"
+  }
+]

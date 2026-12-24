@@ -1,0 +1,88 @@
+[
+  {
+    "id": "nguoi-co",
+    "eraId": "co-dai",
+    "yearStart": -700,
+    "yearEnd": -700,
+    "yearDisplay": "800.000 năm trước",
+    "dynasty": "Tiền sử",
+    "title": "Dấu chân người tối cổ",
+    "hook": "Ai đã ghè những hòn đá đầu tiên bên sông Ba?",
+    "keywords": ["An Khê", "Rìu tay", "Người đứng thẳng"],
+    "causes": [],
+    "detail": {
+      "context": "Thềm sông Ba cổ ở An Khê, Gia Lai có nhiều đá cuội cứng, hợp để làm công cụ.",
+      "course": "Từ các cuộc khai quật, nhà khảo cổ tìm thấy rìu tay, mũi nhọn, công cụ chặt bằng đá ghè đẽo.",
+      "result": "Mẫu thiên thạch cùng tầng với công cụ ở Gò Đá và Rộc Tưng cho niên đại khoảng 800.000 năm.",
+      "meaning": "Đây là dấu tích con người thuộc loại sớm nhất đã biết ở Việt Nam. Ở An Khê mới thấy công cụ, chưa thấy xương người."
+    },
+    "curriculumLinks": [
+      { "grade": 6, "topic": "Nguồn gốc loài người", "lesson": "Bài 4", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Lập hồ sơ đề nghị công nhận di tích Rộc Tưng - Gò Đá là di sản thế giới (Tuổi Trẻ)", "url": "https://tuoitre.vn/lap-ho-so-de-nghi-cong-nhan-di-tich-roc-tung-go-da-la-di-san-the-gioi-20250813182701051.htm" },
+      { "title": "Những phát hiện khảo cổ tại An Khê, Gia Lai (Báo Văn Hóa)", "url": "https://baovanhoa.vn/di-san/nhung-phat-hien-khao-co-tai-an-khe-gia-lai-mot-cai-noi-co-xua-nhat-cua-loai-nguoi-tren-the-gioi-56784.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "van-lang",
+    "eraId": "co-dai",
+    "yearStart": -699,
+    "yearEnd": -208,
+    "yearDisplay": "Khoảng thế kỉ VII TCN",
+    "dynasty": "Hùng Vương",
+    "title": "Nhà nước Văn Lang",
+    "hook": "Trống đồng vang bên sông, nhà nước đầu tiên ra đời.",
+    "keywords": ["Vua Hùng", "Trống đồng", "Lúa nước"],
+    "causes": [],
+    "detail": {
+      "context": "Cư dân ở lưu vực sông Hồng, sông Mã, sông Cả trồng lúa nước, đúc đồng giỏi. Họ cần chung sức trị thủy và chống giặc.",
+      "course": "Khoảng thế kỉ VII TCN, nhà nước Văn Lang ra đời, đóng đô ở Phong Châu, nay thuộc Phú Thọ.",
+      "result": "Vua Hùng đứng đầu, có Lạc hầu, Lạc tướng giúp việc. Bồ chính trông coi các chiềng, chạ.",
+      "meaning": "Đây là nhà nước đầu tiên của người Việt cổ. Trống đồng, tục thờ tổ tiên còn được gìn giữ tới nay."
+    },
+    "curriculumLinks": [
+      { "grade": 1, "topic": "Làm quen: thời Vua Hùng", "mention": "suggested", "bookEdition": "Gợi ý của dự án" },
+      { "grade": 2, "topic": "Tiếng Việt: kể chuyện Thánh Gióng", "lesson": "Bài 25", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 4, "topic": "Đền Hùng và lễ giỗ Tổ Hùng Vương", "lesson": "Bài 7", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Nhà nước Văn Lang, Nhà nước Âu Lạc", "lesson": "Bài 5", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Nhà nước Văn Lang, Âu Lạc", "lesson": "Bài 14", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 10, "topic": "Một số nền văn minh cổ trên đất nước Việt Nam", "lesson": "Bài 9", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Lý thuyết Lịch sử 6, Bài 14: Nhà nước Văn Lang, Âu Lạc (VietJack)", "url": "https://vietjack.com/lich-su-6-ket-noi/ly-thuyet-bai-14-nha-nuoc-van-lang-au-lac.jsp" },
+      { "title": "Biểu tượng chim Lạc trên trống đồng Đông Sơn (Đại Đoàn Kết)", "url": "https://daidoanket.vn/bieu-tuong-chim-lac-tren-trong-dong-dong-son-10260921.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "au-lac",
+    "eraId": "co-dai",
+    "yearStart": -208,
+    "yearEnd": -179,
+    "yearDisplay": "208 – 179 TCN",
+    "dynasty": "Âu Lạc",
+    "title": "Âu Lạc và Cổ Loa",
+    "hook": "Ba vòng thành, nỏ mạnh, vì sao nước vẫn mất?",
+    "keywords": ["An Dương Vương", "Cổ Loa", "Nỏ Liên Châu"],
+    "causes": [{ "eventId": "van-lang", "label": "Người Âu Việt, Lạc Việt chung sức" }],
+    "detail": {
+      "context": "Người Lạc Việt và Âu Việt cùng đánh quân Tần. Theo sách giáo khoa, năm 208 TCN Thục Phán lập nước Âu Lạc.",
+      "course": "An Dương Vương đóng đô ở Phong Khê, nay là Cổ Loa, đắp ba vòng thành đất, hào nước nối với sông Hoàng.",
+      "result": "Âu Lạc nhiều lần đẩy lùi quân Triệu. Năm 179 TCN, kháng chiến thất bại, đất nước rơi vào ách đô hộ.",
+      "meaning": "Cổ Loa cho thấy tài đắp thành, đúc đồng của người xưa. Chuyện nỏ thần tương truyền nhắc ta luôn cảnh giác."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Nhà nước Văn Lang, Nhà nước Âu Lạc", "lesson": "Bài 5", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 6, "topic": "Nhà nước Văn Lang, Âu Lạc", "lesson": "Bài 14", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 10, "topic": "Một số nền văn minh cổ trên đất nước Việt Nam", "lesson": "Bài 9", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 11, "topic": "Kháng chiến chống quân Triệu (không thành công)", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Hỏi các nhà sử học: thành Cổ Loa (Nhân Dân)", "url": "https://nhandan.vn/hoi-cac-nha-su-hoc-post603970.html" },
+      { "title": "Sự ra đời của Nhà nước Âu Lạc (Nhân Dân)", "url": "https://nhandan.vn/su-ra-doi-cua-nha-nuoc-au-lac-post522063.html" }
+    ],
+    "reviewStatus": "draft"
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "cach-mang-1945",
+    "eraId": "hien-dai",
+    "yearStart": 1945,
+    "yearEnd": 1945,
+    "yearDisplay": "1945",
+    "dynasty": "Tổng khởi nghĩa",
+    "title": "Cách mạng tháng Tám",
+    "hook": "Một mùa thu, cả dân tộc đứng lên thành người tự do.",
+    "keywords": ["Tổng khởi nghĩa", "Ba Đình", "Tuyên ngôn Độc lập"],
+    "causes": [{ "eventId": "thanh-lap-dang-1930", "label": "Có tổ chức lãnh đạo và chuẩn bị" }],
+    "detail": {
+      "context": "Tháng 8/1945, Nhật đầu hàng Đồng minh. Nạn đói còn hằn sâu, lòng dân sục sôi. Việt Minh phát động Tổng khởi nghĩa.",
+      "course": "Ngày 19/8, Hà Nội giành chính quyền. Phong trào lan khắp cả nước chỉ trong nửa cuối tháng Tám.",
+      "result": "Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập.",
+      "meaning": "Nước Việt Nam Dân chủ Cộng hòa ra đời. Người dân từ thân phận nô lệ trở thành người làm chủ đất nước."
+    },
+    "curriculumLinks": [
+      { "grade": 1, "topic": "Làm quen: ngày Quốc khánh 2/9", "mention": "suggested", "bookEdition": "Gợi ý của dự án" },
+      { "grade": 3, "topic": "Đạo đức: Chào cờ và hát Quốc ca", "lesson": "Bài 1", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Cách mạng tháng Tám năm 1945", "lesson": "Bài 14", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Cách mạng tháng Tám năm 1945", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Cách mạng tháng Tám năm 1945", "lesson": "Bài 6", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Hà Nội – những ngày Tổng khởi nghĩa tháng 8/1945 (Giáo dục Việt Nam)", "url": "https://giaoduc.net.vn/van-hoa/ha-noi-nhung-ngay-tong-khoi-nghia-thang-8-1945-post170396.gd" },
+      { "title": "Hiện vật ghi dấu thời khắc lịch sử (Sài Gòn Giải Phóng)", "url": "https://www.sggp.org.vn/hien-vat-ghi-dau-thoi-khac-lich-su-post811282.html" },
+      { "title": "Chiếc micro đi vào lịch sử (Báo Pháp luật Việt Nam)", "url": "https://baophapluat.vn/chiec-micro-di-vao-lich-su-voi-cau-hoi-bat-hu-toi-noi-dong-bao-nghe-ro-khong-post410652.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "dien-bien-phu-1954",
+    "eraId": "hien-dai",
+    "yearStart": 1954,
+    "yearEnd": 1954,
+    "yearDisplay": "1954",
+    "dynasty": "Kháng chiến chống Pháp",
+    "title": "Chiến thắng Điện Biên Phủ",
+    "hook": "Pháo vượt núi bằng sức người, xe đạp chở cả chiến dịch.",
+    "keywords": ["Kéo pháo", "Xe đạp thồ", "Võ Nguyên Giáp"],
+    "causes": [{ "eventId": "cach-mang-1945", "label": "Pháp trở lại, cả nước kháng chiến" }],
+    "detail": {
+      "context": "Pháp dựng tập đoàn cứ điểm mạnh giữa thung lũng Điện Biên Phủ. Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch, chọn cách đánh chắc, tiến chắc.",
+      "course": "Bộ đội kéo pháo qua núi, dân công thồ gạo bằng xe đạp. Chiến dịch mở màn ngày 13/3/1954, kéo dài 56 ngày đêm.",
+      "result": "Chiều 7/5/1954, quân ta chiếm hầm chỉ huy của tướng Đờ Cát. Tập đoàn cứ điểm sụp đổ.",
+      "meaning": "Chiến thắng góp phần quyết định dẫn tới Hiệp định Giơ-ne-vơ, chấm dứt chiến tranh của Pháp ở Đông Dương."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Chiến dịch Điện Biên Phủ năm 1954", "lesson": "Bài 15", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954", "lesson": "Bài 15", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)", "lesson": "Bài 7", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Vận tải thô sơ – Nét độc đáo trong chiến dịch Điện Biên Phủ (Nhân Dân)", "url": "https://special.nhandan.vn/van-tai-tho-so-net-doc-dao-trong-chien-dich-DBP/index.html" },
+      { "title": "Điện Biên Phủ – Khi những khối thép biết “leo dốc” (VOH)", "url": "https://voh.com.vn/tin-tp-ho-chi-minh/dien-bien-phu-khi-nhung-khoi-thep-biet-leo-doc-653719.html" },
+      { "title": "Xe đạp thồ góp phần làm nên chiến thắng lịch sử (Nhân Dân)", "url": "https://nhandan.vn/post-806601.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "cu-chi",
+    "eraId": "hien-dai",
+    "yearStart": 1961,
+    "yearEnd": 1967,
+    "yearDisplay": "1961 – 1967",
+    "dynasty": "Kháng chiến chống Mỹ",
+    "title": "Địa đạo Củ Chi",
+    "hook": "Dưới gốc cây kia là cả một ngôi làng.",
+    "keywords": ["Địa đạo", "Bếp Hoàng Cầm", "Đất thép"],
+    "causes": [{ "eventId": "dien-bien-phu-1954", "label": "Sau Giơ-ne-vơ, đất nước bị chia cắt" }],
+    "detail": {
+      "context": "Khoảng năm 1948, người dân Củ Chi đào những đoạn hầm đầu tiên để cất tài liệu và trú ẩn.",
+      "course": "Từ năm 1961, địa đạo được mở rộng. Đất đào bằng tay, chuyển đi trong đêm. Bếp Hoàng Cầm giúp nấu ăn không lộ khói.",
+      "result": "Đến đầu năm 1967, địa đạo dài khoảng 250 km, có chỗ ngủ, giếng nước, bếp ăn, hầm chữa thương.",
+      "meaning": "Địa đạo cho thấy sự bền bỉ và sáng tạo của người dân vùng đất thép trong những năm tháng gian khó."
+    },
+    "curriculumLinks": [
+      { "grade": 4, "topic": "Địa đạo Củ Chi", "lesson": "Bài 26", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965", "lesson": "Bài 16", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)", "lesson": "Bài 8", "mention": "indirect", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Địa đạo Củ Chi – những đường hầm bé nhỏ mang kỳ tích anh hùng (Nhân Dân)", "url": "https://special.nhandan.vn/dia-dao-Cu-Chi-ky-tich-anh-hung/index.html" },
+      { "title": "“Mạng nhện” dưới lòng đất thép Củ Chi (VnExpress)", "url": "https://vnexpress.net/mang-nhen-duoi-long-dat-thep-cu-chi-2161369.html" },
+      { "title": "Địa đạo Củ Chi, Lịch sử và Địa lí 4 (VietJack)", "url": "https://vietjack.com/lich-su-va-dia-li-4-kn/bai-28-dia-dao-cu-chi.jsp" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "thong-nhat-1975",
+    "eraId": "hien-dai",
+    "yearStart": 1975,
+    "yearEnd": 1975,
+    "yearDisplay": "1975",
+    "dynasty": "Kháng chiến chống Mỹ",
+    "title": "Thống nhất đất nước",
+    "hook": "Một buổi trưa, tiếng súng im hẳn. Hòa bình về.",
+    "keywords": ["Chiến dịch Hồ Chí Minh", "Dinh Độc Lập", "Thống nhất"],
+    "causes": [{ "eventId": "cu-chi", "label": "Kháng chiến ở miền Nam ngày càng mạnh" }],
+    "detail": {
+      "context": "Sau hơn hai mươi năm chia cắt, mùa xuân 1975, cuộc Tổng tiến công và nổi dậy bắt đầu ở Tây Nguyên.",
+      "course": "Chiến dịch Hồ Chí Minh mở ngày 26/4. Trưa 30/4, xe tăng tiến vào Dinh Độc Lập.",
+      "result": "11 giờ 30 phút, cờ Mặt trận Dân tộc Giải phóng tung bay trên nóc Dinh. Chiến tranh kết thúc.",
+      "meaning": "Đất nước hết chia cắt, bao gia đình được đoàn tụ. Năm 1976, cả nước mang tên Cộng hòa xã hội chủ nghĩa Việt Nam."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Chiến dịch Hồ Chí Minh năm 1975", "lesson": "Bài 16", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975", "lesson": "Bài 17", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)", "lesson": "Bài 8", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Buổi sáng 30-4 lịch sử (Nhân Dân)", "url": "https://nhandan.vn/buoi-sang-30-4-lich-su-post524741.html" },
+      { "title": "Để hiểu rõ hơn những chi tiết liên quan đến sự kiện thống nhất đất nước (Báo Lâm Đồng)", "url": "https://baolamdong.vn/de-hieu-ro-hon-nhung-chi-tiet-lien-quan-den-su-kien-thong-nhat-dat-nuoc-268140.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "doi-moi-1986",
+    "eraId": "hien-dai",
+    "yearStart": 1986,
+    "yearEnd": 1986,
+    "yearDisplay": "1986",
+    "dynasty": "Thời bao cấp",
+    "title": "Đổi mới",
+    "hook": "Từ hàng dài chờ tem phiếu tới khu chợ đầy ắp hàng.",
+    "keywords": ["Đại hội VI", "Tem phiếu", "Kinh tế thị trường"],
+    "causes": [{ "eventId": "thong-nhat-1975", "label": "Sau chiến tranh, kinh tế rất khó khăn" }],
+    "detail": {
+      "context": "Thời bao cấp, nhiều nhu yếu phẩm phân phối theo tem phiếu. Hàng hóa khan hiếm, giá cả tăng vọt.",
+      "course": "Tháng 12/1986, Đại hội VI của Đảng đề ra đường lối Đổi mới, lấy đổi mới kinh tế làm trọng tâm.",
+      "result": "Người dân được tự do sản xuất, buôn bán hơn. Năm 1989, Việt Nam xuất khẩu khoảng 1,4 triệu tấn gạo.",
+      "meaning": "Đổi mới đưa đất nước dần ra khỏi khủng hoảng, đời sống khá lên và mở đường hội nhập với thế giới."
+    },
+    "curriculumLinks": [
+      { "grade": 5, "topic": "Đất nước Đổi mới", "lesson": "Bài 17", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Việt Nam từ năm 1976 đến nay", "lesson": "Bài 20", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay", "lesson": "Bài 10", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Mười tám năm Đổi mới, 1986 – 2003 (Cổng Thông tin điện tử Chính phủ)", "url": "https://chinhphu.vn/giai-doan-1986-2003-muoi-tam-nam-su-nghiep-doi-moi/muoi-tam-nam-doi-moi-1986-2003-2957" },
+      { "title": "Ký ức một thời tem phiếu (VnExpress)", "url": "https://vnexpress.net/ky-uc-mot-thoi-tem-phieu-2212566.html" },
+      { "title": "Việt Nam trở thành cường quốc xuất khẩu gạo thế nào? (Báo Lào Cai)", "url": "https://baolaocai.vn/sau-nan-doi-lich-su-viet-nam-tro-thanh-cuong-quoc-xuat-khau-gao-the-nao-post880675.html" }
+    ],
+    "reviewStatus": "draft"
+  },
+  {
+    "id": "hoi-nhap-1995",
+    "eraId": "hien-dai",
+    "yearStart": 1995,
+    "yearEnd": 2026,
+    "yearDisplay": "1995 – nay",
+    "dynasty": "Thời kì hội nhập",
+    "title": "Vươn ra thế giới",
+    "hook": "Những con tàu rời cảng, mang Việt Nam đi khắp năm châu.",
+    "keywords": ["ASEAN", "WTO", "Hội nhập"],
+    "causes": [{ "eventId": "doi-moi-1986", "label": "Đổi mới mở cửa ra bên ngoài" }],
+    "detail": {
+      "context": "Đổi mới giúp kinh tế hồi phục. Việt Nam muốn làm bạn với tất cả các nước.",
+      "course": "Năm 1995, Việt Nam và Hoa Kỳ bình thường hóa quan hệ. Ngày 28/7/1995, Việt Nam gia nhập ASEAN.",
+      "result": "Ngày 11/1/2007, Việt Nam trở thành thành viên thứ 150 của Tổ chức Thương mại Thế giới (WTO).",
+      "meaning": "Hàng Việt đi xa, bạn bè đến gần. Việt Nam có tiếng nói và trách nhiệm hơn trong khu vực, trên thế giới."
+    },
+    "curriculumLinks": [
+      { "grade": 3, "topic": "Tự nhiên và Xã hội: Di tích lịch sử – văn hoá và cảnh quan thiên nhiên", "lesson": "Bài 11", "mention": "indirect", "bookEdition": "Kết nối tri thức" },
+      { "grade": 5, "topic": "Hiệp hội các quốc gia Đông Nam Á", "lesson": "Bài 21", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 9, "topic": "Việt Nam từ năm 1976 đến nay", "lesson": "Bài 20", "mention": "direct", "bookEdition": "Kết nối tri thức" },
+      { "grade": 12, "topic": "Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay", "lesson": "Bài 14", "mention": "direct", "bookEdition": "Kết nối tri thức" }
+    ],
+    "sources": [
+      { "title": "Viet Nam – Accession (WTO)", "url": "https://www.wto.org/english/thewto_e/acc_e/a1_vietnam_e.htm" },
+      { "title": "Vietnam's 30 years in ASEAN: from isolation to influence (VietNamNet)", "url": "https://vietnamnet.vn/en/vietnam-s-30-years-in-asean-from-isolation-to-influence-2426213.html" }
+    ],
+    "reviewStatus": "draft"
+  }
+]

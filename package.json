@@ -1,0 +1,37 @@
+{
+  "name": "viettimeline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "preview": "vite preview",
+    "e2e": "node tests/e2e.mjs",
+    "phieu-duyet": "node scripts/phieu-duyet.mjs",
+    "chup-canh": "node scripts/chup-canh.mjs",
+    "truyen": "node tests/truyen.mjs",
+    "kiem-kich-ban": "node scripts/kiem-kich-ban.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-serif-display": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
