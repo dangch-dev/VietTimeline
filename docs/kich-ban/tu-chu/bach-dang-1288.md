@@ -4,10 +4,10 @@
 |---|---|
 | **Mã** | `bach-dang-1288` (thời kỳ 3, Kỷ nguyên Tự chủ) |
 | **Lớp** | 5 và 7 (học chính), 11 (chiến tranh bảo vệ Tổ quốc) |
-| **Thời lượng** | Khoảng 25 phút, chia 6 hồi, mọi lớp chơi giống nhau |
+| **Thời lượng** | Khoảng 30 phút, chia 6 hồi, mọi lớp chơi giống nhau |
 | **Vai của em** | Em bé làng chài ven sông Bạch Đằng, rành con nước, chèo thuyền giỏi. Mọi người gọi là "em", "cháu" |
 | **Đi suốt câu chuyện** | Bà hàng nước, anh Lực, chú Đô đốn gỗ, Chim Lạc |
-| **Sợi dây nối các hồi** | Chiếc nón quai chỉ đỏ; kim lưới của mẹ Lực; con chim gỗ của bé Tí; người lính Nguyên được kéo lên thuyền; hai câu em tự chọn để nói với anh Lực, về sau có người nhắc lại |
+| **Sợi dây nối các hồi** | Chiếc nón quai chỉ đỏ; kim lưới của mẹ Lực; đoàn thuyền Ô Mã Nhi đi vào rồi quay ra trên cùng khúc sông; con chim gỗ của bé Tí; người lính Nguyên được kéo lên thuyền; hai câu em tự chọn để nói với anh Lực, về sau có người nhắc lại |
 | **Câu hỏi lớn** | Một đội quân rất mạnh, vì sao lại thua một con sông? |
 
 ## 1. Cần học được gì
@@ -16,13 +16,15 @@
 |---|---|---|
 | "Kể lại được chiến thắng Bạch Đằng có sử dụng tư liệu lịch sử (lược đồ, tranh ảnh, câu chuyện về Trần Quốc Tuấn đánh giặc trên sông Bạch Đằng,...)" | 5 | Hồi 1, 3, 5 |
 | "Lập được lược đồ diễn biến chính của ba lần kháng chiến chống quân xâm lược Mông – Nguyên" | 7 | Hồi 1 (kể hai lần trước), hồi 6 (ghép lược đồ ba lần) |
-| "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến..., nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm" | 7 | Hồi 1, 3, 4, 6 |
+| "Phân tích được nguyên nhân thắng lợi, nêu được ý nghĩa lịch sử của ba lần kháng chiến..., nhận thức được sâu sắc tinh thần đoàn kết và quyết tâm chống giặc ngoại xâm" | 7 | Hồi 1, 3, 4, 5, 6 |
+| Vai trò của Trần Quốc Tuấn và vua Trần Nhân Tông *(tóm ý câu hỏi sách lớp 7)* | 7 | Hồi 3, 5, 6 |
+| Vì sao có câu "năm nay đánh giặc nhàn" *(tóm ý câu hỏi sách lớp 7)* | 7 | Hồi 3 |
 | Chiến tranh bảo vệ Tổ quốc: nguyên nhân thắng lợi, so sánh, bài học *(tóm ý)* | 11 | Hồi 3, 4, 6 |
 
 *Trong ngoặc kép là nguyên văn yêu cầu cần đạt, xem [lớp 1–9](../chuong-trinh-lop-1-9.md) và [lớp 10–12](../chuong-trinh-lop-10-12.md). Câu chuyện này chỉ kể kĩ lần thứ ba; hai lần đầu (1258, 1285) nên có mốc riêng.*
 
 ## 2. Tóm tắt câu chuyện
-Cuối năm 1287, quân Nguyên kéo sang lần thứ ba. Em cùng làng chài giấu thóc, rời nhà, để lại làng trống. Ngoài biển Vân Đồn, em cùng anh Lực dẫn thuyền qua khe đá, chặn đoàn thuyền lương của địch. Đói và mệt, quân Nguyên bỏ Thăng Long tìm đường về. Trần Quốc Tuấn chọn sông Bạch Đằng để đón. Em chỉ cho mọi người chỗ nước cạn, góp tay cắm cọc, giăng lưới che mắt thuyền lạ. Đêm trước trận, em cùng anh Lực lẻn đi tháo cầu, chặn kị binh địch. Ngày đánh lớn, em chèo thuyền nhử, rồi canh đúng lúc triều rút mà nổi trống. Trận đánh kéo từ sáng tới chiều. Chiều xuống, em chèo đi vớt người, và gặp một chiếc nón trôi. Khi sông yên trở lại, có người về, có người không.
+Cuối năm 1287, quân Nguyên kéo sang lần thứ ba. Em cùng làng chài giấu thóc, rời nhà, để lại làng trống. Từ bụi lau, em thấy đoàn thuyền Ô Mã Nhi đi ngược sông vào đất liền. Ngoài biển Vân Đồn, em cùng anh Lực dẫn thuyền qua khe đá, chặn đoàn thuyền lương của địch. Đói và mệt, quân Nguyên bỏ Thăng Long tìm đường về. Trần Quốc Tuấn chọn sông Bạch Đằng để đón. Em bưng nước vào lều bàn kế, đo nước, góp tay cắm cọc rồi phủ cỏ che kín. Đêm trước trận, em cùng anh Lực lẻn đi tháo cầu, chặn kị binh địch. Ngày đánh lớn, em chèo thuyền nhử, canh đúng lúc triều rút mà nổi trống, rồi chuyển lệnh và đẩy bè suốt từ trưa tới chiều. Chiều xuống, em chèo đi vớt người, và gặp một chiếc nón trôi. Khi sông yên trở lại, có người về, có người không.
 
 ## 3. Nhân vật
 
@@ -43,9 +45,10 @@ Cuối năm 1287, quân Nguyên kéo sang lần thứ ba. Em cùng làng chài g
 | Chị chèo đò | Chèo thuyền nhử cùng em | Hư cấu | Gan dạ | 5 |
 | Người lính được vớt | Lính thủy trẻ của ta | Hư cấu | Lạnh, lo cho bạn | 5 |
 | Người lính Nguyên trẻ | Rơi xuống biển ở Vân Đồn, được em và anh Lực kéo lên, rồi thành tù binh | Hư cấu | Nhớ nhà, mang ơn | 2, 6 |
-| Trần Quốc Tuấn | Quốc công Tiết chế | Có thật | Chỉ thấy từ xa, không nói lời bịa | 3 |
+| Trần Quốc Tuấn | Quốc công Tiết chế | Có thật | Dời quân trên sa bàn, ra lệnh bằng tay. Chỉ nói hai câu có trong *Toàn thư* | 3, 5 |
 | Trần Khánh Dư | Phó tướng ở Vân Đồn | Có thật | Chỉ thấy bóng, chỉ nói câu có trong *Toàn thư* | 2 |
-| Hai vua Trần | Thượng hoàng Thánh Tông, vua Nhân Tông | Có thật | Thấy trên thuyền ngự từ xa | 5 |
+| Hai vua Trần | Thượng hoàng Thánh Tông, vua Nhân Tông | Có thật | Vua Nhân Tông hỏi một câu có trong *Toàn thư*. Còn lại chỉ thấy từ xa | 3, 5 |
+| Người đưa tin | Lính trạm từ Lạng Sơn về | Hư cấu | Thở dốc, hãnh diện | 6 |
 
 ## 4. Kịch bản
 
@@ -67,12 +70,12 @@ Cuối năm 1287, quân Nguyên kéo sang lần thứ ba. Em cùng làng chài g
 > **Chim Lạc:** Đây là cuối năm 1287. Quân Nguyên đang kéo sang lần thứ ba.
 > **Ông trưởng làng:** Cháu dậy rồi à? Cả làng phải đi trước giờ Ngọ!
 > **Ông trưởng làng:** Không để lại cho giặc một hạt thóc nào.
+Tiểu tiết: dấu chân trần in theo em khắp làng.
 Em chạy tới trống làng, gõ một hồi gọi mọi người thu xếp.
 > **Ông trưởng làng:** Cả làng nghe thấy rồi. Thu xếp thôi!
 2. Em gặp mẹ con anh Lực bên hiên nhà.
 > **Mẹ Lực:** Tấm lưới này mẹ đan dở, con về mẹ đan tiếp.
 > **Anh Lực:** Con vào lính thủy rồi. Mẹ theo làng đi trước nhé.
-> **Mẹ Lực:** Nhớ ăn no rồi hãy chèo.
 Bà buộc sợi chỉ đỏ vào quai nón của anh. Anh đội thử, nón sụp che cả mắt. Anh úp nón lên đầu em, cười, rồi lấy lại.
 > **Anh Lực:** Rộng thế này, mưa thì che được cả hai anh em.
 Em chọn một câu để nói với anh Lực. Câu nào cũng được, và anh sẽ nhắc lại ở hồi 4:
@@ -94,6 +97,10 @@ Em chạy ngược về làng vắng, tìm ba chỗ (việc của em, phần 3).
 Bé Tí chạy theo sau em lên đê.
 > **Ông trưởng làng:** Đủ người rồi. Không bỏ lại ai cả!
 > **Ông trưởng làng:** Hai lần trước giặc cũng đông, rồi cũng phải về.
+6. Chưa kịp đi thì tiếng tù và vọng từ cửa biển. Em, bé Tí và ông trưởng làng nấp sau bụi lau (việc của em, phần 4). Đoàn thuyền buồm tối đi ngược sông, buồm căng, cờ mới.
+> **Bé Tí:** Nhiều thuyền thế! Bao giờ chúng mới đi hết?
+> **Ông trưởng làng:** Thuyền Ô Mã Nhi. Cứ để chúng vào. Vào rồi mới đói.
+Em đếm thuyền bằng cách thắt nút lên sợi dây. Sợi dây ấy còn dùng lại ở hồi 5.
 
 [THCS] Trên đê có người kể chuyện hai lần trước.
 > **Ông trưởng làng:** Năm 1258 và năm 1285, ta đều rút khỏi Thăng Long trước.
@@ -102,15 +109,18 @@ Bé Tí chạy theo sau em lên đê.
 [THPT] Chạm vào chiếc trống làng bỏ lại để nghe câu hỏi gợi mở.
 > **Chim Lạc:** Rời bỏ nhà cửa là thua, hay là một cách đánh?
 
-**Việc của em (LÀM + MANG + TÌM + ĐI):** Phần 1, đánh trống làng 5 tiếng. Phần 2, mang thóc từ sân ra ba nơi, mỗi nơi một cách mang và một việc giấu:
+**Việc của em (LÀM + MANG + TÌM + ĐI + NGẮM):** Phần 1, đánh trống làng 5 tiếng. Phần 2, mang thóc từ sân ra ba nơi, mỗi nơi một cách mang và một việc giấu:
 - Bụi tre: khiêng sọt lớn cùng anh Lực, em đi trước, anh đi sau; hạ xuống hầm rồi vun lá phủ kín.
 - Bến thuyền: gánh hai thúng bằng đòn gánh; hạ xuống rồi đậy chiếu.
 - Hốc đá: vác một bao trên vai; đặt vào rồi đẩy đá che.
 Giấu xong mỗi nơi, một mái nhà tắt khói bếp. Em được đặt đồ xuống nghỉ giữa đường, khi ấy ông trưởng làng nhắc: "Chỗ ấy lộ lắm! Mang tiếp đi cháu."
 Phần 3, tìm bé Tí ở ba nơi: bụi chuối, chân cầu bến, sau nhà vắng. Tìm nhầm thì nghe một câu gợi ý. Tìm được thì bé chạy theo sau em tới tận đê.
+Phần 4, nấp và đếm: nằm yên trong lau, thắt 5 nút dây theo 5 tốp thuyền đi qua (bấm đúng nhịp). Lệch nhịp thì ông trưởng làng nhắc cúi thấp, đếm lại tốp ấy.
 Chạm cho vui: tấm lưới dở, thóc rơi, mép nước.
 
 **Chuyển cảnh:** Em ngoái nhìn. Máy quay lùi lên cao, làng im phăng phắc, chỉ còn quán nước có khói. Chữ hiện: "Vườn không nhà trống".
+
+**Khép hồi:** Thóc đã giấu, người đã đi đủ. Làng chỉ còn lại con nước. *Câu dẫn:* Giặc vào mà không có gì ăn. Gạo của chúng đang ở đâu?
 
 ### Hồi 2. Lửa trên biển Vân Đồn [TH]
 **Tóm tắt mở hồi:**
@@ -127,7 +137,6 @@ Chạm cho vui: tấm lưới dở, thóc rơi, mép nước.
 
 **Diễn biến:**
 1. Em theo thuyền chở nước ngọt ra trại lính thủy, gánh nước và ôm củi lên bếp, quạt cho lửa đỏ.
-> **Chị nuôi quân:** Lửa đỏ rồi! Cả trại có cơm nóng.
 Rồi em gặp lại anh Lực.
 > **Anh Lực:** Em cũng ra đây à? Ăn cơm chưa?
 > **Chị nuôi quân:** Trận trước ta thua, ai cũng buồn, bỏ cả cơm.
@@ -142,8 +151,9 @@ Rồi em gặp lại anh Lực.
 Tới cửa khe, em phất chiếc nón quai đỏ. Thuyền ta từ sau các đảo đá ùa ra. Thuyền gạo nghiêng, thóc trôi vàng mặt biển. Một người lính Nguyên rất trẻ rơi xuống nước, vùng vẫy ngay cạnh thuyền em. Em chọn: chìa mái chèo ra, hay gọi anh Lực. Cách nào thì hai anh em cũng cùng kéo người ấy lên (việc của em, phần 3).
 > **Anh Lực:** Lên thuyền rồi thì cũng là người đi sông cả.
 > **Chim Lạc:** Đó là tướng Trần Khánh Dư. Ông vừa cắt đường tiếp tế của địch.
-4. Ít lâu sau, vẫn ở trại, một người lính từ kinh thành tới báo tin.
-> **Người lính Thăng Long:** Thăng Long vắng tanh! Giặc vào thành mà không có gì ăn.
+4. Cảnh chuyển sang Thăng Long, tháng 2 năm 1288. Em nhìn theo một người lính Nguyên đi qua phố vắng (việc của em, phần 4). Bếp lạnh, chum rỗng, giếng lấp. Anh ta chia nắm cơm cuối cho hai người bạn. Con ngựa đứng bên đống rạ.
+> **Chim Lạc:** Vào được kinh thành, mà không có ai, không có gì ăn.
+Trở lại trại, một người lính từ kinh thành tới báo tin.
 > **Người lính Thăng Long:** Chúng đốt phá, rồi kéo nhau về Vạn Kiếp.
 > **Chị nuôi quân:** Đánh nhau mà quên bữa cơm thì thua chắc!
 
@@ -151,13 +161,17 @@ Tới cửa khe, em phất chiếc nón quai đỏ. Thuyền ta từ sau các đ
 > **Trần Khánh Dư:** "Xin hoãn cho vài ba ngày, để tôi lập công chuộc tội." (sử liệu: Đại Việt sử ký toàn thư)
 Sau trận, em hỏi thêm anh Lực.
 > **Anh Lực:** Tướng cầm đầu đoàn thuyền gạo tên là Trương Văn Hổ.
+Trên lược đồ hiện thêm chữ **Cửa Lục**, cạnh Vân Đồn.
 > **Anh Lực:** Mất gạo, Thoát Hoan phải chia quân tìm đường về nước.
 
 [THPT] Hai tấm thẻ sử liệu trôi vào bờ, ghi hai con số khác nhau về số lương bị mất. Em được hỏi: vì sao sách sử hai bên chép khác nhau?
 
-**Việc của em (MANG + NGẮM + LÁI + LÀM + CHỌN):** Mở đầu, gánh nước và ôm củi từ bến lên bếp trại, quạt bếp 5 nhịp. Phần 1, từ vách đá, chỉ ra đâu là thuyền gạo trong ba đoàn thuyền: đoàn đánh cá (nhỏ, tản mát), đoàn chiến (nổi cao, có lính), đoàn lương (chìm thấp, ít lính). Chọn sai, bác lái thuyền nói: "Nhìn mép nước xem, thuyền nào nặng hơn?" Phần 2, em dò sào ở mũi, báo trái hay phải để thuyền luồn qua khe đá hẹp. Sào chạm đá ngầm thì thuyền khựng, anh Lực chống lùi rồi đi lại. Ra tới cửa khe trước khi thuyền gạo đầu tiên đi qua thì phất nón 4 lần báo thuyền ta. Khi thuyền rẽ, anh Lực khua đúng mái: rẽ trái thì mái phải đẩy mạnh, rẽ phải thì mái trái đẩy mạnh; sào của em chọc về phía có đá. Ra muộn, thuyền gạo lọt mất, cảnh quay lại đầu khe. Phần 3, kéo người dưới nước lên thuyền, 4 nhịp.
+**Việc của em (MANG + NGẮM + LÁI + LÀM + CHỌN + TÌM):** Mở đầu, gánh nước và ôm củi từ bến lên bếp trại, quạt bếp 5 nhịp. Phần 1, từ vách đá, chỉ ra đâu là thuyền gạo trong ba đoàn thuyền: đoàn đánh cá (nhỏ, tản mát), đoàn chiến (nổi cao, có lính), đoàn lương (chìm thấp, ít lính). Chọn sai, bác lái thuyền nói: "Nhìn mép nước xem, thuyền nào nặng hơn?" Phần 2, em dò sào ở mũi, báo trái hay phải để thuyền luồn qua khe đá hẹp. Sào chạm đá ngầm thì thuyền khựng, anh Lực chống lùi rồi đi lại. Ra tới cửa khe trước khi thuyền gạo đầu tiên đi qua thì phất nón 4 lần báo thuyền ta. Khi thuyền rẽ, anh Lực khua đúng mái: rẽ trái thì mái phải đẩy mạnh, rẽ phải thì mái trái đẩy mạnh; sào của em chọc về phía có đá. Ra muộn, thuyền gạo lọt mất, cảnh quay lại đầu khe. Phần 3, kéo người dưới nước lên thuyền, 4 nhịp.
+Phần 4, tìm đồ ăn trong thành trống: mở chum, giở vung nồi, ngó xuống giếng. Cả ba nơi đều không có gì. Không cần tìm đúng, thấy đủ ba nơi là qua.
 
 **Chuyển cảnh:** Hạt thóc trôi trên mặt biển biến thành những chấm trên tấm bản đồ sông. Một vệt mực chạy từ Thăng Long qua Vạn Kiếp tới Bạch Đằng.
+
+**Khép hồi:** Thuyền gạo chìm ở Vân Đồn. Quân Nguyên phải bỏ Thăng Long. *Câu dẫn:* Chúng sẽ tìm đường nào để về?
 
 ### Hồi 3. Rừng cọc dưới nước [TH]
 **Tóm tắt mở hồi:**
@@ -177,8 +191,17 @@ Sau trận, em hỏi thêm anh Lực.
 > **Bà hàng nước:** Vị tướng kia hỏi bà mãi về con nước.
 > **Bà hàng nước:** Bà bảo: hỏi cháu này này, nó rành luồng lạch nhất!
 > **Chim Lạc:** Người ta kể rằng chính bà đã mách con nước cho Trần Quốc Tuấn.
+Bà nhờ em bưng bát nước lên lều chỉ huy (việc của em, phần 0). Trên bàn cát, Trần Quốc Tuấn đẩy từng quân gỗ: quân đỏ lùi khỏi Thăng Long, quân đen dồn vào khoảng trống, rồi quân đỏ khép lại hai bên sông. Ông dừng tay ở khúc Bạch Đằng, bên bát nước em vừa đặt còn sóng sánh. Người đội trưởng ghé tai em kể chuyện mùa đông trước. Hai câu dưới đây hiện như thẻ sử liệu:
+> **Vua Trần Nhân Tông:** "Giặc tới thì làm thế nào?" (sử liệu: Đại Việt sử ký toàn thư)
+> **Trần Quốc Tuấn:** "Năm nay đánh giặc nhàn." (sử liệu: Đại Việt sử ký toàn thư)
+Em chọn vì sao ông nói vậy:
+- (A) Vì giặc ít → đội trưởng lắc đầu, chỉ lên sa bàn đầy quân đen. Chọn lại.
+- (B) Vì ta đã tập trận, giấu lương, biết cách đánh → Đúng.
+- (C) Vì giặc sắp tự về → đội trưởng cười: chúng đi cả nghìn dặm tới đây cơ mà. Chọn lại.
+> **Người đội trưởng:** Quân luyện hai năm rồi. Ông bảo: cốt tinh, không cốt nhiều.
 2. Em đi đo nước cùng đội trưởng (việc của em, phần 1).
 > **Người đội trưởng:** Thuyền giặc to, đáy sâu. Thuyền ta nhỏ, đáy nông.
+Tiểu tiết: rong và hà bám thành một vệt trên các cột đo, cho thấy nước từng lên tới đâu.
 > **Người đội trưởng:** Cọc phải ngập khi nước lên, và nhô ra khi nước xuống.
 3. Bãi gỗ. Bác thợ đẽo và chú Đô.
 > **Chú Đô:** Gỗ lim, gỗ táu trên rừng đấy! Nặng lắm!
@@ -186,16 +209,15 @@ Sau trận, em hỏi thêm anh Lực.
 > **Bác thợ đẽo:** Đầu này vót nhọn, đầu kia cắm sâu xuống bùn.
 > **Bác thợ đẽo:** Cụ tổ bác kể, Ngô Quyền từng làm thế này rồi.
 Em cầm rìu đẽo nhọn một đầu cọc, rồi cùng chú Đô khiêng cọc ra bãi, vác thêm cuộn dây.
-> **Chú Đô:** Hai chú cháu mình khiêng được hẳn một cây!
 4. Hò kéo gỗ (việc của em, phần 2). Anh Lực cũng ở tốp này, đứng ngay sau em trên cùng một dây. Trời đổ mưa, anh tháo nón đội cho em.
 > **Anh Lực:** Đội vào. Em mà ốm thì ai canh nước cho bọn anh?
 Nghỉ tay, hai anh em ngồi trên thân gỗ. Anh lấy sợi dây thừng thừa, tập thắt mắt lưới, thắt hỏng, tháo ra thắt lại.
 > **Anh Lực:** Đánh xong anh về đan nốt cho mẹ. Mẹ đan chậm lắm.
 5. Có tiếng báo từ trên bờ: một chiếc thuyền lạ đang xuôi xuống. Nước chưa lên, cọc còn trơ ra.
 > **Người đội trưởng:** Thuyền dò đường của giặc! Cọc còn lộ, làm sao đây?
-Em chọn cách che (việc của em, phần 3): chạy trốn cả, đánh trống báo động, hay giăng lưới lên cọc như đăng bắt cá.
-> **Người đội trưởng:** Phải rồi, cọc giăng lưới thì ai cũng tưởng đăng cá!
-Mọi người nấp đi. Em và anh Lực giăng lưới lên hai hàng cọc sát bờ. Thuyền lạ đi chậm lại, nhìn, rồi đi thẳng.
+Em chọn cách che (việc của em, phần 3): chạy trốn cả, đánh trống báo động, hay phủ cỏ lên cọc. *(Đổi từ giăng lưới sang phủ cỏ, vì* Toàn thư *chép đúng như vậy.)*
+> **Người đội trưởng:** Phải rồi, phủ cỏ lên! Nhìn xa chỉ là bãi lau.
+Em và anh Lực ôm từng bó cỏ, phủ lên hai hàng cọc sát bờ. Mọi người nằm rạp xuống. Thuyền lạ đi chậm lại, một con cò đậu ngay trên đầu cọc phủ cỏ, rồi thuyền đi thẳng.
 > **Anh Lực:** Đi rồi! Nãy giờ anh nín thở đấy.
 6. Nước lên, rừng cọc biến mất dưới mặt sông phẳng lặng.
 > **Người đội trưởng:** Giờ nhìn xem, có ai biết dưới kia có gì không?
@@ -207,7 +229,7 @@ Mọi người nấp đi. Em và anh Lực giăng lưới lên hai hàng cọc s
 [THPT] Chim Lạc mở hình trận 938 chồng lên trận 1288.
 > **Chim Lạc:** Năm 938 địch tiến vào, năm 1288 địch rút ra. Kế nào khó hơn?
 
-**Việc của em (CHỌN + LÀM + MANG + NHỊP):** Phần 1, chọn bãi cắm cọc sau khi đo nước ở ba nơi:
+**Việc của em (CHỌN + LÀM + MANG + NHỊP):** Phần 0, bưng bát nước lên lều, rồi trả lời vì sao "đánh giặc nhàn". Phần 1, chọn bãi cắm cọc sau khi đo nước ở ba nơi:
 - (A) Giữa luồng sâu → cọc ngập cả khi triều rút, thuyền đi qua dễ dàng. Quay lại.
 - (B) Trên bãi cao → cọc lộ ra cả lúc nước lên, địch thấy ngay. Quay lại.
 - (C) Bãi triều hai bên luồng, nơi cửa nhánh → nước lên thì giấu, nước xuống thì nhô. Đúng.
@@ -216,11 +238,13 @@ Phần 2, bấm theo nhịp hò "dô ta" để kéo cây gỗ cuối cùng lên,
 Phần 3, thuyền lạ tới, chọn cách che cọc:
 - (A) Chạy trốn hết → bãi vắng tanh, cọc trơ ra, thuyền lạ ghé vào xem. Quay lại.
 - (B) Đánh trống báo động → thuyền lạ quay đầu, chạy về báo tin. Quay lại.
-- (C) Giăng lưới giả làm đăng cá → thuyền lạ đi qua. Đúng. Em giăng lưới ở hai chỗ, mỗi chỗ 4 nhịp.
+- (C) Phủ cỏ → thuyền lạ đi qua. Đúng. Em ôm cỏ tới hai chỗ, mỗi chỗ phủ 4 nhịp.
 Việc nối giữa hai phần: đẽo nhọn đầu cọc 6 nhát rìu; khiêng cọc cùng chú Đô, vác cuộn dây ra bãi.
 Chạm cho vui: xin bát nước, gõ thử thân gỗ.
 
 **Chuyển cảnh:** Mặt sông phẳng như gương phản chiếu trăng non. Tiếng trống nhỏ xa dần. Chữ hiện: "Tháng Tư, năm 1288".
+
+**Khép hồi:** Rừng cọc đã nằm kín dưới mặt sông. *Câu dẫn:* Nhưng kị binh địch đang tới. Làm sao chặn lại?
 
 ### Hồi 4. Đêm phá cầu [TH]
 **Tóm tắt mở hồi:**
@@ -247,6 +271,8 @@ Chạm cho vui: xin bát nước, gõ thử thân gỗ.
 Em tháo ba nút dây, buộc chão vào cột, cả tốp kéo. Cầu sập. Bên kia có tiếng ngựa hí.
 > **Người đội trưởng:** Ngựa đứng khựng cả rồi! Thuyền chúng chỉ còn một mình.
 > **Chim Lạc:** Sách có chép: cầu bị phá, kị binh Nguyên không đi tiếp được.
+Dưới câu này hiện dòng nhỏ: "Chuyện em lẻn đi phá cầu là tưởng tượng."
+Tiểu tiết: ếch im bặt khi lính canh tới gần, kêu lại khi họ đi xa. Nghe ếch là biết đường an toàn.
 4. Về tới trại, hai anh em ngồi bên bếp lửa nhỏ. Đêm trước trận.
 > **Anh Lực:** Cơm nắm đây, phần em nửa to.
 Anh nhắc lại câu em nói hôm rời làng (tùy câu đã chọn ở hồi 1, chỉ hiện một câu):
@@ -274,6 +300,8 @@ Chạm cho vui: con ếch trong lau, dòng nước đêm.
 
 **Chuyển cảnh:** Bếp lửa tàn dần. Máy quay lên trăng non, rồi hạ xuống mặt sông mờ sáng, phủ kín buồm. Chữ hiện: "Sáng mai, nước lên".
 
+**Khép hồi:** Cầu đã sập. Thuyền địch chỉ còn một mình. *Câu dẫn:* Sáng mai nước lên. Em đã sẵn sàng chưa?
+
 ### Hồi 5. Khi nước rút [TH]
 **Tóm tắt mở hồi:**
 - Trước đó: Cọc gỗ nằm kín dưới nước. Cầu đã phá, thuyền địch đi một mình. Quân ta nấp hai bên bờ sông, chờ thuyền địch tới.
@@ -292,6 +320,7 @@ Chạm cho vui: con ếch trong lau, dòng nước đêm.
 > **Anh Lực:** Em chèo gần bờ thôi. Thấy cờ đỏ thì quay lại ngay.
 > **Chị chèo đò:** Mình giả vờ thua. Càng chạy, chúng càng đuổi.
 > **Chị chèo đò:** Sợ à? Chị cũng sợ. Cứ nhìn mái chèo mà chèo.
+Tốp thuyền hiện ra trong sương. Vẫn đoàn thuyền ấy ở hồi 1, nay buồm đã vá.
 2. Chèo nhử (việc của em, phần 1). Thuyền lớn đuổi theo, đi qua bãi cọc đang ngập mà không biết.
 > **Chị chèo đò:** Qua bãi cọc rồi! Chúng không thấy gì cả!
 3. Em lên vọng gác bên người giữ trống. Sông đầy thuyền, nước bắt đầu đổi chiều.
@@ -301,7 +330,13 @@ Chạm cho vui: con ếch trong lau, dòng nước đêm.
 > **Người giữ trống:** Thuyền đầu tiên kia, ai đội chiếc nón rộng thế?
 > **Chim Lạc:** Xa kia là thuyền của hai vua Trần, đến góp sức trận cuối.
 > **Người giữ trống:** Nghe chưa? Hai bờ đang đáp lại trống của cháu đấy!
-5. Chiều xuống, trống im. Em cùng chị chèo đò chèo thuyền giữa những mảnh ván trôi, vớt người dưới nước, cả ta lẫn địch (việc của em, phần 3).
+5. Trưa, trận đánh vào quãng khó nhất (việc của em, phần 3). Người giữ trống đưa em lá cờ.
+> **Người giữ trống:** Khói mù, trống không nghe rõ. Cháu phất cờ thay trống!
+Em phất cờ đúng hướng cho ba tốp quân. Rồi em chạy xuống bến, cùng chị chèo đò đẩy bè cỏ khô đã châm lửa ra giữa dòng. Nước rút kéo bè đi.
+> **Chị chèo đò:** Buông tay! Để nước nó đưa đi.
+6. Chiều, một tốp thuyền địch còn nổi, lách về phía cửa biển (việc của em, phần 4). Em chỉ luồng cho thuyền ta ra chặn. Bóng Trần Quốc Tuấn trên bờ hạ tay xuống: khép vòng vây.
+> **Chị chèo đò:** Hết đường rồi. Chúng hạ buồm kìa!
+7. Chiều xuống, trống im. Em cùng chị chèo đò chèo thuyền giữa những mảnh ván trôi, vớt người dưới nước, cả ta lẫn địch (việc của em, phần 5).
 > **Chị chèo đò:** Sông yên rồi. Mình đi vớt người thôi em.
 > **Người lính được vớt:** Cảm ơn em. Thuyền cậu Lực lao lên đầu tiên...
 > **Chị chèo đò:** Người bên kia cũng lạnh như mình. Kéo lên em!
@@ -314,14 +349,19 @@ Còn một vật trôi nữa. Em chèo tới: chiếc nón rộng, quai chỉ đ
 
 [THPT] Thẻ sử liệu: *Nguyên sử*, truyện Phàn Tiếp, chép rằng triều sông Bạch Đằng xuống, thuyền mắc cạn, đánh từ giờ Mão đến giờ Dậu. Câu hỏi: sử của phía bên kia xác nhận điều gì trong câu chuyện của ta?
 
-**Việc của em (LÁI + CANH + LÀM):** Phần 1, ngồi mũi thuyền cầm mái dầm (rẽ trái thì chèo bên phải, rẽ phải thì chèo bên trái), len theo hàng phao rơm, giữ khoảng cách: xa quá địch không đuổi, gần quá chị chèo đò giục nhanh tay. Không có cảnh thuyền em bị đánh trúng.
+**Việc của em (LÁI + CANH + LÀM + CHỌN):** Phần 1, ngồi mũi thuyền cầm mái dầm (rẽ trái thì chèo bên phải, rẽ phải thì chèo bên trái), len theo hàng phao rơm, giữ khoảng cách: xa quá địch không đuổi, gần quá chị chèo đò giục nhanh tay. Không có cảnh thuyền em bị đánh trúng.
 Phần 2, nhìn cột đo nước và ba dấu hiệu (rong đổi hướng, bãi bùn lộ, đầu cọc nhú) rồi đánh trống.
 - Đánh sớm → cọc còn ngập, thuyền địch thoát ra biển. Quay lại.
 - Đánh muộn → địch đã ra khỏi khúc sông. Quay lại.
 - Đúng lúc → em tự tay đánh 6 tiếng trống, trống dậy khắp hai bờ, vào đoạn phim.
-Phần 3, em tự lái thuyền trên sông (trái, phải, tiến, lùi), tới gần từng người rồi kéo lên 3 nhịp. Cuối cùng nhặt chiếc nón.
+Phần 3, chuyển lệnh: dấu vàng hiện trên một tốp, em phất cờ sang trái, giữa hoặc phải, ba lượt; phất sai thì tốp ấy đứng yên, phất lại. Sau đó đẩy hai bè lửa, mỗi bè 3 nhịp, rồi buông tay cho nước đưa đi.
+Phần 4, chặn cửa sông: nhìn mặt nước chọn luồng. Nước xoáy là có cọc, nước phẳng sẫm là luồng sâu. Chọn sai thì thuyền ta khựng lại, chọn lại.
+Phần 5, em tự lái thuyền trên sông (trái, phải, tiến, lùi), tới gần từng người rồi kéo lên 3 nhịp. Cuối cùng nhặt chiếc nón.
+Vẫn giữ quy tắc: không có người ngã, không có cảnh thuyền em bị đánh trúng.
 
 **Chuyển cảnh:** Con thuyền nhỏ trôi trong chiều đỏ. Em ngồi ở mũi, ôm chiếc nón rộng.
+
+**Khép hồi:** Trận đánh đã xong. Sông Bạch Đằng yên trở lại. *Câu dẫn:* Chiếc nón này, em mang về cho ai?
 
 ### Hồi 6. Quán nước mở lại [TH]
 **Tóm tắt mở hồi:**
@@ -344,6 +384,10 @@ Bà nhắc lại điều em nói với anh Lực đêm trước trận (tùy câ
 > **Bà hàng nước:** Lực bảo cháu thèm ngủ. Trưa nay ngủ ở đây nhé.
 > **Bà hàng nước:** Lực khoe cháu sắp đan lưới với mẹ nó đấy.
 > **Chú Đô:** Tướng thủy Ô Mã Nhi bị bắt sống! Ta lấy hơn bốn trăm thuyền!
+Một người đưa tin phi ngựa trạm về làng. Nghe xong, em ghép hai cánh quân Nguyên với nơi mỗi cánh bị chặn (xếp cột).
+> **Người đưa tin:** Cánh quân bộ cũng tan! Thoát Hoan chạy về tới Lạng Sơn rồi.
+> **Người đưa tin:** Đường núi nào cũng có quân ta và dân bản chặn đánh.
+Em cắm chiếc lông chim lên lược đồ trên bàn, ở Lạng Sơn: hai cánh quân, thủy và bộ, đều đã hết đường.
 2. Bên bến có một tốp tù binh. Một người lính rất trẻ nhìn nồi cơm.
 > **Người lính Nguyên trẻ:** Tôi chỉ muốn về nhà.
 > **Bà hàng nước:** Đói thì ngồi xuống ăn đã. Rồi hãy về.
@@ -364,19 +408,22 @@ Em ngồi xuống đan cùng bà (việc của em). Chú Đô lặng lẽ vào n
 > **Chim Lạc:** Từ đó, quân Nguyên không sang xâm lược Đại Việt lần nào nữa.
 
 [THCS] Trên mặt bàn quán nước, em xếp hạt sen thành lược đồ ba lần kháng chiến: 1258, 1285, 1288. Mỗi lần có ba điểm cần nối: đường địch vào, nơi ta rút về, trận quyết định (Đông Bộ Đầu; Tây Kết, Hàm Tử, Chương Dương; Bạch Đằng). Nối xong, ba đường cùng hiện một điểm chung: rút lui trước, phản công sau.
-Rồi trên bàn có bốn vật: hạt thóc (dân cất lương), mái chèo (quân thủy, dân chài), mẩu gỗ lim (người miền rừng), nhánh rong (con nước và người biết xem nó). Em nhấc thử từng vật ra, lược đồ cho thấy trận Bạch Đằng hỏng ở đâu. Em nói xem thiếu vật nào thì khó thắng nhất, vì sao.
+Rồi trên bàn có năm vật: hạt thóc (dân cất lương), mái chèo (quân thủy, dân chài), mẩu gỗ lim (người miền rừng), nhánh rong (con nước và người biết xem nó), lá cờ lệnh (vua Trần và Trần Quốc Tuấn: chuẩn bị trước, tránh chỗ mạnh, đánh chỗ yếu). Em nói xem thiếu vật nào thì khó thắng nhất; bà hàng nước đáp lại từng câu, câu nào cũng có lý.
 > **Chú Đô:** Bỏ gỗ của chú ra á? Thế lấy gì mà cắm?
-> **Bà hàng nước:** Có gỗ mà không ai xem con nước, cũng bằng không.
+> **Bà hàng nước:** Đông người mà mỗi người một ý thì cũng thua.
+Thẻ khép truyện nêu ba ý nghĩa: giữ được độc lập; cả nước chung sức; phải thương dân, chăm lo cho dân khi yên bình.
 
 [THPT] Bàn tròn: so sánh với trận 938 (người chỉ huy, hướng đi của địch, cách dùng cọc, ý nghĩa). Kết bằng câu hỏi mở: bài học nào còn đúng cho hôm nay?
 
-**Việc của em (MANG + LÀM + GHÉP):** Bưng một bát cơm (đi chậm kẻo sánh), vác bó rạ và rải ra, khiêng cột và vun đất 5 nhát cuốc. Cuối cùng ghép 5 mắt lưới còn thiếu. Mỗi mắt là một hình: làng trống, thuyền gạo, cọc gỗ, con nước, tiếng trống. Ghép đúng thứ tự thì tấm lưới liền lại và câu chuyện chạy lại nhanh trong 6 giây.
+**Việc của em (MANG + LÀM + GHÉP + XẾP):** Bưng một bát cơm (đi chậm kẻo sánh), vác bó rạ và rải ra, khiêng cột và vun đất 5 nhát cuốc. Cuối cùng ghép 5 mắt lưới còn thiếu. Mỗi mắt là một hình: làng trống, thuyền gạo, cọc gỗ, con nước, tiếng trống. Ghép đúng thứ tự thì tấm lưới liền lại và câu chuyện chạy lại nhanh trong 6 giây.
 
 **Chuyển cảnh:** Tấm lưới phơi trong nắng, nhìn xuyên qua là dòng sông yên. Về dòng thời gian, sợi dây nối sáng lên giữa 938 và 1288.
 
+**Khép hồi:** Mái nhà cuối cùng đã có khói. *Câu dẫn:* Em còn nhớ câu chuyện tới đâu?
+
 ## 5. Đoạn phim cao trào
 
-Giữa hồi 5, khoảng 45 giây, bỏ qua được.
+Giữa hồi 5, khoảng 45 giây, bỏ qua được. Cắt làm hai: giây 0–18 chiếu ngay sau tiếng trống; phần còn lại chiếu sau khi em chuyển lệnh, đẩy bè và chặn cửa sông.
 
 | Giây | Hình | Tiếng | Chữ trên màn hình |
 |---|---|---|---|
@@ -396,6 +443,9 @@ Giữa hồi 5, khoảng 45 giây, bỏ qua được.
 4. **[THCS] Chọn:** Vì sao quân Nguyên phải rút? (A) Hết lương thực và bị đánh nhiều nơi; (B) Thích đi đường biển; (C) Đã chiếm được mọi thứ. *Đáp án: A.*
 5. **[THPT] Kéo thả** vào hai cột 938 và 1288: chặn địch tiến vào, đánh địch rút lui, kết thúc thời Bắc thuộc, chấm dứt xâm lược Mông – Nguyên. *Đáp án: 938 gồm ý 1 và 3; 1288 gồm ý 2 và 4.*
 
+6. **[THCS] Chọn:** Vì sao Trần Quốc Tuấn nói "năm nay đánh giặc nhàn"? (A) Giặc ít hơn; (B) Ta đã chuẩn bị và biết cách đánh; (C) Trời lạnh. *Đáp án: B.*
+7. **[THCS] Xếp cột** nguyên nhân hay ý nghĩa: cả nước đoàn kết, kế sách đúng, giữ được độc lập, quân Nguyên không sang nữa. *Đáp án: hai ý đầu là nguyên nhân, hai ý sau là ý nghĩa.*
+
 ## 7. Thật và hư cấu
 
 | Chi tiết | Mức chắc chắn | Ghi chú |
@@ -406,7 +456,14 @@ Giữa hồi 5, khoảng 45 giây, bỏ qua được.
 | Đánh khi triều rút, từ sáng tới chiều | Chắc chắn | *Nguyên sử*, truyện Phàn Tiếp: từ giờ Mão đến giờ Dậu |
 | Quân Trần phá cầu, kị binh Nguyên đi đón thuyền phải quay lại | Có chép, dẫn lại | Bài về trận 1288 ghi ngày 3/3 âm lịch ở chợ Đông Hồ, kị binh đi đón đoàn thuyền Trương Văn Hổ rồi bị vây. Game rút gọn thành "đi đón thuyền" và dời sát đêm trước trận |
 | Em và anh Lực lẻn qua lính canh, tháo dây cho cầu sập | Hư cấu | Không có tài liệu tả cách phá cầu |
-| Giăng lưới lên cọc để đánh lừa thuyền dò đường | Hư cấu | Để hiểu vì sao trận địa phải giữ bí mật |
+| Phủ cỏ lên cọc | Có trong *Toàn thư* | Chép: đã cắm cọc ở Bạch Đằng, phủ cỏ lên trên (覆叢草其上). Chuyện phủ gấp khi có thuyền dò đường là hư cấu |
+| "Giặc tới thì làm thế nào?", "Năm nay đánh giặc nhàn" | Có trong *Toàn thư* | Ngày 14 tháng 11 âm lịch năm 1287 (賊至如何、今年賊閑). Lời Việt là dịch ý, giáo viên cần so với bản dịch chuẩn. Trong game là lời nhắc lại vào mùa xuân 1288 |
+| "Cốt tinh, không cốt nhiều" | Có trong *Toàn thư* | Năm 1287, khi có người xin tuyển thêm lính (兵貴精不貴多) |
+| Mộ quân, đóng thuyền, tập trận từ năm 1286 | Có trong *Toàn thư* | Vua lệnh vương hầu mộ quân, Trần Quốc Tuấn trông coi khí giới, thuyền bè |
+| Thuyền Ô Mã Nhi vào theo sông Bạch Đằng | Theo sách lớp 7 Cánh Diều (dẫn lại) | Chuyện đi ngang làng em là hư cấu |
+| Người lính Nguyên tìm đồ ăn ở Thăng Long | Phỏng dựng | Dựa vào "vườn không nhà trống" |
+| Cánh quân bộ bị chặn đánh khi rút về Lạng Sơn | Theo sách lớp 7 (dẫn lại) | Từng trận cụ thể chưa đối chiếu được với bản gốc, nên không nêu tên ải, tên tướng |
+| Em bưng nước vào lều, phất cờ, đẩy bè | Hư cấu | |
 | Dân chèo thuyền vớt người sau trận, cả hai bên | Hư cấu | *Toàn thư* chép thượng hoàng đãi các tướng bị bắt tử tế; sau chiến tranh hai bên có trao trả tù binh |
 | Ô Mã Nhi bị bắt, hơn 400 thuyền bị thu | Theo sử nhà ta | |
 | Gỗ lim, gỗ táu, các bãi cọc ở Quảng Yên | Khá chắc | Vị trí bãi cọc chính còn tranh luận |
@@ -422,6 +479,7 @@ Giữa hồi 5, khoảng 45 giây, bỏ qua được.
 - **Cần duyệt:** cảnh sơ tán ở làng ven biển là suy diễn từ kế "vườn không nhà trống" vốn được chép rõ ở Thăng Long; cảnh cho tù binh ăn; cách thể hiện sự hi sinh của anh Lực với học sinh tiểu học (chiếc nón em tự nhặt, câu hỏi của bé Tí và người lính trẻ); thời điểm phá cầu dời gần trận đánh.
 - **Tranh cãi:** các bãi cọc Cao Quỳ, Đầm Thượng (Hải Phòng, tìm thấy cuối 2019) chưa có kết luận thống nhất là của trận 1288, nên kịch bản không nhắc tên. Quân số hai bên các nguồn chép rất khác nhau, lời thoại không nêu con số.
 - **Lời thêm khi đưa vào game, cần duyệt cùng:** câu ngắn khi giấu xong mỗi giỏ thóc, câu nhận xét ở ba cột đo nước, câu đáp khi chọn sai hoặc làm hỏng, câu nhắc khi đặt đồ giữa đường, câu nói khi xong mỗi việc tay chân, câu nghe được khi chạm vào đồ vật quanh cảnh, và hai câu đáp cho "hạt thóc", "mái chèo" ở hồi 6. Xem `src/world/stories/bach-dang-1288.ts`.
+- **Sử gốc chép khác nhau:** *Toàn thư* chép thuyền lương Trương Văn Hổ mắc cọc ngay trong trận Bạch Đằng, còn sách giáo khoa kể đoàn thuyền ấy bị phá ở Vân Đồn trước đó. Game theo sách giáo khoa.
 - **Chưa kiểm chứng:** lời "sáng nước lên, chiều nước xuống" của bà hàng nước chỉ để dễ hiểu. Giờ triều đúng ngày 9/4/1288 cần nhà nghiên cứu xác nhận.
 - **Câu hỏi thảo luận:** Nếu dân làng không chịu bỏ nhà đi, câu chuyện sẽ khác thế nào? Vì sao bà hàng nước cho người lính trẻ ăn cơm?
 
@@ -431,9 +489,13 @@ Giữa hồi 5, khoảng 45 giây, bỏ qua được.
 - **Có sẵn:** thuyền buồm, thuyền nhỏ, cọc, núi đá, đám đông, lửa, khói, nhà tranh, nhân vật có xương, mực nước đổi trong phim.
 - **Đã dựng thêm:** khiêng, gánh, vác, ôm, bưng; đẽo, nện, cuốc, vun, đẩy, quạt, đánh trống, phất nón; chèo hai mái, mái dầm, cầm sào theo đúng bên; cột đo nước, nhịp hò, kéo gỗ, lưới, quán nước, chiếc nón quai chỉ đỏ, thẻ sử liệu, đổi giờ trong ngày.
 - **Còn thiếu:** cử động đan lưới.
+- **Đã dựng thêm:** lều chỉ huy và bàn cát, phố Thăng Long vắng, cỏ phủ cọc, bè lửa đẩy tay, cờ lệnh ba hướng (`signal`), buồm vá, dấu chân, người đưa tin và ngựa.
 - **Âm thanh:** mõ, hò kéo gỗ, trống trận, nước rút, gà gáy.
 
 ## 10. Nguồn
+- [大越史記全書, 本紀 quyển 5, Wikisource chữ Hán](https://zh.wikisource.org/wiki/大越史記全書/本紀卷之五)
+- [Lịch sử 7 Cánh Diều trang 67, VietJack](https://vietjack.com/lich-su-7-cd/lich-su-7-trang-67.jsp)
+- [Lịch sử 7 Kết nối tri thức trang 72, VietJack](https://www.vietjack.com/lich-su-7-kn/cau-hoi-trang-72-lich-su-lop-7-ket-noi.jsp)
 - [Trận Bạch Đằng (1288), Wikipedia tiếng Việt](https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(1288)), có trích *Nguyên sử*
 - [Danh tướng Trần Khánh Dư với chiến thắng Vân Đồn đầu năm 1288, Giáo dục Việt Nam](https://giaoduc.net.vn/danh-tuong-tran-khanh-du-voi-chien-thang-van-don-dau-nam-1288-post184740.gd)
 - [Huyền tích dưới bóng quếch trăm năm bên bến nước Bạch Đằng, Báo Văn hóa](https://baovanhoa.vn/van-hoa/huyen-tich-duoi-bong-quech-tram-nam-ben-ben-nuoc-bach-dang-235284.html)

@@ -27,6 +27,10 @@ export interface Hud {
   busy?: boolean
   /** Việc tay chân đang làm. */
   work?: { word: string; hold: boolean; weak: boolean }
+  /** Đang phất cờ, chưa bấm tiếp được. */
+  waving?: boolean
+  /** Tiếng ếch đã im bặt. */
+  hush?: boolean
 }
 
 export interface StoryState {
@@ -39,6 +43,8 @@ export interface StoryState {
   target: string
   near: boolean
   caption: string
+  /** Dòng nhỏ của cảnh phim. */
+  filmNote: string
   note: Line | null
   noteName: string
   canHelp: boolean
@@ -90,7 +96,7 @@ export class StoryEngine extends WorldEngine {
   private rates: Values = {}
   private s: StoryState = {
     mode: 'film', index: -1, step: null, line: null, speaker: '', target: '', near: false,
-    caption: '', note: null, noteName: '', canHelp: false, hud: {}, extra: null, found: 0,
+    caption: '', filmNote: '', note: null, noteName: '', canHelp: false, hud: {}, extra: null, found: 0,
   }
   private lineAt = 0
   private shots: Shot[] = []
@@ -134,6 +140,9 @@ export class StoryEngine extends WorldEngine {
   private coverAt = -1
   private guards: { body: THREE.Object3D; w: Watcher; k: number; dir: number; wait: number; cone: THREE.Mesh }[] = []
   private hiding = false
+  private callT = 0
+  // Phất cờ chuyển lệnh
+  private arrow: THREE.Mesh | null = null
   // Người chạy theo sau
   private trail: XZ[] = []
   /** Thuyền đang tự chèo tới chỗ kế tiếp. */
@@ -220,7 +229,8 @@ export class StoryEngine extends WorldEngine {
 
   /** Trạng thái cho kiểm thử tự động. */
   debug() {
-    return { ...this.s, chapter: this.o.index, v: this.stage.v, player: this.player.position.toArray(), gameT: this.gameT, gap: this.gap, alert: this.alert, hiding: this.hiding, memory: this.o.memory, guards: this.guards.map((g) => ({ x: g.body.position.x, z: g.body.position.z, dir: g.wait > 0 ? 0 : g.dir * Math.sign(g.w.walk[1][0] - g.w.walk[0][0]) })), charge: this.job?.charge, working: !!this.job, boat: this.boat()?.position.toArray() }
+    const { step } = this.s
+    return { ...this.s, chapter: this.o.index, v: this.stage.v, player: this.player.position.toArray(), gameT: this.gameT, gap: this.gap, alert: this.alert, hiding: this.hiding, memory: this.o.memory, guards: this.guards.map((g) => ({ x: g.body.position.x, z: g.body.position.z, dir: g.wait > 0 ? 0 : g.dir * Math.sign(g.w.walk[1][0] - g.w.walk[0][0]) })), charge: this.job?.charge, call: step?.kind === 'signal' ? step.order[this.trip] : undefined, working: !!this.job, boat: this.boat()?.position.toArray() }
   }
 
   private set(values: Values | undefined, seconds = 1.5) {
@@ -352,7 +362,9 @@ export class StoryEngine extends WorldEngine {
         return this.tell({ mode: 'game', hud: { progress: 0 } })
       case 'work':
         this.tell({ mode: 'game', hud: { progress: 0 } })
-        return this.startJob(step.work, step.aim ? vec(step.aim) : null, () => this.win())
+        return this.startJob(step.work, step.aim ? vec(step.aim) : null, () => this.win(), step.who ? this.bodyOf(step.who) : this.player)
+      case 'signal':
+        return this.startSignal()
       case 'steer':
         return this.startSteer(step)
       case 'sneak':
@@ -444,7 +456,7 @@ export class StoryEngine extends WorldEngine {
     this.shotT = 0
     this.set(shot.set, shot.seconds * 0.85)
     this.sound(shot.sound)
-    this.tell({ mode: 'film', caption: shot.caption ?? '', line: shot.line ?? null, speaker: shot.line ? this.nameOf(shot.line.who) : '' })
+    this.tell({ mode: 'film', caption: shot.caption ?? '', filmNote: shot.note ?? '', line: shot.line ?? null, speaker: shot.line ? this.nameOf(shot.line.who) : '' })
   }
 
   skipFilm() {
@@ -471,6 +483,34 @@ export class StoryEngine extends WorldEngine {
     for (const g of this.guards) this.scene.remove(g.cone)
     this.guards = []
     this.crouch(false)
+    if (this.arrow) this.scene.remove(this.arrow)
+    this.arrow = null
+  }
+
+  // ---------------------------------------------------------------- phất cờ chuyển lệnh
+
+  private startSignal() {
+    this.trip = 0
+    this.arrow = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3, 4).rotateX(Math.PI), new THREE.MeshBasicMaterial({ color: '#ffcf3f', fog: false }))
+    this.scene.add(this.arrow)
+    this.tell({ mode: 'game', hud: { progress: 0 } })
+  }
+
+  /** 0 trái, 1 giữa, 2 phải. */
+  send(i: number) {
+    const { step, mode } = this.s
+    if (step?.kind !== 'signal' || mode !== 'game' || this.job || this.trip >= step.order.length) return
+    this.startJob({ tool: 'co', need: 1, word: '', side: i - 1 }, null, () => {
+      this.tell({ hud: { ...this.s.hud, waving: false } })
+      if (i !== step.order[this.trip]) return this.fail(step.miss, () => {})
+      this.set({ [`${step.value}${i}`]: 1 }, 3)
+      this.sound('dung')
+      this.trip++
+      this.tell({ note: null, hud: { progress: this.trip / step.order.length } })
+      if (this.trip >= step.order.length) this.next()
+    })
+    this.tell({ hud: { ...this.s.hud, waving: true, work: undefined } })
+    this.job!.press()
   }
 
   private boat() {
@@ -535,6 +575,7 @@ export class StoryEngine extends WorldEngine {
     this.hiding = inside >= 0
     this.crouch(this.hiding && Math.hypot(this.vel.x, this.vel.z) < 0.4)
     let seen = 0
+    let nearest = Infinity
     for (const g of this.guards) {
       const [a, b] = g.w.walk
       const len = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -559,6 +600,7 @@ export class StoryEngine extends WorldEngine {
       g.cone.position.set(x, m.y + 0.12, z)
       g.cone.rotation.y = g.body.rotation.y
       const d = flat(p, x, z)
+      nearest = Math.min(nearest, d)
       if (this.hiding || d > g.w.reach) continue
       const off = Math.abs(wrap(Math.atan2(p.x - x, p.z - z) - g.body.rotation.y))
       if (off < g.w.half || d < 1.5) seen = Math.max(seen, 1.1 + 1.7 * (1 - d / g.w.reach))
@@ -575,7 +617,12 @@ export class StoryEngine extends WorldEngine {
         this.alert = 0
         this.keys.clear()
       })
-    if (report) this.tell({ hud: { ...this.s.hud, alert: this.alert, hidden: this.hiding } })
+    const hush = !!step.call && nearest < step.call.near
+    if (step.call && !hush && (this.callT -= dt) <= 0) {
+      this.callT = 1.1 + Math.sin(this.gameT * 3) * 0.4
+      this.sound(step.call.cue)
+    }
+    if (report) this.tell({ hud: { ...this.s.hud, alert: this.alert, hidden: this.hiding, hush } })
   }
 
   /** Người đi cùng lần theo đúng lối em vừa đi, nên không vướng vật cản. */
@@ -694,6 +741,7 @@ export class StoryEngine extends WorldEngine {
     if (step?.kind === 'watch') this.set({ [step.value]: (step.window[0] + step.window[1]) / 2 }, 0)
     if (step?.kind === 'rhythm') this.set({ [step.value]: 1 }, 1)
     if (step?.kind === 'steer') this.boat()!.position.z = step.toZ
+    if (step?.kind === 'signal') for (const i of step.order) this.set({ [`${step.value}${i}`]: 1 }, 3)
     if (step?.kind === 'sneak') this.player.position.set(step.to[0], this.kit.standY(...step.to), step.to[1])
     this.win()
   }
@@ -847,17 +895,18 @@ export class StoryEngine extends WorldEngine {
     return block(-1) < block(1) ? -1 : 1
   }
 
-  private startJob(work: Work, at: THREE.Vector3 | null, after: () => void) {
+  private startJob(work: Work, at: THREE.Vector3 | null, after: () => void, who: THREE.Group = this.player) {
     this.state.phase = 'talk'
     this.jobAt = at
     this.jobSide = this.clearSide()
+    const { step } = this.s
     const from = work.value ? (this.stage.v[work.value] ?? 0) : 0
     const hud = (weak: boolean) => ({ ...this.s.hud, busy: false, progress: this.job!.progress, work: { word: work.word, hold: !!this.job!.style.hold, weak } })
-    this.job = new Job(this.kit, work, this.player, at, (good) => {
+    this.job = new Job(this.kit, work, who, at, (good) => {
       const job = this.job!
       this.sound(job.style.sound)
       if (work.value) this.set({ [work.value]: from + (1 - from) * job.progress }, 0.22)
-      this.tell({ hud: hud(!good) })
+      if (step?.kind !== 'signal') this.tell({ hud: hud(!good) })
       if (job.progress < 1) return
       // Để người chơi thấy trọn nhát cuối.
       setTimeout(() => {
@@ -960,6 +1009,7 @@ export class StoryEngine extends WorldEngine {
     this.trip++
     this.set(p.set, 2)
     this.sound('dung')
+    if (p.gone && this.loads[i]) this.loads[i]!.body.visible = false
     if (p.line) this.toast(p.line)
     this.state.phase = 'walk'
     this.tell({ hud: { ...this.s.hud, busy: false, progress: this.done.size / step.spots.length } })
@@ -1035,6 +1085,16 @@ export class StoryEngine extends WorldEngine {
     if (step.kind === 'steer') this.sail(step, dt, report)
     else if (step.kind === 'sneak') this.prowl(step, dt, report)
     else if (step.kind === 'row') this.rowTo(step, dt)
+    else if (step.kind === 'signal') {
+      const at = step.marks[step.order[this.trip]!]
+      if (this.arrow && at) this.arrow.position.set(at[0], at[1] + Math.sin(this.t * 4) * 0.7, at[2])
+      if (this.arrow) this.arrow.rotation.y = this.t * 2
+      const i = this.keys.has('left') ? 0 : this.keys.has('right') ? 2 : this.keys.has('up') ? 1 : -1
+      if (i >= 0) {
+        this.keys.clear()
+        this.send(i)
+      }
+    }
     else if (step.kind === 'rhythm') {
       const beat = Math.floor(this.gameT / step.period)
       if (beat !== this.s.hud.beat) this.tell({ hud: { ...this.s.hud, beat } })
@@ -1103,7 +1163,7 @@ export class StoryEngine extends WorldEngine {
   // ---------------------------------------------------------------- mỗi khung hình
 
   protected override steerable() {
-    return (this.s?.mode === 'game' && (this.s.step?.kind === 'steer' || this.s.step?.kind === 'row')) || this.state.phase === 'walk'
+    return (this.s?.mode === 'game' && (this.s.step?.kind === 'steer' || this.s.step?.kind === 'row' || this.s.step?.kind === 'signal')) || this.state.phase === 'walk'
   }
 
   protected override updateNear() {
@@ -1315,7 +1375,7 @@ export class StoryEngine extends WorldEngine {
       want = vec(own.from)
       look = vec(own.look)
       fast = 4
-    } else if (this.job && !step?.cam) {
+    } else if (this.job && !step?.cam && step?.kind !== 'signal') {
       // Nhìn chếch phía trước để thấy rõ tay làm và chỗ làm.
       const p = this.player.position
       const a = this.player.rotation.y

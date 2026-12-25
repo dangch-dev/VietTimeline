@@ -27,7 +27,7 @@ Mỗi mốc lịch sử là một câu chuyện nhiều hồi. Học sinh nhập
 
 **Cách mang** (game có sẵn hoạt ảnh, đi chậm lại theo sức nặng, đặt xuống nghỉ được): `gio` ôm giỏ, `cui` ôm bó củi, `bat` bưng bát, `bao` vác bao, `ra` vác bó rạ, `day` khoác cuộn dây, `ganh` gánh hai thúng, `nuoc` gánh nước, `khieng` hai người khiêng sọt, `coc` hai người khiêng cọc nhọn, `cot` hai người khiêng cột nhà.
 
-**Việc tay chân** (3–6 nhát mỗi việc): `vo` nện vồ (giữ lấy đà rồi thả), `riu` đẽo, chặt, `cuoc` cuốc, `bua` đóng búa, `dui` đánh trống, `mo` gõ mõ, `keo` kéo dây, `day` đẩy, `phu` vun, phủ, bới, `quat` quạt bếp, `non` phất nón, phất cờ.
+**Việc tay chân** (3–6 nhát mỗi việc): `vo` nện vồ (giữ lấy đà rồi thả), `riu` đẽo, chặt, `cuoc` cuốc, `bua` đóng búa, `dui` đánh trống, `mo` gõ mõ, `keo` kéo dây, `day` đẩy, `phu` vun, phủ, bới, `quat` quạt bếp, `non` phất nón, `co` phất cờ lệnh.
 
 **Chèo thuyền:** `cheo` đứng chèo hai mái, `dam` ngồi chèo mái dầm, `sao` cầm sào dò đáy. Rẽ trái thì mái phải đẩy mạnh, rẽ phải thì mái trái đẩy mạnh.
 
@@ -39,7 +39,7 @@ Mỗi mốc lịch sử là một câu chuyện nhiều hồi. Học sinh nhập
 - Cảnh xúc động nhất phải do em tự làm (tự nhặt, tự kéo, tự đưa), không để thành đoạn phim ngồi xem.
 - Có ít nhất một hồi đổi nhịp: đêm, im lặng, hồi hộp, hoặc nghỉ chân trò chuyện.
 
-**Các việc lớn máy có sẵn thêm:** `sneak` lẻn qua lính canh theo bụi cây, `row` tự lái thuyền tới từng chỗ, `errand` có `find` là đi tìm người hoặc vật, `follow` cho một người chạy theo sau em.
+**Các việc lớn máy có sẵn thêm:** `sneak` lẻn qua lính canh theo bụi cây, `row` tự lái thuyền tới từng chỗ, `errand` có `find` là đi tìm người hoặc vật, `follow` cho một người chạy theo sau em, `signal` phất cờ lệnh sang trái, giữa, phải theo dấu hiện trên cảnh. Bước `work` có `who` là xem người khác làm việc ấy. `sneak` có `call` là tiếng kêu báo an toàn, im bặt khi lính canh tới gần. Chỗ của `errand` có `gone` thì đồ mang tới biến mất sau khi đặt. Cảnh phim có `note` là dòng chữ nhỏ, dùng để nói rõ chỗ nào là tưởng tượng.
 
 - Làm sai không thua, không mất điểm: nhân vật nhắc nhẹ rồi cho làm lại. Lựa chọn trái lịch sử thì cho thấy hậu quả trong vài giây rồi quay lại.
 - Người chơi không trực tiếp đâm chém, bắn người. Vai của em là đưa tin, chèo thuyền, đánh trống, cứu người, dựng, tìm.
@@ -81,6 +81,8 @@ Bảng thông tin: id, thời kỳ, lớp, thời lượng, vai của em, nhân 
 > **Tên:** Câu nói.
 **Việc của em (MÃ):** cách chơi, khi đúng, khi sai
 **Chuyển cảnh:** ...
+
+**Khép hồi:** việc vừa xong, tối đa 14 từ. *Câu dẫn:* một câu hỏi mở sang hồi sau, tối đa 14 từ. Hiện ở màn khép hồi trong game (`closing`).
 ## 5. Đoạn phim cao trào     bảng: Giây | Hình | Tiếng | Chữ trên màn hình
 ## 6. Ôn bài                 4 câu, ưu tiên dạng xếp, ghép, chỉ trên hình; có đáp án
 ## 7. Thật và hư cấu         bảng: Chi tiết | Mức chắc chắn | Ghi chú

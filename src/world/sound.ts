@@ -1,6 +1,6 @@
 import type { WorldSpec } from './types'
 
-export type Cue = 'mo' | 'trong' | 'go' | 'nuoc' | 'dung' | 'sai'
+export type Cue = 'mo' | 'trong' | 'go' | 'nuoc' | 'dung' | 'sai' | 'ech' | 'tuva'
 
 /** Âm thanh tổng hợp tại chỗ: gió hoặc sóng nền, tiếng trống ở cao trào. Không dùng tệp ngoài. */
 export class Ambience {
@@ -78,6 +78,8 @@ export class Ambience {
     if (name === 'mo') for (const i of [0, 0.28, 0.5, 0.68, 0.82, 0.94]) tone(620, i, 0.09, 'triangle', 0.5, 480)
     else if (name === 'go') tone(150, 0, 0.16, 'triangle', 0.7, 70)
     else if (name === 'dung') [523, 659, 784].forEach((f, i) => tone(f, i * 0.09, 0.35, 'sine', 0.22))
+    else if (name === 'ech') for (const i of [0, 0.13, 0.42]) tone(i > 0.3 ? 240 : 310, i, 0.1, 'sawtooth', 0.07, 210)
+    else if (name === 'tuva') [0, 1.3].forEach((at, i) => tone(i ? 196 : 147, at, 1.5, 'sawtooth', 0.16, i ? 185 : 156))
     else if (name === 'sai') tone(220, 0, 0.3, 'sine', 0.3, 160)
     else if (name === 'nuoc') {
       const src = ctx.createBufferSource()

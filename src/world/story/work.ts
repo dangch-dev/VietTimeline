@@ -5,9 +5,9 @@ import type { Cue } from '../sound'
 
 /**
  * Việc tay chân. Mỗi lần bấm là một nhát thật của nhân vật.
- * vo: vồ nện cọc (giữ rồi thả), riu, cuoc, bua, dui: dùi trống, mo: dùi mõ, keo: kéo dây, day: đẩy, phu: vun lá/đất, quat: quạt bếp, non: phất nón
+ * vo: vồ nện cọc (giữ rồi thả), riu, cuoc, bua, dui: dùi trống, mo: dùi mõ, keo: kéo dây, day: đẩy, phu: vun lá/đất, quat: quạt bếp, non: phất nón, co: phất cờ lệnh
  */
-export type Tool = 'vo' | 'riu' | 'cuoc' | 'bua' | 'dui' | 'mo' | 'keo' | 'day' | 'phu' | 'quat' | 'non'
+export type Tool = 'vo' | 'riu' | 'cuoc' | 'bua' | 'dui' | 'mo' | 'keo' | 'day' | 'phu' | 'quat' | 'non' | 'co'
 
 export interface Work {
   tool: Tool
@@ -23,6 +23,8 @@ export interface Work {
   raise?: boolean
   /** Góc máy riêng, khi góc mặc định bị che. */
   cam?: { from: [number, number, number]; look: [number, number, number] }
+  /** Phất cờ về phía nào: -1 trái, 0 thẳng trước, 1 phải. */
+  side?: number
 }
 
 interface Style {
@@ -46,6 +48,7 @@ export const TOOLS: Record<Tool, Style> = {
   phu: { sound: 'nuoc', time: 0.6, chips: '#6f8a4a', low: true },
   quat: { sound: 'nuoc', time: 0.5, chips: '#f58a22', low: true },
   non: { sound: 'nuoc', time: 0.6 },
+  co: { sound: 'trong', time: 0.9 },
 }
 
 const smooth = (t: number) => {
@@ -88,6 +91,11 @@ function toolMesh(kit: Kit, tool: Tool): THREE.Group | null {
     g.add(leaf)
   } else if (tool === 'non') {
     g.add(kit.cone(0.42, 0.25, '#dcc68e', 14))
+  } else if (tool === 'co') {
+    shaft(2, 0.026)
+    const cloth = kit.box(0.72, 0.5, 0.02, '#c43720')
+    cloth.position.set(0.37, 1.28, 0)
+    g.add(cloth)
   } else return null
   return g
 }
@@ -129,6 +137,12 @@ export function pose(tool: Tool, r: number, side = 1) {
     act.L = V(0.2, 0.42, 0.3)
     dir = V(0.35, 0.8, 0.5).normalize()
     act.bend = { y: 0.2 - 0.3 * r }
+  } else if (tool === 'co') {
+    // Giơ cao giữa đầu rồi ngả hẳn cán cờ về phía cần gọi.
+    act.R = mix(V(-0.34 * side, 1.34, 0.46), V(-0.06, 1.5, 0.3), r)
+    act.L = act.R.clone().add(V(0.02, -0.24, 0.04))
+    dir = mix(V(-side, 0.42, side ? 0.35 : 1), V(0, 1, 0.05), r).normalize()
+    act.bend = { x: side ? 0.05 : 0.2, z: 0.16 * side * (1 - r) }
   } else {
     act.R = V(-0.42 + 0.62 * r, 1.98 - 0.12 * Math.abs(r - 0.5), 0.16)
     dir = V(-0.5 + r, 1, 0).normalize()
@@ -215,7 +229,7 @@ export class Job {
     this.u = this.style.hold ? 0.45 : 0
     this.struck = false
     this.queued = false
-    this.side = -this.side
+    this.side = this.work.side ?? -this.side
   }
 
   update(dt: number) {

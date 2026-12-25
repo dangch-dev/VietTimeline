@@ -22,10 +22,38 @@ const LOOKS: { value: Quality; label: string }[] = [
   { value: 'dep', label: 'Đẹp' },
 ]
 
-/** Màn tóm tắt trước khi chơi: ở đâu, vì sao, chuyện gì, em làm gì. */
-export function Brief({ image, when, title, rows, words = [], map, action, onStart, choose = true }: Props) {
+/** Chọn mức hình trước khi vào cảnh. */
+export function LookPicker() {
   const [look, setLook] = useState(getQuality)
   const [slow] = useState(wasSlow)
+  return (
+    <>
+      <fieldset className="flex items-center gap-2">
+        <legend className="sr-only">Hình ảnh</legend>
+        <span aria-hidden="true" className="dai-chu font-medium">Hình ảnh</span>
+        {LOOKS.map((l) => (
+          <label key={l.value} className="nut flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-dem/80 px-4 font-medium transition-colors has-checked:border-white has-checked:bg-white has-checked:text-dem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white">
+            <input
+              type="radio"
+              name="hinh"
+              className="sr-only"
+              checked={look === l.value}
+              onChange={() => {
+                setQuality(l.value)
+                setLook(l.value)
+              }}
+            />
+            {l.label}
+          </label>
+        ))}
+      </fieldset>
+      {slow && look === 'dep' && <p className="dai-chu font-medium">Lần trước máy chạy hơi chậm, nên chọn Nhẹ.</p>}
+    </>
+  )
+}
+
+/** Màn tóm tắt trước khi chơi: ở đâu, vì sao, chuyện gì, em làm gì. */
+export function Brief({ image, when, title, rows, words = [], map, action, onStart, choose = true }: Props) {
   return (
     <section aria-label={`Tóm tắt: ${title}`} data-testid="tom-tat" className="absolute inset-0 flex flex-col bg-dem">
       <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
@@ -63,27 +91,8 @@ export function Brief({ image, when, title, rows, words = [], map, action, onSta
       </div>
       <div className="relative flex shrink-0 flex-wrap items-center justify-center gap-x-6 gap-y-3 p-4">
         {choose && (
-          <fieldset className="flex items-center gap-2">
-            <legend className="sr-only">Hình ảnh</legend>
-            <span aria-hidden="true" className="dai-chu font-medium">Hình ảnh</span>
-            {LOOKS.map((l) => (
-              <label key={l.value} className="nut flex min-h-11 min-w-16 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-dem/80 px-4 font-medium transition-colors has-checked:border-white has-checked:bg-white has-checked:text-dem has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-white">
-                <input
-                  type="radio"
-                  name="hinh"
-                  className="sr-only"
-                  checked={look === l.value}
-                  onChange={() => {
-                    setQuality(l.value)
-                    setLook(l.value)
-                  }}
-                />
-                {l.label}
-              </label>
-            ))}
-          </fieldset>
+          <LookPicker />
         )}
-        {choose && slow && look === 'dep' && <p className="font-medium">Lần trước máy chạy hơi chậm, nên chọn Nhẹ.</p>}
         <Hud primary autoFocus onClick={onStart}>
           <span className="px-6 text-lg">{action}</span>
         </Hud>
@@ -94,7 +103,7 @@ export function Brief({ image, when, title, rows, words = [], map, action, onSta
 
 const W = 440
 /** Lược đồ vẽ từ kinh độ, vĩ độ. Chỉ vẽ một vùng, không vẽ biên giới. */
-function Sketch({ base, view }: { base: StoryMap; view: BriefMap }) {
+export function Sketch({ base, view, draw = false }: { base: StoryMap; view: BriefMap; /** Đường đi vẽ dần ra. */ draw?: boolean }) {
   const id = useId()
   const k = W / (base.lon[1] - base.lon[0])
   const ky = k / Math.cos(((base.lat[0] + base.lat[1]) / 2) * (Math.PI / 180))
@@ -102,12 +111,17 @@ function Sketch({ base, view }: { base: StoryMap; view: BriefMap }) {
   const at = ([lon, lat]: LonLat) => [(lon - base.lon[0]) * k, (base.lat[1] - lat) * ky] as const
   const line = (pts: LonLat[]) => pts.map((p) => at(p).map((n) => n.toFixed(1)).join(',')).join(' ')
   return (
-    <figure className="hien max-lg:order-last">
+    <figure className={draw ? 'self-center' : 'hien max-lg:order-last'}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Lược đồ: ${view.caption}`} className="w-full rounded-lg border border-toc">
         <defs>
           <marker id={id} viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto">
             <path d="M0 0 10 5 0 10z" fill="#8f2d22" />
           </marker>
+          {draw && view.routes?.map((p, i) => (
+            <mask key={i} id={`${id}-${i}`} maskUnits="userSpaceOnUse" x="0" y="0" width={W} height={H}>
+              <polyline points={line(p)} pathLength={1} className="ve-duong" fill="none" stroke="#fff" strokeWidth="26" strokeLinecap="round" />
+            </mask>
+          ))}
         </defs>
         <rect width={W} height={H} fill="#a9c3c4" />
         {[base.land, ...base.islands].map((p, i) => (
@@ -117,7 +131,7 @@ function Sketch({ base, view }: { base: StoryMap; view: BriefMap }) {
           <polyline key={i} points={line(p)} fill="none" stroke="#7ba3a8" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round" />
         ))}
         {view.routes?.map((p, i) => (
-          <polyline key={i} points={line(p)} fill="none" stroke="#8f2d22" strokeWidth="4" strokeDasharray="9 5" strokeLinejoin="round" markerEnd={`url(#${id})`} />
+          <polyline key={i} points={line(p)} fill="none" stroke="#8f2d22" strokeWidth="4" strokeDasharray="9 5" strokeLinejoin="round" markerEnd={`url(#${id})`} mask={draw ? `url(#${id}-${i})` : undefined} />
         ))}
         {Object.entries(base.places).map(([key, p]) => {
           const [x, y] = at(p.at)

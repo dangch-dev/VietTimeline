@@ -35,7 +35,7 @@ async function start() {
 
 const state = (page) => page.evaluate(() => {
   const d = window.__truyen?.debug()
-  return d && { chapter: d.chapter, mode: d.mode, index: d.index, kind: d.step?.kind, line: d.line?.text, near: d.near, panel: d.step?.panel, step: JSON.parse(JSON.stringify(d.step ?? null)), gameT: d.gameT, gap: d.gap, boat: d.boat, working: d.working, busy: d.hud.busy, carrying: d.hud.carrying, alert: d.alert, hiding: d.hiding, memory: d.memory, target: d.target, progress: d.hud.progress, extra: d.extra, v: d.v, caption: d.caption }
+  return d && { chapter: d.chapter, mode: d.mode, index: d.index, kind: d.step?.kind, line: d.line?.text, near: d.near, panel: d.step?.panel, step: JSON.parse(JSON.stringify(d.step ?? null)), gameT: d.gameT, gap: d.gap, boat: d.boat, working: d.working, busy: d.hud.busy, carrying: d.hud.carrying, alert: d.alert, hiding: d.hiding, memory: d.memory, target: d.target, progress: d.hud.progress, extra: d.extra, v: d.v, caption: d.caption, call: d.call }
 })
 const btn = (page, name) => page.getByRole('button', { name, exact: true })
 
@@ -60,26 +60,52 @@ const words = (s) => s.match(/[\p{L}\p{N}]+/gu)?.length ?? 0
 
 /** Màn tóm tắt: đủ chữ cần có, không quá dài, không tràn ngang; mở lại giữa chừng thì cảnh dừng. */
 async function brief(page, n, snap) {
+  await page.getByTestId('mo-hoi').waitFor({ timeout: 15000 })
+  if (film) await page.waitForTimeout(700)
+  await snap('mo-hoi')
+  if (film) await page.waitForTimeout(1400)
+  await snap('ten-hoi')
+  await page.getByTestId('mo-hoi').click({ timeout: 1000 }).catch(() => {})
   const box = page.getByTestId('tom-tat')
   await box.getByRole('heading', { name: new RegExp(`^Hồi ${n + 1}\\.`) }).waitFor({ timeout: 15000 })
-  const b = await page.evaluate(async ([x, k]) => JSON.parse(JSON.stringify((await import(`/src/world/stories/${x}.ts`)).story.chapters[k].brief)), [id, n])
-  for (const t of [b.before, b.now, b.task]) {
+  const { brief: b, closing } = await page.evaluate(async ([x, k]) => { const c = (await import(`/src/world/stories/${x}.ts`)).story.chapters[k]; return JSON.parse(JSON.stringify({ brief: c.brief, closing: c.closing })) }, [id, n])
+  for (const t of [closing.done, closing.ask]) if (words(t) > 14) throw Error(`câu khép hồi dài ${words(t)} từ: ${t}`)
+  const seen = new Set()
+  for (const [i, t] of [b.before, b.now, b.task].entries()) {
     if (words(t) > 28) throw Error(`tóm tắt dài ${words(t)} từ: ${t}`)
-    await box.getByText(t, { exact: true }).waitFor({ timeout: 2000 })
+    await box.locator('p', { hasText: t }).waitFor({ timeout: 2000 })
+    for (const w of await box.locator('dt').allTextContents()) seen.add(w.replace(/: $/, ''))
+    if (await box.evaluate((e) => [...e.querySelectorAll('*')].some((x) => x.getBoundingClientRect().right > innerWidth + 1 && !x.closest('svg, .to-tranh, .trang-sach')))) throw Error('trang đọc tràn ngang')
+    await page.waitForFunction(() => [...document.querySelectorAll('[data-testid=tom-tat] img')].every((x) => x.complete && x.naturalWidth), null, { timeout: 8000 })
+    if (film) await page.waitForTimeout(i === 1 ? 3000 : 900)
+    await snap(`trang-${i + 1}`)
+    if (i < 2) await btn(page, 'Đọc tiếp').click()
   }
-  for (const w of b.words) if (words(w.means) > 14) throw Error(`nghĩa từ "${w.word}" dài ${words(w.means)} từ`)
-  if (await box.evaluate((e) => [...e.querySelectorAll('*')].some((x) => x.getBoundingClientRect().right > innerWidth + 1 && !x.closest('svg')))) throw Error('tóm tắt tràn ngang')
-  await page.waitForFunction(() => [...document.querySelectorAll('[data-testid=tom-tat] img')].every((i) => i.complete && i.naturalWidth), null, { timeout: 8000 })
-  await page.waitForTimeout(film ? 900 : 0)
-  await snap('tom-tat')
+  for (const w of b.words) {
+    if (words(w.means) > 14) throw Error(`nghĩa từ "${w.word}" dài ${words(w.means)} từ`)
+    if (!seen.has(w.word)) throw Error(`từ "${w.word}" không hiện ở trang nào`)
+  }
+  await btn(page, 'Trang trước').click()
+  await box.getByText(/Trang 2\/3/).waitFor()
   await btn(page, 'Vào chơi').click()
   await page.waitForFunction((k) => window.__truyen?.debug().chapter === k, n)
   if (phone) {
-    await page.getByRole('button', { name: /^Hồi \d/ }).click()
+    await page.getByRole('button', { name: /^Hồi \d\/\d/ }).click()
     await btn(page, 'Xem tóm tắt hồi này').click()
   } else await btn(page, 'Tóm tắt').click()
   await btn(page, 'Chơi tiếp').waitFor()
   await btn(page, 'Chơi tiếp').click()
+}
+
+/** Màn khép hồi: đủ tranh, rồi sang đúng hồi sau hoặc phần ôn bài. */
+async function closing(page, n, snap) {
+  const box = page.getByTestId('khep-hoi')
+  await box.waitFor({ timeout: 8000 })
+  if ((await box.locator('li img').count()) !== n + 1) throw Error('bộ tranh sai số tờ')
+  if (film) await page.waitForTimeout(2800)
+  await snap('khep-hoi')
+  await btn(page, n === 5 ? 'Vào ôn bài' : `Sang hồi ${n + 2}`).click()
+  if (n < 5) await page.getByTestId('mo-hoi').waitFor({ timeout: 5000 })
 }
 
 async function chapter(n) {
@@ -92,7 +118,7 @@ async function chapter(n) {
   let last = ''
   try {
     if (n > 0) {
-      await page.getByRole('button', { name: /^Hồi 1/ }).click()
+      await page.getByRole('button', { name: /^Hồi 1\/\d/ }).click()
       await page.getByRole('navigation', { name: 'Các hồi' }).getByRole('button').nth(n).click()
     }
     await brief(page, n, snap)
@@ -101,7 +127,7 @@ async function chapter(n) {
     while (true) {
       const s = await state(page)
       if (!s || s.mode === 'done' || s.chapter !== n) break
-      const key = `${s.index}|${s.mode}|${s.line ?? ''}|${s.caption}|${s.working}|${s.carrying ?? ''}|${s.kind === 'row' ? s.progress : s.kind === 'sneak' ? s.target : ''}`
+      const key = `${s.index}|${s.mode}|${s.line ?? ''}|${s.caption}|${s.working}|${s.carrying ?? ''}|${s.kind === 'signal' ? s.call : s.kind === 'row' ? s.progress : s.kind === 'sneak' ? s.target : ''}`
       if (key !== last) {
         last = key
         stuck = Date.now()
@@ -115,7 +141,15 @@ async function chapter(n) {
         if (!film) await btn(page, 'Bỏ qua').click({ timeout: 800 }).catch(() => {})
         else await page.waitForTimeout(250)
       } else if (s.mode === 'talk' || s.mode === 'reply') await btn(page, 'Nghe tiếp').click({ timeout: 800 }).catch(() => {})
-      else if (s.mode === 'game' && s.working) {
+      else if (s.mode === 'game' && s.kind === 'signal') {
+        // Lần đầu phất nhầm hướng, rồi phất đúng.
+        const sides = ['Trái', 'Giữa', 'Phải']
+        const wrong = !failed.has('co')
+        failed.add('co')
+        await btn(page, sides[wrong ? (s.call + 1) % 3 : s.call]).click({ timeout: 800 }).catch(() => {})
+        await page.waitForTimeout(500)
+        if (wrong && (await state(page)).call !== s.call) throw Error('phất nhầm hướng mà vẫn qua')
+      } else if (s.mode === 'game' && s.working) {
         // Việc tay chân: giữ nút tròn rồi thả, như người chơi. Nhát đầu thả sớm để thử nhát nhẹ.
         const b = await page.locator('button.vong-tron').boundingBox({ timeout: 800 }).catch(() => null)
         if (!b) continue
@@ -244,6 +278,7 @@ async function chapter(n) {
         }
       }
     }
+    await closing(page, n, snap)
     if (n === 0 || n === 3) {
       const m = await page.evaluate((x) => JSON.parse(localStorage.getItem(`viettimeline-nho-${x}`) ?? '{}'), id)
       if (!m[n ? 'uoc' : 'dan']) throw Error('không nhớ câu em chọn')

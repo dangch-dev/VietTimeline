@@ -31,6 +31,8 @@ export interface Shot extends Cam {
   line?: Line
   set?: Values
   sound?: Cue
+  /** Dòng nhỏ dưới lời kể, để nói rõ chỗ nào là tưởng tượng. */
+  note?: string
 }
 
 export interface Line {
@@ -78,6 +80,8 @@ export interface Spot {
   item?: string
   /** Việc tay chân phải làm ở đây sau khi đặt đồ. */
   work?: Work
+  /** Đặt xong thì món đồ không nằm lại (bát nước đã bưng lên bàn). */
+  gone?: boolean
   /** Chỗ đứng làm, khi phải đứng đúng một phía (mặt trống, đầu cọc). */
   stand?: { at: XZ; rot: number; aim?: XZ }
 }
@@ -138,6 +142,8 @@ export type Step = Base &
         covers: { at: XZ; r: number }[]
         watchers: Watcher[]
         seen: Line
+        /** Tiếng kêu quanh đây (ếch), im bặt khi lính canh còn cách em chừng này mét. */
+        call?: { cue: Cue; near: number; on: string; off: string }
       }
     | {
         /** Tự lái thuyền tới từng chỗ, làm lần lượt. */
@@ -155,6 +161,8 @@ export type Step = Base &
         /** Làm tại chỗ, không phải đi: phất nón, nện cọc, đánh trống. */
         kind: 'work'
         goal: string
+        /** Người làm, nếu không phải em. */
+        who?: string
         work: Work
         /** Chỗ nhát rơi xuống. */
         aim?: V3
@@ -192,6 +200,18 @@ export type Step = Base &
         early: Line
         late: Line
       }
+    | {
+        /** Phất cờ chuyển lệnh: tốp nào có dấu thì phất về phía ấy. */
+        kind: 'signal'
+        goal: string
+        /** 0 trái, 1 giữa, 2 phải. */
+        order: number[]
+        /** Chỗ hiện dấu của ba tốp. */
+        marks: [V3, V3, V3]
+        /** Phất đúng tốp thứ i thì `<value>i` chạy tới 1. */
+        value: string
+        miss: Line
+      }
     | { kind: 'panel'; panel: AnyPanel }
   )
 export type StepOf<K extends Step['kind']> = Extract<Step, { kind: K }>
@@ -218,9 +238,20 @@ export interface ChapterBrief {
   before: string
   now: string
   task: string
-  words: { word: string; means: string }[]
+  /** `page` (0, 1, 2) khi từ không nằm sẵn trong câu của trang nào. */
+  words: { word: string; means: string; page?: number }[]
   photo: string
   map?: BriefMap
+}
+
+/** Màn khép hồi. Mỗi câu tối đa 14 từ. */
+export interface Closing {
+  /** Việc vừa xong. */
+  done: string
+  /** Câu hỏi dẫn sang hồi sau. */
+  ask: string
+  /** Ảnh khác ảnh mở hồi, nếu cần. */
+  photo?: string
 }
 
 export interface Chapter {
@@ -228,6 +259,7 @@ export interface Chapter {
   title: string
   when: string
   brief: ChapterBrief
+  closing: Closing
   world: Pick<WorldSpec, 'style' | 'time' | 'timeTo' | 'weather' | 'ground' | 'terrain' | 'spawn' | 'bounds'>
   yaw?: number
   player: Look

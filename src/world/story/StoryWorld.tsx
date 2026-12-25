@@ -5,13 +5,13 @@ import { themeStyle } from '../../components/theme'
 import { eventById, events, themeOf } from '../../content'
 import type { HistoryEvent } from '../../content/types'
 import { markVisited } from '../../lib/visited'
-import { Brief } from '../Brief'
 import { loadModels } from '../models'
 import { RoughEdge } from '../RoughEdge'
 import { Ambience } from '../sound'
 import { Stick } from '../Stick'
 import { loadStory, photoUrl } from '.'
 import { StoryEngine, type StoryState } from './engine'
+import { Closing, Pages } from './Pages'
 import { Panel } from './Panels'
 import type { Story } from './types'
 
@@ -54,8 +54,8 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
   const [story, setStory] = useState<Story | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [place, setPlace] = useState<number | 'mo-dau' | 'on-bai' | 'ket'>('mo-dau')
-  /** Màn tóm tắt: hiện trước mỗi hồi, hoặc mở lại giữa chừng. */
-  const [brief, setBrief] = useState<'truoc' | 'lai' | null>(null)
+  /** Trang đọc: hiện trước mỗi hồi, hoặc mở lại giữa chừng. 'het' là màn khép hồi. */
+  const [brief, setBrief] = useState<'truoc' | 'lai' | 'het' | null>(null)
   const [notes, setNotes] = useState(false)
   const [menu, setMenu] = useState(false)
   const [muted, setMuted] = useState(false)
@@ -81,6 +81,19 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
       if (to === 'ket') markVisited(event.id)
       try {
         localStorage.setItem(saveKey(event.id), String(typeof to === 'number' ? to : 0))
+      } catch {
+        // Trình duyệt chặn lưu trữ thì chỉ mất chỗ đang chơi.
+      }
+    },
+    [event.id],
+  )
+
+  /** Hết hồi: lưu sẵn chỗ hồi sau, phòng khi em thoát ngay ở màn khép hồi. */
+  const close = useCallback(
+    (index: number) => {
+      setBrief('het')
+      try {
+        localStorage.setItem(saveKey(event.id), String(index + 1))
       } catch {
         // Trình duyệt chặn lưu trữ thì chỉ mất chỗ đang chơi.
       }
@@ -124,7 +137,7 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
     <>
       {place !== 'mo-dau' && !chapter && <Backdrop id={event.id} />}
       <div inert={notes || menu} className="absolute inset-0">
-        {chapter && story && brief !== 'truoc' && (
+        {chapter && story && (!brief || brief === 'lai') && (
           <div inert={brief === 'lai'} className="absolute inset-0">
           <ChapterView
             key={chapter.id}
@@ -132,26 +145,17 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
             index={place as number}
             muted={muted}
             paused={notes || menu || brief === 'lai'}
-            onDone={() => go((place as number) + 1 < story.chapters.length ? (place as number) + 1 : 'on-bai')}
+            onDone={() => close(place as number)}
           />
           </div>
         )}
-        {chapter && story && brief && (
-          <Brief
-            key={chapter.id}
-            image={photoUrl(event.id, chapter.brief.photo)}
-            when={`${chapter.when}, ${chapter.brief.where}`}
-            title={`Hồi ${(place as number) + 1}. ${chapter.title}`}
-            rows={[
-              { label: place === 0 ? 'Bối cảnh' : 'Trước đó', text: chapter.brief.before },
-              { label: 'Ở hồi này', text: chapter.brief.now },
-              { label: 'Việc của em', text: chapter.brief.task },
-            ]}
-            words={chapter.brief.words}
-            map={story.map && chapter.brief.map && { base: story.map, view: chapter.brief.map }}
-            choose={brief === 'truoc'}
-            action={brief === 'lai' ? 'Chơi tiếp' : 'Vào chơi'}
-            onStart={() => setBrief(null)}
+        {chapter && story && (brief === 'truoc' || brief === 'lai') && <Pages key={chapter.id} story={story} index={place as number} again={brief === 'lai'} onStart={() => setBrief(null)} />}
+        {chapter && story && brief === 'het' && (
+          <Closing
+            story={story}
+            index={place as number}
+            onAgain={() => go(place as number)}
+            onNext={() => go((place as number) + 1 < story.chapters.length ? (place as number) + 1 : 'on-bai')}
           />
         )}
 
@@ -436,8 +440,14 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
       {['top-0', 'bottom-0'].map((side) => (
         <div key={side} aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bg-dem transition-[height] duration-700 ease-out ${side}`} style={{ height: film ? '9vh' : 0 }} />
       ))}
-      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-dem transition-opacity duration-[900ms] ${over || !s ? 'opacity-100' : 'opacity-0'}`} />
-      {!s && !error && <p className="absolute inset-0 flex items-center justify-center font-serif text-2xl">Đang dựng cảnh…</p>}
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 bg-dem transition-opacity duration-[900ms] ${over || error ? 'opacity-100' : 'opacity-0'}`} />
+      {/* Giữ tờ tranh của hồi trong lúc dựng cảnh, rồi tan dần vào cảnh thật. */}
+      {!error && (
+        <div aria-hidden={!!s} className={`pointer-events-none absolute inset-0 transition-opacity duration-[1200ms] ${s ? 'opacity-0' : 'opacity-100'}`}>
+          <img src={photoUrl(story.eventId, chapter.brief.photo)} alt="" className="size-full object-cover" />
+          {!s && <p className="dai-chu absolute inset-x-0 bottom-[12vh] mx-auto font-serif text-2xl">Đang dựng cảnh…</p>}
+        </div>
+      )}
       {error && <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-serif text-2xl">Máy này không mở được cảnh 3D.</p>}
 
       {film && s && (
@@ -448,6 +458,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
               {s.line.text}
             </p>
           )}
+          {s.filmNote && <p className="dai-chu font-medium">{s.filmNote}</p>}
           {s.caption && (
             <p key={s.caption} className="dai-chu hien max-w-[30ch] font-serif text-3xl font-semibold text-balance md:text-5xl">
               {s.caption}
@@ -516,7 +527,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 pb-6 [&_button]:pointer-events-auto">
           {mode === 'game' && step?.kind === 'sneak' && (
             <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-end max-sm:gap-2 max-sm:self-end max-sm:[&>div]:w-40">
-              <p data-on={!!s.hud.hidden} className={`dau-hieu whitespace-nowrap rounded-lg border px-3 py-1.5 ${s.hud.hidden ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60'}`}>{s.hud.hidden ? 'Đang nấp kín' : (s.hud.alert ?? 0) > 0 ? 'Sắp bị thấy!' : 'Tránh vệt đuốc'}</p>
+              <p data-on={!!s.hud.hidden} className={`dau-hieu whitespace-nowrap rounded-lg border px-3 py-1.5 ${s.hud.hidden ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60'}`}>{[s.hud.hidden ? 'Đang nấp kín' : (s.hud.alert ?? 0) > 0 ? 'Sắp bị thấy!' : !step.call && 'Tránh vệt đuốc', step.call && (s.hud.hush ? step.call.off : step.call.on)].filter(Boolean).join('. ')}</p>
               <Bar value={s.hud.alert ?? 0} label="Bị để ý" />
             </div>
           )}
@@ -546,6 +557,19 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
                   >
                     {k.label}
                   </button>
+                ))}
+              </div>
+            </>
+          )}
+
+          {mode === 'game' && step?.kind === 'signal' && (
+            <>
+              <Bar value={s.hud.progress ?? 0} label="Lệnh đã chuyển" />
+              <div className="flex gap-2">
+                {['Trái', 'Giữa', 'Phải'].map((name, i) => (
+                  <Hud key={name} primary disabled={!!s.hud.waving} onClick={() => engine.current?.send(i)}>
+                    <span className="block min-w-14 py-1 text-xl">{name}</span>
+                  </Hud>
                 ))}
               </div>
             </>
