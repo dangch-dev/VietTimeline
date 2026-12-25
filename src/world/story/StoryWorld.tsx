@@ -9,6 +9,7 @@ import { Brief } from '../Brief'
 import { loadModels } from '../models'
 import { RoughEdge } from '../RoughEdge'
 import { Ambience } from '../sound'
+import { Stick } from '../Stick'
 import { loadStory, photoUrl } from '.'
 import { StoryEngine, type StoryState } from './engine'
 import { Panel } from './Panels'
@@ -28,6 +29,23 @@ function saved(id: string): number {
     return Number(localStorage.getItem(saveKey(id))) || 0
   } catch {
     return 0
+  }
+}
+
+/** Những câu em đã chọn, để các hồi sau nhắc lại. */
+const memoryKey = (id: string) => `viettimeline-nho-${id}`
+function remembered(id: string): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(memoryKey(id)) ?? '{}')
+  } catch {
+    return {}
+  }
+}
+function remember(id: string, m: Record<string, string>) {
+  try {
+    localStorage.setItem(memoryKey(id), JSON.stringify(m))
+  } catch {
+    // Không lưu được thì hồi sau dùng câu nói chung.
   }
 }
 
@@ -154,10 +172,24 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
                         <Hud primary autoFocus onClick={() => go(resume)}>
                           Chơi tiếp hồi {resume + 1}
                         </Hud>
-                        <Hud onClick={() => go(0)}>Chơi từ đầu</Hud>
+                        <Hud
+                          onClick={() => {
+                            remember(event.id, {})
+                            go(0)
+                          }}
+                        >
+                          Chơi từ đầu
+                        </Hud>
                       </>
                     ) : (
-                      <Hud primary autoFocus onClick={() => go(0)}>
+                      <Hud
+                        primary
+                        autoFocus
+                        onClick={() => {
+                          remember(event.id, {})
+                          go(0)
+                        }}
+                      >
                         Bắt đầu
                       </Hud>
                     )}
@@ -184,7 +216,14 @@ export default function StoryWorld({ event, onExit, onGo, photo = null }: Props)
                   Tới {next.title}
                 </Hud>
               )}
-              <Hud onClick={() => go(0)}>Chơi lại</Hud>
+              <Hud
+                onClick={() => {
+                  remember(event.id, {})
+                  go(0)
+                }}
+              >
+                Chơi lại
+              </Hud>
               <Hud onClick={onExit}>Về dòng thời gian</Hud>
             </div>
             </div>
@@ -301,6 +340,12 @@ const HOLD_KEYS = [
   { key: 'down', label: 'Chậm' },
   { key: 'right', label: 'Phải' },
 ]
+const ROW_KEYS = [
+  { key: 'left', label: 'Trái' },
+  { key: 'up', label: 'Tiến' },
+  { key: 'down', label: 'Lùi' },
+  { key: 'right', label: 'Phải' },
+]
 
 function ChapterView({ story, index, muted, paused, onDone }: { story: Story; index: number; muted: boolean; paused: boolean; onDone: () => void }) {
   const chapter = story.chapters[index]!
@@ -315,7 +360,7 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
     // Chờ một nhịp để dòng "Đang dựng cảnh" kịp hiện, vì mức Đẹp cần 1–3 giây.
     const wait = setTimeout(() => {
     try {
-      const e = new StoryEngine(canvas.current!, story.eventId, chapter, theme, { index, onChange: setS, onSound: (c) => sound.current?.play(c) })
+      const e = new StoryEngine(canvas.current!, story.eventId, chapter, theme, { index, memory: remembered(story.eventId), onRemember: (m) => remember(story.eventId, m), onChange: setS, onSound: (c) => sound.current?.play(c) })
       engine.current = e
       Object.assign(window, { __truyen: e })
     } catch (err) {
@@ -347,6 +392,9 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
 
   // Hết hồi: tối dần rồi mới sang hồi sau.
   const over = s?.mode === 'done'
+  /** Việc phải giữ phím lấy đà rồi thả. */
+  const holding = useRef(false)
+  holding.current = !!s?.hud.work?.hold
   const finish = useRef(onDone)
   finish.current = onDone
   useEffect(() => {
@@ -361,11 +409,20 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
       const onButton = (e.target as HTMLElement).closest?.('button')
       if (e.code === 'KeyE' || (e.code === 'Space' && !onButton)) {
         e.preventDefault()
-        engine.current?.act()
-      }
+        if (holding.current) engine.current?.hold(true)
+        else engine.current?.act()
+      } else if (e.code === 'KeyF') engine.current?.touch()
+      else if (e.code === 'KeyQ') engine.current?.putDown()
+    }
+    const onUp = (e: KeyboardEvent) => {
+      if (holding.current && (e.code === 'KeyE' || e.code === 'Space' || e.code === 'Enter')) engine.current?.hold(false)
     }
     addEventListener('keydown', onKey)
-    return () => removeEventListener('keydown', onKey)
+    addEventListener('keyup', onUp)
+    return () => {
+      removeEventListener('keydown', onKey)
+      removeEventListener('keyup', onUp)
+    }
   }, [paused])
 
   const step = s?.step
@@ -444,8 +501,12 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
         </div>
       )}
 
+      {mode === 'game' && step && 'goal' in step && (
+        <p className="dai-chu pointer-events-none absolute inset-x-0 top-18 mx-auto w-fit max-w-[92vw] text-center font-serif text-2xl text-balance [text-shadow:0_1px_10px_rgb(0_0_0/.9)] md:top-20">{step.goal}</p>
+      )}
+
       {s?.note && mode === 'game' && (
-        <p key={s.note.text} aria-live="polite" className="khung hien absolute inset-x-0 top-20 mx-auto w-fit max-w-[92vw] rounded-lg border border-white/15 bg-dem/88 px-4 py-3 font-serif text-xl text-balance">
+        <p key={s.note.text} aria-live="polite" className="khung hien absolute inset-x-0 top-34 mx-auto w-fit max-w-[92vw] rounded-lg border border-white/15 bg-dem/88 px-4 py-3 font-serif text-xl text-balance">
           <span className="mr-2 font-sans text-sm font-semibold ten-nguoi text-[#f0c987]">{s.noteName}</span>
           {s.note.text}
         </p>
@@ -453,14 +514,24 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
 
       {s && (mode === 'walk' || mode === 'game') && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 p-4 pb-6 [&_button]:pointer-events-auto">
-          {mode === 'game' && step && 'goal' in step && <p className="dai-chu text-center font-serif text-2xl text-balance [text-shadow:0_1px_10px_rgb(0_0_0/.9)]">{step.goal}</p>}
+          {mode === 'game' && step?.kind === 'sneak' && (
+            <div className="flex items-center gap-3 max-sm:flex-col max-sm:items-end max-sm:gap-2 max-sm:self-end max-sm:[&>div]:w-40">
+              <p data-on={!!s.hud.hidden} className={`dau-hieu whitespace-nowrap rounded-lg border px-3 py-1.5 ${s.hud.hidden ? 'border-[#f0c987] bg-dem/90 ten-nguoi text-[#f0c987]' : 'border-white/15 bg-dem/60'}`}>{s.hud.hidden ? 'Đang nấp kín' : (s.hud.alert ?? 0) > 0 ? 'Sắp bị thấy!' : 'Tránh vệt đuốc'}</p>
+              <Bar value={s.hud.alert ?? 0} label="Bị để ý" />
+            </div>
+          )}
 
-          {mode === 'game' && step?.kind === 'steer' && (
+          {mode === 'game' && (step?.kind === 'steer' || step?.kind === 'row') && !s.hud.work && (
             <>
               {s.hud.gap && <Gap {...s.hud.gap} />}
               <Bar value={s.hud.progress ?? 0} label="Đường đi" />
+              {step.kind === 'row' && (
+                <Hud key={`${s.near}-${s.target}`} primary onClick={act}>
+                  {s.near ? s.hud.action : `Chèo tới ${s.target}`}
+                </Hud>
+              )}
               <div className="flex gap-2">
-                {HOLD_KEYS.map((k) => (
+                {(step.kind === 'row' ? ROW_KEYS : HOLD_KEYS).map((k) => (
                   <button
                     key={k.key}
                     type="button"
@@ -517,22 +588,69 @@ function ChapterView({ story, index, muted, paused, onDone }: { story: Story; in
             </>
           )}
 
-          {(mode === 'walk' || step?.kind === 'errand') && (
+          {mode === 'game' && s.hud.work && (
             <>
+              <Bar value={s.hud.progress ?? 0} label="Việc đang làm" />
+              <Strike key={s.hud.work.word} {...s.hud.work} onPress={() => (s.hud.work!.hold ? engine.current?.hold(true) : act())} onRelease={() => engine.current?.hold(false)} />
+              <p className="dai-chu text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">{!s.hud.work.hold ? <>Bấm từng nhát<span className="pointer-coarse:hidden">, hoặc phím E</span>.</> : s.hud.work.weak ? 'Hơi nhẹ. Giữ lâu hơn rồi hãy thả.' : 'Giữ để lấy đà, thả để giáng xuống.'}</p>
+            </>
+          )}
+
+          {(mode === 'walk' || step?.kind === 'errand' || step?.kind === 'sneak') && !s.hud.work && (
+            <>
+              {mode === 'game' && s.hud.carrying && !s.hud.busy && <p className="dai-chu text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.9)]">Đang mang {s.hud.carrying}</p>}
+              <div className={`flex flex-wrap items-center justify-center gap-2 ${s.hud.busy ? 'invisible' : ''}`}>
               <Hud key={`${s.near}-${s.target}`} primary autoFocus onClick={act}>
                 {mode === 'game' ? (s.near ? s.hud.action : `Đi tới ${s.target}`) : s.near ? (typeof step?.at === 'string' ? `Nói chuyện với ${s.target}` : 'Tới nơi rồi') : `Đi tới ${s.target}`}
               </Hud>
+              {mode === 'game' && s.hud.carrying && <Hud onClick={() => engine.current?.putDown()}>Đặt xuống</Hud>}
+              {s.extra && <Hud onClick={() => engine.current?.touch()}>{s.extra}</Hud>}
+              </div>
               <p className="dai-chu text-center text-sm [text-shadow:0_1px_6px_rgb(0_0_0/.85)]">
-                <span className="pointer-coarse:hidden">Đi bằng WASD hoặc phím mũi tên, kéo chuột để nhìn quanh.</span>
-                <span className="hidden pointer-coarse:inline">Chạm để đi, kéo để nhìn quanh.</span>
+                <span className="pointer-coarse:hidden">WASD để đi, giữ Shift để chạy, kéo chuột để nhìn quanh.</span>
+                <span className="hidden pointer-coarse:inline">Kéo cần tròn hoặc chạm để đi.</span>
               </p>
             </>
           )}
 
+          {(mode === 'walk' || step?.kind === 'errand' || step?.kind === 'sneak') && !s.hud.work && <Stick onTilt={(x, y) => engine.current?.tilt(x, y)} />}
           {s.canHelp && <Hud onClick={() => engine.current?.help()}>Nhờ Chim Lạc giúp</Hud>}
         </div>
       )}
     </>
+  )
+}
+
+/** Nút tròn cho việc tay chân. Việc cần lấy đà thì vòng đầy dần khi giữ. */
+function Strike({ word, hold, onPress, onRelease }: { word: string; hold: boolean; weak: boolean; onPress: () => void; onRelease: () => void }) {
+  const [down, setDown] = useState(false)
+  const press = (on: boolean) => {
+    setDown(on)
+    if (on) onPress()
+    else onRelease()
+  }
+  return (
+    <button
+      type="button"
+      autoFocus
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId)
+        press(true)
+      }}
+      onPointerUp={() => press(false)}
+      onPointerCancel={() => press(false)}
+      onContextMenu={(e) => e.preventDefault()}
+      onKeyDown={(e) => {
+        if (e.repeat || e.key !== 'Enter') return
+        e.preventDefault()
+        press(true)
+      }}
+      onKeyUp={(e) => e.key === 'Enter' && press(false)}
+      className="vong-tron relative flex size-28 touch-none items-center justify-center overflow-hidden rounded-full border-4 border-[#f0c987] bg-dem/80 px-2 text-center font-serif text-xl leading-tight font-semibold text-balance transition-transform duration-100 select-none active:scale-95"
+    >
+      {hold && <span aria-hidden="true" className="muc-day absolute inset-x-0 bottom-0 bg-[#f0c987]/50" style={{ height: down ? '100%' : 0, transition: `height ${down ? 0.75 : 0.12}s linear` }} />}
+      <span className="relative">{word}</span>
+    </button>
   )
 }
 

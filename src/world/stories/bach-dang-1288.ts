@@ -17,6 +17,7 @@ const EM: Look = { top: '#C9A26A', bottom: '#4A3B30', hat: 'none', child: true }
 const ME: Look = { top: '#7D6652', bottom: '#2F2A26', hat: 'turban' }
 const BA: Look = { old: 'ba', top: '#5E4636', bottom: '#2F2A26', hat: 'turban' }
 const LUC: Look = { top: '#8E5A3A', bottom: '#3E342C', hat: 'none' }
+const TI: Look = { top: '#B8584A', bottom: '#4A3B30', hat: 'none', child: true }
 const DO: Look = { top: '#5C6B45', bottom: '#3E342C', hat: 'turban' }
 const TRUONG_LANG: Look = { old: 'ong', top: '#4C5A63', bottom: '#EDE3CF', hat: 'turban', robe: true, hold: 'staff' }
 const LINH: Look = { top: '#A62C2B', bottom: '#4A3B30', hat: 'turban', hold: 'spear' }
@@ -57,6 +58,19 @@ function wearHat(stage: Stage, three: Three, who: THREE.Object3D, key: string, d
   hat.updateMatrixWorld(true)
   head.attach(hat)
   stage.kit.onTick(() => (hat.visible = (stage.v[key] ?? 0) > 0.5))
+}
+
+/** Nón cầm trên hai tay, hiện khi `key` lên quá nửa. */
+function holdHat(stage: Stage, three: Three, who: THREE.Object3D, key: string, at: V3) {
+  const hat = wideHat(stage.kit, three)
+  hat.position.set(...at)
+  who.add(hat)
+  const act = { L: new three.Vector3(0.36, 0.92, 0.46), R: new three.Vector3(-0.36, 0.92, 0.46), bend: { x: 0.08, y: 0, z: 0 } }
+  stage.kit.onTick(() => {
+    hat.visible = (stage.v[key] ?? 0) > 0.5
+    if (hat.visible) who.userData.act ??= act
+    else if (who.userData.act === act) delete who.userData.act
+  })
 }
 
 /** Gom vật vào một nhóm có gốc ở mặt nước để dời theo thủy triều. */
@@ -191,7 +205,7 @@ const lang1: Chapter = {
     where: 'làng chài bên sông Bạch Đằng', photo: 'lang-trong',
     before: 'Nước ta khi ấy tên là Đại Việt, do nhà Trần trị vì. Quân Mông – Nguyên từ phương Bắc đã sang đánh hai lần, đều thua.',
     now: 'Quân Nguyên kéo sang lần thứ ba. Dân làng giấu hết thóc gạo rồi rời nhà, để quân địch tới nơi không có gì ăn.',
-    task: 'Em là em bé làng chài. Hãy giúp dân làng giấu ba giỏ thóc.',
+    task: 'Em là em bé làng chài. Hãy giúp dân làng giấu thóc và đưa mọi người đi đủ.',
     words: [
       { word: 'Quân Nguyên', means: 'Quân của triều đại do người Mông Cổ lập ở Trung Quốc.' },
       { word: 'Vườn không nhà trống', means: 'Cất hết lương thực, bỏ nhà đi, để địch không có gì dùng.' },
@@ -206,6 +220,7 @@ const lang1: Chapter = {
     { id: 'me-luc', name: 'Mẹ Lực', at: VILLAGE_PEOPLE_AT.me, rot: 0.2, look: ME },
     { id: 'luc', name: 'Anh Lực', at: VILLAGE_PEOPLE_AT.luc, rot: 0.6, look: LUC },
     { id: 'ba-nuoc', name: 'Bà hàng nước', at: VILLAGE_PEOPLE_AT.ba, look: BA },
+    { id: 'be-ti', name: 'Bé Tí', at: [-25.5, -5.5], rot: 0.8, look: TI, hidden: true },
   ],
   start: { khoi0: 1, khoi1: 1, khoi2: 1, khoi3: 1, khoi4: 1, quan: 1, bat: 3, nonLuc: 0, nonEm: 0, dan: 3 },
   build(kit, three, stage) {
@@ -225,6 +240,11 @@ const lang1: Chapter = {
     wearHat(stage, three, stage.people.get('luc')!, 'nonLuc')
     wearHat(stage, three, stage.player, 'nonEm', 0.06)
   },
+  things: [
+    { at: [16.2, 18.1], label: 'tấm lưới', action: 'Sờ tấm lưới', line: { who: 'me-luc', text: 'Còn đúng năm mắt nữa là xong.' } },
+    { at: [6.6, 15.4], label: 'thóc rơi', action: 'Nhặt thóc rơi', line: { who: 'truong-lang', text: 'Nhặt cả hạt rơi à? Giỏi lắm!' } },
+    { at: [9, -25.4], label: 'mép nước', action: 'Nhìn con nước', sound: 'nuoc', line: { who: 'ba-nuoc', text: 'Nước đang lên đấy, chiều là rút.' } },
+  ],
   steps: [
     {
       kind: 'film', sound: 'mo',
@@ -242,6 +262,15 @@ const lang1: Chapter = {
       ],
     },
     {
+      kind: 'errand', goal: 'Đánh trống gọi cả làng',
+      spots: [
+        {
+          at: [-6, 6.9], label: 'trống làng', action: 'Cầm dùi trống', stand: { at: [-6, 7.35], rot: PI }, work: { tool: 'dui', need: 5, word: 'Thùng!' },
+          line: { who: 'truong-lang', text: 'Cả làng nghe thấy rồi. Thu xếp thôi!' },
+        },
+      ],
+    },
+    {
       kind: 'talk', at: 'me-luc',
       lines: [
         { who: 'me-luc', text: 'Tấm lưới này mẹ đan dở, con về mẹ đan tiếp.' },
@@ -251,6 +280,15 @@ const lang1: Chapter = {
       ],
     },
     {
+      kind: 'choose', question: 'Em nói gì với anh Lực?', key: 'dan', set: { nonLuc: 1, nonEm: 0 }, tween: 0.2, cam: { from: [8.6, 2.5, 20.6], look: [11.2, 1.2, 16.8] },
+      options: [
+        { id: 'nho', text: 'Anh nhớ về nhé!', right: true, reply: { who: 'luc', text: 'Nhớ chứ! Anh còn hẹn đi câu với em mà.' } },
+        { id: 'theo', text: 'Cho em đi với!', right: true, reply: { who: 'luc', text: 'Em giúp làng đã. Rồi anh em mình gặp lại.' } },
+        { id: 'dep', text: 'Nón anh đẹp lắm!', right: true, reply: { who: 'luc', text: 'Đẹp gì, sụp cả mắt! Nhưng mẹ buộc cho mà.' } },
+      ],
+    },
+    { kind: 'talk', lines: [{ who: 'me-luc', text: 'Cháu giữ giúp bác kim lưới này. Về rồi bác đan.' }] },
+    {
       kind: 'talk', at: 'ba-nuoc', set: { nonLuc: 1, nonEm: 0 }, tween: 0.2, go: { luc: [6.5, 11] },
       lines: [
         { who: 'ba-nuoc', text: 'Bà đi sau cùng. Bà còn phải xem con nước.' },
@@ -258,17 +296,37 @@ const lang1: Chapter = {
       ],
     },
     {
-      kind: 'errand', goal: 'Giấu ba giỏ thóc cho kín', home: { at: [4, 11.6], label: 'sân thóc' },
+      kind: 'errand', goal: 'Mang thóc đi giấu cho kín',
+      home: { at: [4, 13], label: 'sân thóc', leave: { who: 'truong-lang', text: 'Chỗ ấy lộ lắm! Mang tiếp đi cháu.' } },
       helper: { id: 'luc', then: [9, -25] },
       spots: [
-        { at: [-20.5, 8.5], label: 'bụi tre', action: 'Giấu giỏ dưới hầm', set: { khoi1: 0, dan: 2 }, line: { who: 'luc', text: 'Kín rồi! Anh chạy ra thuyền đây.' } },
-        { at: [9, -20], label: 'thuyền ở bến', action: 'Giấu giỏ dưới đáy thuyền', set: { khoi3: 0, dan: 1 }, line: { who: 'truong-lang', text: 'Khéo lắm! Còn chỗ nào nữa không?' } },
-        { at: [-11, -10], label: 'hốc đá', action: 'Giấu giỏ vào hốc đá', set: { khoi2: 0, dan: 0 }, line: { who: 'truong-lang', text: 'Thế là giặc tới cũng nhịn đói.' } },
+        { at: [-20.5, 8.5], label: 'bụi tre', load: 'khieng', action: 'Hạ sọt xuống hầm', work: { tool: 'phu', need: 5, word: 'Phủ lá', cover: '#6f8a4a' }, set: { khoi1: 0, dan: 2 }, line: { who: 'luc', text: 'Kín rồi! Anh chạy ra thuyền đây.' } },
+        { at: [8.6, -12.6], label: 'bến thuyền', load: 'ganh', action: 'Hạ gánh xuống', work: { tool: 'phu', need: 4, word: 'Đậy chiếu', cover: '#c9a86a' }, set: { khoi3: 0, dan: 1 }, line: { who: 'truong-lang', text: 'Khéo lắm! Còn chỗ nào nữa không?' } },
+        { at: [-11, -10], label: 'hốc đá', load: 'bao', action: 'Đặt bao vào hốc', work: { tool: 'day', need: 4, word: 'Đẩy đá', cover: '#7c7a72' }, set: { khoi2: 0, dan: 0 }, line: { who: 'truong-lang', text: 'Thế là giặc tới cũng nhịn đói.' } },
       ],
     },
     {
       kind: 'talk', at: 'truong-lang', put: { 'truong-lang': { at: [-26, 20], rot: 1.2 } }, hide: ['luc'], set: { khoi0: 0, khoi1: 0, khoi2: 0, khoi3: 0, khoi4: 0, dan: 0 },
-      lines: [{ who: 'truong-lang', text: 'Hai lần trước giặc cũng đông, rồi cũng phải về.' }],
+      lines: [{ who: 'truong-lang', text: 'Thiếu bé Tí rồi! Cháu chạy lại tìm giúp ông.' }],
+    },
+    {
+      kind: 'errand', goal: 'Tìm bé Tí trong làng vắng', find: 2,
+      spots: [
+        { at: [-9, 24.4], label: 'bụi cọ', action: 'Vạch lá tìm', line: { who: 'truong-lang', text: 'Không có à? Thử tìm phía bến xem.' } },
+        { at: [6.2, -13.6], label: 'chân cầu bến', action: 'Ngó xuống gầm cầu', line: { who: 'ba-nuoc', text: 'Bà nghe tiếng khóc đằng dãy nhà bên kia kìa.' } },
+        { at: [-24.2, -4.4], label: 'sau nhà vắng', action: 'Nhìn ra sau nhà' },
+      ],
+    },
+    {
+      kind: 'talk', at: 'be-ti', show: ['be-ti'], cam: { from: [-28, 2, -2.2], look: [-25, 0.25, -5.6] },
+      lines: [{ who: 'be-ti', text: 'Em về lấy con chim gỗ anh Lực đẽo cho.' }],
+    },
+    {
+      kind: 'talk', at: 'truong-lang', follow: 'be-ti',
+      lines: [
+        { who: 'truong-lang', text: 'Đủ người rồi. Không bỏ lại ai cả!' },
+        { who: 'truong-lang', text: 'Hai lần trước giặc cũng đông, rồi cũng phải về.' },
+      ],
     },
     {
       kind: 'talk',
@@ -279,7 +337,7 @@ const lang1: Chapter = {
     },
     { kind: 'talk', at: [-6, 9], atLabel: 'chiếc trống làng', lines: [{ who: 'chim', text: 'Rời bỏ nhà cửa là thua, hay là một cách đánh?' }] },
     {
-      kind: 'film', hide: ['me-luc', 'truong-lang'], put: { em: { at: [-36, 14], rot: 1.6 } },
+      kind: 'film', follow: null, hide: ['me-luc', 'truong-lang', 'be-ti'], put: { em: { at: [-36, 14], rot: 1.6 } },
       shots: [{ from: [-28, 8, 18], to: [-20, 24, 44], look: [0, 2, 2], lookTo: [2, 0, -6], seconds: 8, caption: 'Vườn không nhà trống' }],
     },
   ],
@@ -319,12 +377,12 @@ const vanDon: Chapter = {
     { id: 'khanh-du', name: 'Trần Khánh Dư', at: [18, 17], rot: -1.2, look: BONG },
     { id: 'linh-kinh', name: 'Người lính Thăng Long', at: [0, 26], rot: 0.2, look: { ...LINH_TAY_KHONG, top: '#8F3B32' }, hidden: true },
   ],
-  start: { nonLuc: 1, luong: 0, ra: 0, nghieng: 0, thoc: 0, vot: 0 },
+  start: { nonLuc: 1, bep: 0, luong: 0, ra: 0, nghieng: 0, thoc: 0, vot: 0, roi: 0 },
   build(kit, three, stage) {
     kit.house(13, 28, { kind: 'thatch', rot: -0.7, s: 0.8 })
     kit.house(22, 17, { kind: 'thatch', rot: -1.4, s: 0.8 })
     kit.house(-12, 31, { kind: 'thatch', rot: 0.8, s: 0.8 })
-    kit.fire(2.6, 18.6, { s: 0.6 })
+    const stove = kit.fire(2.6, 18.6, { s: 0.6 })
     kit.crates(8, 24, 5)
     for (const [x, z] of [[10, 12], [-6, 16], [16, 12]] as const) kit.flag(x, z, { color: '#A62C2B', h: 7 })
     kit.crowd({ x: 13, z: 20, w: 6, d: 5 }, 10, LINH, { rot: PI })
@@ -381,6 +439,7 @@ const vanDon: Chapter = {
     const seeds = Array.from({ length: N }, () => [kit.rand() * 6.28, Math.sqrt(kit.rand()) * 34, 0.6 + kit.rand()] as const)
     const m = new three.Matrix4()
     return (t, _dt, v) => {
+      stove.scale.setScalar(mix(0.45, 1.25, v.bep ?? 0))
       const go = v.luong ?? 0
       const lean = v.nghieng ?? 0
       rice.forEach((r, i) => {
@@ -395,8 +454,10 @@ const vanDon: Chapter = {
         o.g.position.set(mix(o.from[0], o.to[0], k), 0, mix(o.from[1], o.to[1], k))
         o.g.rotation.y = Math.atan2(o.to[0] - o.from[0], o.to[1] - o.from[1])
       })
-      saved.visible = (v.vot ?? 0) > 0.05
-      saved.position.set(0, mix(-1.8, -0.35, v.vot ?? 0), 0.9)
+      // Đang vùng vẫy bên mạn thuyền, rồi được kéo lên giữa thuyền
+      const up = smooth(v.vot ?? 0)
+      saved.visible = (v.roi ?? 0) > 0.05
+      saved.position.set(mix(1.75, 0, up), mix(-1.45 + Math.sin(t * 3) * 0.07, -0.35, up) + Math.sin(up * PI) * 0.35, mix(1.7, 0.7, up))
       const s = v.thoc ?? 0
       grain.visible = s > 0.02
       if (grain.visible) {
@@ -412,8 +473,20 @@ const vanDon: Chapter = {
     wearHat(stage, three, stage.people.get('luc')!, 'nonLuc')
     wearHat(stage, three, stage.player, 'nonEm', 0.06)
   },
+  things: [
+    { at: [10, 13], label: 'lá cờ', action: 'Ngắm lá cờ', line: { who: 'luc', text: 'Cờ của thủy quân mình đấy!' } },
+    { at: [8, 25.6], label: 'chồng hòm', action: 'Gõ thử hòm gỗ', sound: 'go', line: { who: 'chi-nuoi', text: 'Hòm rỗng cả rồi. Mong lắm thuyền gạo kia!' } },
+  ],
   steps: [
     { kind: 'film', shots: [{ from: [4, 13, -116], to: [12, 8, -124], look: [74, 0, -146], lookTo: [62, 0, -146], seconds: 7 }] },
+    {
+      kind: 'errand', goal: 'Mang nước và củi lên bếp trại',
+      home: { at: [7, 3], label: 'bến thuyền', leave: { who: 'chi-nuoi', text: 'Bếp ở trên này cơ, cháu ơi!' } },
+      spots: [
+        { at: [5, 18.4], label: 'bếp trại', load: 'nuoc', action: 'Đặt gánh nước', line: { who: 'chi-nuoi', text: 'Nước ngọt đây rồi! Còn bó củi nữa nhé.' } },
+        { at: [1.3, 17.6], label: 'bếp trại', load: 'cui', action: 'Đặt bó củi', stand: { at: [2.6, 17.1], rot: 0, aim: [2.6, 18.4] }, work: { tool: 'quat', need: 5, word: 'Quạt bếp' }, set: { bep: 1 }, line: { who: 'chi-nuoi', text: 'Lửa đỏ rồi! Cả trại có cơm nóng.' } },
+      ],
+    },
     {
       kind: 'talk', at: 'luc',
       lines: [
@@ -446,7 +519,7 @@ const vanDon: Chapter = {
     },
     {
       kind: 'talk', cam: { from: [5, 5.5, -14], look: [0, 0.4, -26] }, put: { em: { at: [0, 20] } },
-      board: { em: { on: 'thuyen', seat: [0, -0.35, 2.1] }, luc: { on: 'thuyen', seat: [0, -0.3, -2] } }, hide: ['bac-lai'],
+      board: { em: { on: 'thuyen', seat: [0, -0.35, 2.1], row: 'sao' }, luc: { on: 'thuyen', seat: [0, -0.3, -2], row: 'cheo' } }, hide: ['bac-lai'],
       lines: [
         { who: 'luc', text: 'Em dò đá, anh chèo. Hai anh em mình đi trước!', cam: { from: [16, 3.4, -7], look: [10.5, 0.4, -12] } },
         { who: 'bac-lai', text: 'Đằng sau cứ bám theo cái nón kia mà đi!', cam: { from: [16, 3.4, -7], look: [10.5, 0.4, -12] } },
@@ -458,12 +531,33 @@ const vanDon: Chapter = {
       late: { who: 'luc', text: 'Thuyền gạo lọt mất rồi. Mình đi lại từ đầu khe!' },
     },
     {
-      kind: 'film',
+      kind: 'work', goal: 'Phất nón báo cho thuyền ta', set: { nonLuc: 0 }, tween: 0.1, cam: { from: [2.6, 1.9, -119.4], look: [-0.2, 0.7, -112.6] },
+      work: { tool: 'non', need: 4, word: 'Phất nón' },
+    },
+    {
+      kind: 'film', set: { nonLuc: 1 }, tween: 0.1,
       shots: [
-        { from: [6, 5, -120], to: [-3, 4, -122], look: [0, 1, -112], seconds: 3.5, set: { luong: 0.75 }, sound: 'trong' },
+        { from: [7, 5, -120], to: [4, 3.6, -120], look: [0, 1, -112], seconds: 3.5, set: { luong: 0.75 }, sound: 'trong' },
         { from: [4, 20, -96], to: [22, 15, -108], look: [30, 0, -135], lookTo: [44, 0, -138], seconds: 7, set: { ra: 1, luong: 1 }, sound: 'trong' },
         { from: [28, 9, -126], to: [33, 6, -127], look: [48, 0, -143], seconds: 6, set: { nghieng: 1, thoc: 1 }, sound: 'nuoc' },
-        { from: [6, 3.2, -108], to: [4, 2.6, -109], look: [0, 0.4, -112.5], seconds: 4.5, set: { vot: 1 }, sound: 'nuoc' },
+        { from: [6.4, 3.4, -116.4], to: [5, 2.6, -115.6], look: [1, 0, -113.4], seconds: 3.6, set: { roi: 1 }, sound: 'nuoc' },
+      ],
+    },
+    {
+      kind: 'choose', question: 'Một người lính Nguyên rơi xuống nước. Em làm gì?', cam: { from: [5, 2.6, -115.6], look: [1, 0, -113.4] },
+      options: [
+        { text: 'Chìa sào ra cho người ấy', right: true, reply: { who: 'luc', text: 'Nắm chắc nhé! Anh ghìm thuyền cho.' } },
+        { text: 'Gọi anh Lực cùng kéo', right: true, reply: { who: 'luc', text: 'Anh thấy rồi! Hai anh em mình kéo.' } },
+      ],
+    },
+    {
+      kind: 'work', goal: 'Kéo người ấy lên thuyền', aim: [1.7, 0, -113.6],
+      work: { tool: 'keo', need: 4, word: 'Kéo lên', value: 'vot', cam: { from: [4.8, 2.4, -116.4], look: [0.5, 0.2, -113.2] } },
+    },
+    { kind: 'talk', cam: { from: [4.8, 2.4, -116.4], look: [0, 0.4, -112.6] }, lines: [{ who: 'luc', text: 'Lên thuyền rồi thì cũng là người đi sông cả.' }] },
+    {
+      kind: 'film',
+      shots: [
         { from: [2, 6, -110], to: [0, 4.6, -112], look: [-4, 2.4, -121], seconds: 5.5, line: { who: 'chim', text: 'Đó là tướng Trần Khánh Dư. Ông vừa cắt đường tiếp tế của địch.' } },
       ],
     },
@@ -509,13 +603,15 @@ function river(kit: Kit) {
   return stakes
 }
 
+const NETS: XZ[] = [[-23.6, 13], [-23.6, -2.6]]
+
 const baiCoc: Chapter = {
   id: 'rung-coc', title: 'Rừng cọc dưới nước', when: 'Mùa xuân năm 1288',
   brief: {
     where: 'bãi sông Bạch Đằng', photo: 'cam-coc',
     before: 'Mất thuyền lương, quân Nguyên đói và mệt. Họ tìm đường về nước theo hai ngả: đường bộ và đường sông Bạch Đằng.',
     now: 'Trần Quốc Tuấn chỉ huy quân ta. Ông cho cắm cọc gỗ xuống sông để chặn thuyền lớn, như Ngô Quyền từng làm năm 938.',
-    task: 'Đo mực nước, chọn chỗ cắm cọc, rồi cùng mọi người kéo gỗ.',
+    task: 'Đo nước, chọn chỗ cắm cọc, kéo gỗ, rồi giữ cho trận địa không bị lộ.',
     words: [
       { word: 'Trần Quốc Tuấn', means: 'Còn gọi là Trần Hưng Đạo, vị tướng tài của nhà Trần.' },
       { word: 'Thủy triều', means: 'Nước biển dâng rồi rút mỗi ngày, kéo nước cửa sông theo.' },
@@ -536,7 +632,7 @@ const baiCoc: Chapter = {
     { id: 'giap1', name: '', at: [-46, -9.5], rot: 1.4, look: { ...LINH, hat: 'helmet' } },
     { id: 'giap2', name: '', at: [-46.5, -3.5], rot: 1.4, look: { ...LINH, hat: 'helmet' } },
   ],
-  start: { trieu: 0, coc: 0, cocA: 0, cocB: 0, keo: 0, mua: 0, nonLuc: 1, nonEm: 0, nguoi: 1 },
+  start: { vot: 0, nen: 0, giang1: 0, giang2: 0, la: 0, chao: 0, trieu: 0, coc: 0, cocA: 0, cocB: 0, keo: 0, mua: 0, nonLuc: 1, nonEm: 0, nguoi: 1 },
   build(kit, three) {
     const stakes = river(kit)
     const a = kit.stakes(0, -8, { w: 10, d: 12, n: 24, h: 2 })
@@ -570,6 +666,46 @@ const baiCoc: Chapter = {
     tip.position.y = 5.2
     post.add(trunk, tip)
     kit.root.add(post)
+    // Cây cọc gác trên giá để đẽo, đầu nhọn dần theo từng nhát rìu
+    const bench = new three.Group()
+    const raw = kit.cyl(0.17, 0.17, 3.2, '#75502f', 9)
+    raw.rotation.z = -PI / 2
+    raw.position.set(-3, 0.62, 0)
+    const point = kit.cone(0.17, 0.75, '#d9b483', 9)
+    point.rotation.z = -PI / 2
+    point.position.set(0.18, 0.62, 0)
+    bench.add(raw, point)
+    for (const x of [-2.6, -0.4])
+      for (const k of [-1, 1]) {
+        const leg = kit.cyl(0.05, 0.05, 0.85, '#5d4330', 6)
+        leg.position.set(x, 0, 0.32 * k)
+        leg.rotation.x = -0.45 * k
+        bench.add(leg)
+      }
+    kit.add(bench, -30, -9)
+    kit.block(-31.6, -9, 0.7)
+    // Dây chão kéo gỗ, và cọc chống ngắn
+    const rope = kit.cyl(0.03, 0.03, 1, '#c4a063', 6)
+    kit.root.add(rope)
+    const prop = new three.Group().add(kit.cyl(0.1, 0.12, 1.5, '#80593a', 9))
+    kit.root.add(prop)
+    // Lưới giăng lên cọc, giả làm đăng bắt cá
+    const nets = NETS.map(([nx, nz]) => {
+      const g = new three.Group()
+      const p: number[] = []
+      for (let i = 0; i < 16; i++) for (let j = 0; j < 5; j++) p.push(0, 0.2 + j * 0.3, i * 0.42 - 3.4, 0, 0.5 + j * 0.3, i * 0.42 - 2.98, 0, 0.5 + j * 0.3, i * 0.42 - 3.4, 0, 0.2 + j * 0.3, i * 0.42 - 2.98)
+      g.add(new three.LineSegments(new three.BufferGeometry().setAttribute('position', new three.Float32BufferAttribute(p, 3)), new three.LineBasicMaterial({ color: '#4b3a26' })))
+      for (let i = 0; i < 5; i++) {
+        const pole = kit.cyl(0.05, 0.06, 2.1, '#8a6a42', 6)
+        pole.position.set(0, 0, i * 1.7 - 3.4)
+        const cork = kit.cyl(0.09, 0.09, 0.16, '#d0261f', 8)
+        cork.position.set(0, 1.62, i * 1.7 - 2.6)
+        g.add(pole, cork)
+      }
+      return kit.add(g, nx + 1, nz)
+    })
+    const scout = new three.Group().add(kit.boat(0, 0, { kind: 'sampan', crew: 4, s: 1.1 }))
+    kit.root.add(scout)
     const N = 500
     const drops = new three.BufferGeometry().setAttribute('position', new three.Float32BufferAttribute(new Float32Array(N * 6), 3))
     const rain = new three.LineSegments(drops, new three.LineBasicMaterial({ color: '#dfe9ee', transparent: true, opacity: 0.55 }))
@@ -591,6 +727,25 @@ const baiCoc: Chapter = {
       post.position.set(x, kit.height(x, 3.4) + mix(0.3, -0.9, smooth((k - 0.7) / 0.3)), 3.4)
       post.rotation.z = -mix(1.42, 0.12, smooth((k - 0.6) / 0.4))
       pull.position.x = -31.5 + smooth(k / 0.7) * 5
+      point.scale.set(1, mix(0.12, 1, v.vot ?? 0), 1)
+      rope.visible = (v.chao ?? 0) > 0.5
+      if (rope.visible) {
+        post.updateMatrixWorld(true)
+        const a = post.localToWorld(new three.Vector3(0, 4.6, 0))
+        const b = new three.Vector3(-15, 0.75, 3.4)
+        rope.position.copy(a)
+        rope.scale.y = a.distanceTo(b)
+        rope.quaternion.setFromUnitVectors(new three.Vector3(0, 1, 0), b.sub(a).normalize())
+      }
+      nets.forEach((n, i) => {
+        const g = v[`giang${i + 1}`] ?? 0
+        n.visible = g > 0.03
+        n.scale.set(1, 1, Math.max(0.05, g))
+      })
+      scout.visible = (v.la ?? 0) > 0.005 && (v.la ?? 0) < 0.995
+      scout.position.set(Math.sin((v.la ?? 0) * 5) * 1.5, kit.tide, mix(-78, 62, v.la ?? 0))
+      prop.visible = k > 0.98
+      prop.position.set(-20.6, kit.height(-20.6, 4.45) - 0.5 - 0.3 * (v.nen ?? 0), 4.45)
       rain.visible = (v.mua ?? 0) > 0.1
       if (rain.visible) {
         rs.forEach(([rx, h, rz], i) => {
@@ -607,6 +762,10 @@ const baiCoc: Chapter = {
     wearHat(stage, three, stage.player, 'nonEm', 0.06)
     stage.people.get('gay')!.userData.still = true
   },
+  things: [
+    { at: [-39, 18.8], label: 'quán nước', action: 'Xin bát nước', sound: 'nuoc', line: { who: 'ba-nuoc', text: 'Uống đi cháu, rồi ra giúp mọi người.' } },
+    { at: [-30.4, -13.4], label: 'đống gỗ', action: 'Gõ thử thân gỗ', sound: 'go', line: { who: 'chu-do', text: 'Nghe chắc chưa? Gỗ này ngâm nước rất bền.' } },
+  ],
   steps: [
     { kind: 'film', sound: 'go', shots: [{ from: [-50, 16, 46], to: [-34, 9, 30], look: [-12, 0, -10], lookTo: [-20, 0, -14], seconds: 7, sound: 'go' }] },
     {
@@ -665,15 +824,72 @@ const baiCoc: Chapter = {
         { who: 'tho-deo', text: 'Cụ tổ bác kể, Ngô Quyền từng làm thế này rồi.' },
       ],
     },
+    {
+      kind: 'errand', goal: 'Đẽo nhọn đầu cọc',
+      spots: [
+        {
+          at: [-30, -9], label: 'giá đẽo cọc', action: 'Cầm rìu', stand: { at: [-30, -8.25], rot: PI },
+          work: { tool: 'riu', need: 6, word: 'Đẽo', value: 'vot', cam: { from: [-26.6, 2.3, -7], look: [-30, 0.85, -8.7] } },
+          line: { who: 'tho-deo', text: 'Khéo tay đấy! Nhọn thế này là được rồi.' },
+        },
+      ],
+    },
+    {
+      kind: 'errand', goal: 'Khiêng cọc và vác dây ra bãi',
+      home: { at: [-29, -4.6], label: 'chỗ để cọc', leave: { who: 'chu-do', text: 'Để đây bùn lún mất. Nhấc lên nào!' } },
+      helper: { id: 'chu-do', then: [-30.5, 6.5] },
+      spots: [
+        { at: [-28, 10], label: 'bãi cọc', load: 'coc', action: 'Hạ cọc xuống', line: { who: 'chu-do', text: 'Hai chú cháu mình khiêng được hẳn một cây!' } },
+        { at: [-27, 6], label: 'chỗ kéo gỗ', load: 'day', action: 'Đặt cuộn dây', line: { who: 'chu-do', text: 'Có dây rồi. Giờ thì kéo cây cuối cùng!' } },
+      ],
+    },
     { kind: 'talk', at: 'luc', set: { mua: 1 }, lines: [{ who: 'luc', text: 'Đội vào. Em mà ốm thì ai canh nước cho bọn anh?', set: { nonLuc: 0, nonEm: 1 } }] },
     {
-      kind: 'rhythm', goal: 'Hò cùng mọi người, kéo cây gỗ cuối', word: 'Dô ta!', need: 7, period: 1.2, value: 'keo',
-      put: { em: { at: [-25.4, 5], rot: PI / 2 }, luc: { at: [-27.2, 5], rot: PI / 2 } }, cam: { from: [-19, 3.8, 14], look: [-25, 1.4, 3.4] },
+      kind: 'rhythm', goal: 'Hò cùng mọi người, kéo cây gỗ cuối', word: 'Dô ta!', need: 7, period: 1.2, value: 'keo', pull: ['em', 'luc'], set: { chao: 1 }, tween: 0,
+      put: { em: { at: [-16.6, 3.4], rot: -PI / 2 }, luc: { at: [-15.2, 3.4], rot: -PI / 2 } }, cam: { from: [-11.6, 3, 10.4], look: [-18, 0.5, 3.4] },
       miss: { who: 'chu-do', text: 'Ha ha, lỡ nhịp rồi! Hò lại nào!' },
+    },
+    {
+      kind: 'work', goal: 'Nện cọc chống cho cây gỗ đứng vững', set: { chao: 0 }, tween: 0, put: { em: { at: [-20.6, 5.5], rot: PI }, luc: { at: [-23.4, 5.4], rot: 2 } },
+      cam: { from: [-18.7, 1.5, 3.2], look: [-20.7, 0.2, 4.9] }, aim: [-20.6, 0.2, 4.45], work: { tool: 'vo', need: 5, word: 'Nện', value: 'nen' },
     },
     { kind: 'talk', set: { mua: 0 }, put: { em: { at: [-33, 6], rot: -1 }, luc: { at: [-34.6, 7.4], rot: 1.8 } }, lines: [{ who: 'luc', text: 'Đánh xong anh về đan nốt cho mẹ. Mẹ đan chậm lắm.' }] },
     {
-      kind: 'talk', at: 'doi-truong',
+      kind: 'film', set: { nguoi: 0 }, tween: 0, sound: 'mo', put: { 'doi-truong': { at: [-30, 5.6], rot: 1.4 } },
+      shots: [{ from: [-27, 7, 2], to: [-24, 5, -4], look: [0, 0, -50], lookTo: [0, 0, -44], seconds: 4.5, set: { la: 0.24 } }],
+    },
+    { kind: 'talk', at: 'doi-truong', lines: [{ who: 'doi-truong', text: 'Thuyền dò đường của giặc! Cọc còn lộ, làm sao đây?' }] },
+    {
+      kind: 'choose', question: 'Che bãi cọc bằng cách nào?', set: { la: 0.24 }, tween: 0, cam: { from: [-38, 10, 20], look: [-14, 0, -12] },
+      options: [
+        {
+          text: 'Chạy trốn hết', reply: { who: 'doi-truong', text: 'Bãi vắng tanh, cọc trơ ra. Nó ghé vào xem mất!' },
+          film: [{ from: [-30, 5, 16], to: [-26, 4, 8], look: [-6, 0, -12], seconds: 4, set: { la: 0.5 } }],
+        },
+        {
+          text: 'Đánh trống báo động', reply: { who: 'doi-truong', text: 'Nghe trống là nó quay đầu, về báo cho cả đoàn!' },
+          film: [{ from: [-24, 6, -4], to: [-20, 7, -10], look: [0, 0, -50], lookTo: [0, 0, -74], seconds: 4, set: { la: 0.02 }, sound: 'trong' }],
+        },
+        { text: 'Giăng lưới, giả làm đăng bắt cá', right: true, reply: { who: 'doi-truong', text: 'Phải rồi, cọc giăng lưới thì ai cũng tưởng đăng cá!' } },
+      ],
+    },
+    {
+      kind: 'errand', goal: 'Giăng lưới lên cọc, nhanh lên!', set: { la: 0.24 }, tween: 0, hide: ['doi-truong'], put: { luc: { at: [-26.4, 9.4], rot: 1.4 } },
+      spots: NETS.map(([x, z], i) => ({
+        at: [x, z] as XZ, label: i ? 'hàng cọc phía trên' : 'hàng cọc phía dưới', action: 'Giăng lưới', stand: { at: [x - 0.3, z] as XZ, rot: PI / 2 },
+        work: { tool: 'keo' as const, need: 4, word: 'Giăng lưới', value: `giang${i + 1}`, cam: { from: [x - 3.6, 2.5, z + 2.6] as V3, look: [x + 0.7, 0.75, z - 0.3] as V3 } }, set: { [`giang${i + 1}`]: 1 },
+        line: { who: 'luc', text: i ? 'Kín rồi! Cúi xuống, làm như đang gỡ cá.' : 'Khéo lắm! Còn hàng cọc kia nữa.' },
+      })),
+    },
+    {
+      kind: 'film', set: { giang1: 1, giang2: 1 }, tween: 0, put: { em: { at: [-24.6, 11], rot: 1.4 }, luc: { at: [-24.8, 14.2], rot: 1.6 } },
+      shots: [
+        { from: [-31, 3.6, 17], to: [-30, 3.2, 15], look: [-14, 0.8, 6], seconds: 6, set: { la: 0.6 }, sound: 'nuoc' },
+        { from: [-20, 2.6, 17], to: [-21, 2.4, 16], look: [-25, 1.2, 11.6], seconds: 4.5, set: { la: 1 }, line: { who: 'luc', text: 'Đi rồi! Nãy giờ anh nín thở đấy.' } },
+      ],
+    },
+    {
+      kind: 'talk', at: 'doi-truong', show: ['doi-truong'], put: { 'doi-truong': { at: [-31, 8], rot: 1 } },
       lines: [
         { who: 'doi-truong', text: 'Giặc rút theo hai đường. Đường thủy qua đây là Ô Mã Nhi.' },
         { who: 'doi-truong', text: 'Quân ta nấp hai bờ. Bè lửa chờ ở phía trên.' },
@@ -681,7 +897,7 @@ const baiCoc: Chapter = {
     },
     { kind: 'talk', cam: { from: [-38, 11, 30], look: [-12, 0, -8] }, lines: [{ who: 'chim', text: 'Năm 938 địch tiến vào, năm 1288 địch rút ra. Kế nào khó hơn?' }] },
     {
-      kind: 'film', set: { nguoi: 0 }, tween: 0, put: { em: { at: [-37, 14], rot: 1.6 }, 'doi-truong': { at: [-38.5, 12], rot: 1.6 }, 'ba-nuoc': { at: [-38.5, 16], rot: 1.6 }, 'chu-do': { at: [-41, 3], rot: 1.6 }, 'tho-deo': { at: [-41, 0], rot: 1.6 }, luc: { at: [-37, 10], rot: 1.6 } },
+      kind: 'film', set: { nguoi: 0, giang1: 0, giang2: 0 }, tween: 0, put: { em: { at: [-37, 14], rot: 1.6 }, 'doi-truong': { at: [-38.5, 12], rot: 1.6 }, 'ba-nuoc': { at: [-38.5, 16], rot: 1.6 }, 'chu-do': { at: [-41, 3], rot: 1.6 }, 'tho-deo': { at: [-41, 0], rot: 1.6 }, luc: { at: [-37, 10], rot: 1.6 } },
       shots: [
         { from: [-42, 6.5, 22], to: [-41, 6, 20], look: [-20, 1, -6], seconds: 8, set: { trieu: 1 }, line: { who: 'doi-truong', text: 'Giờ nhìn xem, có ai biết dưới kia có gì không?' }, sound: 'nuoc' },
         { from: [-41, 6, 20], to: [-34, 10, 10], look: [-20, 1, -6], lookTo: [0, 1, -40], seconds: 5, line: { who: 'ba-nuoc', text: 'Con sông biết giữ bí mật. Cháu cũng giữ nhé!' } },
@@ -691,16 +907,291 @@ const baiCoc: Chapter = {
   ],
 }
 
+// ---------------------------------------------------------------- Hồi 4, đêm phá cầu
+const nightGround = (x: number, z: number, y: number) => {
+  const south = smooth((z + 9.6) / 1.8)
+  const north = smooth((-24 - z) / 2.4)
+  return mix(-3, Math.max(0.25, y * 0.25 + 0.25), Math.max(south, north)) + 0 * x
+}
+const REEDS: { at: XZ; r: number }[] = [{ at: [-7, 28], r: 2.6 }, { at: [5, 19], r: 2.6 }, { at: [-6, 10], r: 2.6 }, { at: [5.5, 1.5], r: 2.6 }]
+const CAMP: XZ = [-27, 33]
+
+const demCau: Chapter = {
+  id: 'pha-cau', title: 'Đêm phá cầu', when: 'Đầu tháng 4 năm 1288',
+  brief: {
+    where: 'một nhánh sông gần Bạch Đằng', photo: 'pha-cau',
+    before: 'Bãi cọc đã xong. Thuyền địch sắp rút qua đây. Địch còn cho kị binh đi dọc bờ để đón và che chở cho đoàn thuyền.',
+    now: 'Nếu kị binh tới được bờ sông, quân ta khó phục kích. Phải phá cây cầu trên đường, ngay trong đêm.',
+    task: 'Lẻn qua ba người lính canh, cùng anh Lực tháo cầu thật êm.',
+    words: [
+      { word: 'Kị binh', means: 'Quân lính cưỡi ngựa, đi rất nhanh trên bộ.' },
+      { word: 'Phục kích', means: 'Nấp sẵn một chỗ, chờ địch tới rồi bất ngờ đánh.' },
+    ],
+    map: { here: 'bach-dang', caption: 'Đường thuyền địch sắp rút', routes: [[[106.4, 21.1], [106.65, 21.0], [106.74, 20.94]]] },
+  },
+  world: { style: 'dong-ho', time: 'night', weather: 'clear', ground: 'grass', spawn: [0, 38], bounds: 46, terrain: { water: true, shape: nightGround } },
+  player: EM,
+  people: [
+    { id: 'doi-truong', name: 'Người đội trưởng', at: [2.4, 34.6], rot: 0, look: { ...LINH_TAY_KHONG, hat: 'helmet' } },
+    { id: 'luc', name: 'Anh Lực', at: [-1.8, 34.8], rot: 0.3, look: LUC },
+    { id: 'canh1', name: 'Lính canh', at: [-12, 23.5], look: { ...NGUYEN, hat: 'helmet', hold: 'spear' } },
+    { id: 'canh2', name: 'Lính canh', at: [12, 14.5], look: { ...NGUYEN, hat: 'helmet', hold: 'spear' } },
+    { id: 'canh3', name: 'Lính canh', at: [-11, 5.8], look: { ...NGUYEN, hat: 'helmet', hold: 'spear' } },
+  ],
+  start: { nonLuc: 1, nonEm: 0, sap: 0, lung: 0, chao: 0, ngua: 0, ngoi: 0, lua: 0.5, nut: 0 },
+  build(kit, three, stage) {
+    // Cầu gỗ: ba nhịp ván trên cột, sập từ nhịp phía ta
+    const spans = Array.from({ length: 9 }, (_, i) => {
+      const g = new three.Group()
+      g.position.set(0, 0, -8 - i * 2)
+      for (let k = 0; k < 4; k++) {
+        const plank = kit.box(3.2, 0.12, 0.44, k % 2 ? '#8a6a42' : '#7a5b38')
+        plank.position.set(0, 1.25, -0.75 + k * 0.5)
+        g.add(plank)
+      }
+      for (const k of [-1, 1]) {
+        const rail = kit.box(0.09, 0.09, 2, '#6b4a32')
+        rail.position.set(1.5 * k, 2, 0)
+        const post = kit.box(0.09, 0.8, 0.09, '#6b4a32')
+        post.position.set(1.5 * k, 1.3, 0)
+        g.add(rail, post)
+        if (i % 2 === 0) {
+          const pile = kit.cyl(0.15, 0.17, 5, '#5d4330', 8)
+          pile.position.set(1.35 * k, -3.7, 0)
+          g.add(pile)
+        }
+      }
+      kit.root.add(g)
+      return { g, z: -8 - i * 2, lean: ((i * 7) % 5) / 5 - 0.4, late: i * 0.055 }
+    })
+    // Dốc lên cầu ở hai bờ
+    for (const [z, k] of [[-6, 1], [-26, -1]] as const) {
+      const ramp = kit.box(3.2, 0.14, 3, '#7a5b38')
+      ramp.position.set(0, 0.62, z)
+      ramp.rotation.x = 0.36 * k
+      kit.root.add(ramp)
+    }
+    kit.block(0, -5.6, 1.5)
+    // Ba nút dây buộc chân cầu
+    const peg = kit.add(kit.cyl(0.1, 0.12, 1.15, '#6b4a32', 8), 2.1, -5.4)
+    peg.rotation.z = -0.12
+    const ropes = ([[2.1, -5.4, 0.14, 0.75], [1.35, -8, 0.2, 0.7], [-1.35, -8, 0.2, 0.7]] as const).map(([x, z, r, y]) => {
+      const g = new three.Group()
+      for (let i = 0; i < 4; i++) {
+        const ring = new three.Mesh(new three.TorusGeometry(r, 0.035, 6, 14).rotateX(PI / 2), kit.mat('#e2c07a'))
+        ring.position.y = i * 0.07
+        g.add(ring)
+      }
+      const tail = kit.cyl(0.025, 0.03, 0.42, '#e2c07a', 6)
+      tail.position.set(r + 0.03, -0.3, 0.05)
+      g.add(tail)
+      kit.root.add(g)
+      g.position.set(x, y, z)
+      return g
+    })
+    const cable = kit.cyl(0.035, 0.035, 1, '#c4a063', 6)
+    kit.root.add(cable)
+
+    // Bụi lau: thân mảnh, bông trắng
+    const N = 74
+    const spots = [...REEDS, { at: [-15, 2] as XZ, r: 2.4 }, { at: [16, 27] as XZ, r: 2.6 }, { at: [-17, 17] as XZ, r: 2.4 }, { at: [18, 6] as XZ, r: 2.6 }, { at: [6, 39] as XZ, r: 2.6 }, { at: [-6, 41] as XZ, r: 2.4 }]
+    const stem = new three.InstancedMesh(new three.ConeGeometry(0.045, 1.9, 4).translate(0, 0.95, 0), kit.mat('#7d9a63'), N * spots.length)
+    const plume = new three.InstancedMesh(new three.ConeGeometry(0.055, 0.62, 5), kit.mat('#e9e0c4'), N * spots.length)
+    stem.userData.net = plume.userData.net = 'hat'
+    const m = new three.Matrix4()
+    const q = new three.Quaternion()
+    const e = new three.Euler()
+    spots.forEach((s, i) => {
+      for (let j = 0; j < N; j++) {
+        const a = kit.rand() * 6.28
+        // Thưa ở giữa để còn thấy em đang nấp.
+        const r = s.r * (0.42 + 0.62 * Math.sqrt(kit.rand()))
+        const x = s.at[0] + Math.cos(a) * r
+        const z = s.at[1] + Math.sin(a) * r
+        const k = 0.75 + kit.rand() * 0.55
+        e.set((kit.rand() - 0.5) * 0.3, a, (kit.rand() - 0.5) * 0.3)
+        q.setFromEuler(e)
+        const base = new three.Vector3(x, kit.height(x, z), z)
+        m.compose(base, q, new three.Vector3(1, k, 1))
+        stem.setMatrixAt(i * N + j, m)
+        m.compose(new three.Vector3(0, 1.95 * k, 0).applyQuaternion(q).add(base), q, new three.Vector3(1, 1, 1))
+        plume.setMatrixAt(i * N + j, m)
+      }
+    })
+    stem.frustumCulled = plume.frustumCulled = false
+    kit.root.add(stem, plume)
+
+    // Trại kị binh bên kia sông
+    for (const [x, z] of [[-9, -34], [3, -37], [13, -33]] as const) kit.fire(x, z, { s: 0.8 })
+    kit.crowd({ x: 0, z: -38, w: 34, d: 8 }, 26, { ...NGUYEN, hat: 'helmet', hold: 'spear' }, { rot: 0 })
+    const riders = Array.from({ length: 9 }, (_, i) => {
+      const x = -8 + (i % 5) * 4 + (i > 4 ? 2 : 0)
+      const g = kit.animal(x, -36 - Math.floor(i / 5) * 4, { kind: 'horse', rot: 0, rider: { ...NGUYEN, hat: 'helmet', hold: 'spear' } })
+      return { g, z: g.position.z }
+    })
+    for (const [x, z] of [[-14, -31], [16, -30]] as const) kit.flag(x, z, { color: '#3f474f', h: 6 })
+
+    // Chỗ nghỉ của tốp quân ta
+    const fire = kit.fire(CAMP[0], CAMP[1], { s: 0.55 })
+    for (const [x, z, r] of [[-1.9, 0.3, 1.4], [1.9, 0.4, 1.7], [0, -2.1, 0]] as const) {
+      const log = kit.cyl(0.18, 0.2, 1.7, '#6b4a32', 8)
+      log.rotation.set(0, r, PI / 2)
+      kit.add(log, CAMP[0] + x, CAMP[1] + z - 0.2, 0.18)
+    }
+    kit.boat(-34, -10.5, { kind: 'sampan', crew: 0, rot: 1.4 })
+    // Mảnh lưới tập đan
+    const piece = new three.Group()
+    const cords = Array.from({ length: 4 }, (_, i) => {
+      const p: number[] = []
+      for (let j = 0; j < 4; j++) p.push(j * 0.12 - 0.24, -i * 0.11, 0, j * 0.12 - 0.12, -i * 0.11 - 0.11, 0, j * 0.12 - 0.12, -i * 0.11, 0, j * 0.12 - 0.24, -i * 0.11 - 0.11, 0)
+      const l = new three.LineSegments(new three.BufferGeometry().setAttribute('position', new three.Float32BufferAttribute(p, 3)), new three.LineBasicMaterial({ color: '#f2ddb0' }))
+      piece.add(l)
+      return l
+    })
+    kit.add(piece, CAMP[0] - 1.35, CAMP[1] + 0.75, 0.62)
+
+    for (const [x, z] of [[-24, 20], [24, 34], [27, 16], [-27, 6], [25, -2]] as const) kit.tree(x, z, { kind: 'broad' })
+    kit.forest('broad', { x: 40, z: 16, w: 12, d: 52 }, 30)
+    kit.forest('broad', { x: -41, z: 14, w: 10, d: 52 }, 26)
+    kit.forest('broad', { x: 0, z: -56, w: 90, d: 14 }, 40)
+    for (const [x, z, s] of [[-58, -78, 1.3], [-18, -96, 1.5], [34, -88, 1.2], [70, -66, 1.3]] as const) kit.karst(x, z, { s })
+    kit.path([[0, 46], [0, 20], [0, -5]], 2.4, '#8f7b55')
+
+    return (t, _dt, v) => {
+      const k = v.sap ?? 0
+      spans.forEach((s) => {
+        const d = smooth(k * 1.5 - s.late)
+        s.g.position.set(s.lean * d, -3.1 * d * d + Math.sin(t * 9 + s.z) * 0.03 * (v.lung ?? 0) * (1 - d), s.z)
+        s.g.rotation.set(s.lean * 0.5 * d, 0, s.lean * 1.1 * d)
+      })
+      ropes.forEach((r, i) => (r.visible = (v.lung ?? 0) < (i + 1) / 3 - 0.02))
+      cable.visible = (v.chao ?? 0) > 0.5 && k < 0.7
+      if (cable.visible) {
+        const a = new three.Vector3(1.35, 1.1 - k, -8)
+        const b = new three.Vector3(6.2, 1.05, -1.6)
+        cable.position.copy(a)
+        cable.scale.y = a.distanceTo(b)
+        cable.quaternion.setFromUnitVectors(new three.Vector3(0, 1, 0), b.sub(a).normalize())
+      }
+      riders.forEach((r, i) => (r.g.position.z = r.z + 8.4 * smooth((v.ngua ?? 0) * 1.3 - (i % 4) * 0.08)))
+      fire.scale.setScalar(0.75 * Math.max(0.15, v.lua ?? 0.5))
+      cords.forEach((c, i) => (c.visible = (v.nut ?? 0) > i / 4 + 0.05))
+      const sit = (v.ngoi ?? 0) > 0.5
+      for (const b of [stage.player, stage.people?.get('luc')]) {
+        if (!b) continue
+        if (sit) b.userData.clip = 'ngoi'
+        else if (b.userData.clip === 'ngoi') delete b.userData.clip
+      }
+    }
+  },
+  ready(stage, three) {
+    wearHat(stage, three, stage.people.get('luc')!, 'nonLuc')
+    wearHat(stage, three, stage.player, 'nonEm', 0.06)
+  },
+  things: [
+    { at: [11.5, 33], label: 'con ếch', action: 'Nghe tiếng ếch', sound: 'nuoc', line: { who: 'luc', text: 'Ếch còn kêu là chưa ai biết mình ở đây.' } },
+    { at: [9.5, -5.4], label: 'dòng nước', action: 'Chạm tay xuống nước', sound: 'nuoc', line: { who: 'luc', text: 'Nước lạnh nhỉ? Ngựa cũng chẳng dám bơi đâu.' } },
+  ],
+  steps: [
+    { kind: 'film', shots: [{ from: [16, 9, 4], to: [9, 6, 12], look: [-2, 2, -34], lookTo: [0, 1, -14], seconds: 7 }] },
+    {
+      kind: 'talk', at: 'doi-truong',
+      lines: [
+        { who: 'doi-truong', text: 'Kị binh giặc bên kia sông, sáng mai qua đón thuyền.', cam: { from: [6, 4.6, 2], look: [0, 1.6, -34] } },
+        { who: 'doi-truong', text: 'Cầu này gãy thì ngựa không theo thuyền được.' },
+        { who: 'luc', text: 'Em bé người, luồn lau dễ. Anh theo sát em.' },
+      ],
+    },
+    {
+      kind: 'sneak', goal: 'Lẻn tới chân cầu, đừng để lính canh thấy', follow: 'luc', yaw: 0, to: [4.4, -4.6], label: 'chân cầu', action: 'Chui xuống gầm cầu',
+      covers: REEDS,
+      watchers: [
+        { id: 'canh1', walk: [[-12, 23.5], [12, 23.5]], pace: 2.6, reach: 7, half: 0.5 },
+        { id: 'canh2', walk: [[12, 14.5], [-12, 14.5]], pace: 2.8, reach: 7, half: 0.5 },
+        { id: 'canh3', walk: [[-11, 5.8], [12, 5.8]], pace: 3, reach: 7, half: 0.5 },
+      ],
+      seen: { who: 'luc', text: 'Suýt lộ! Lùi lại, đợi nó quay lưng đã.' },
+    },
+    {
+      kind: 'choose', question: 'Phá cầu bằng cách nào?', follow: null, set: { sap: 0, lua2: 0 }, put: { em: { at: [3.6, -5.2], rot: -2.4 }, luc: { at: [5, -4], rot: -2.2 } }, cam: { from: [8.6, 2.5, -4], look: [1.2, 0.9, -7.6] },
+      options: [
+        { text: 'Đốt cầu', reply: { who: 'luc', text: 'Lửa sáng rực là giặc chạy tới dập ngay. Cách khác thôi!' }, look: { from: [9, 3.4, -4.4], look: [0, 1.2, -14] } },
+        { text: 'Chặt cột bằng rìu', reply: { who: 'luc', text: 'Tiếng rìu vang khắp sông, cả trại thức dậy mất!' }, look: { from: [4.6, 1.6, -4.4], look: [1.3, 0.6, -8] } },
+        { text: 'Tháo dây, rút chốt', right: true, reply: { who: 'luc', text: 'Êm mà chắc. Tháo ở dưới gầm, không ai thấy.' }, look: { from: [4, 1.8, -4.6], look: [1.7, 0.8, -7.2] } },
+      ],
+    },
+    {
+      kind: 'errand', goal: 'Tháo ba nút dây ở chân cầu', put: { luc: { at: [5.2, -3], rot: -2.4 } },
+      spots: [
+        { at: [2.1, -5.4], label: 'nút dây thứ nhất', action: 'Tháo nút dây', stand: { at: [2.75, -5.1], rot: -2 }, work: { tool: 'keo', need: 3, word: 'Tháo dây', cam: { from: [4.6, 1.8, -7.3], look: [2.3, 0.6, -5.3] } }, set: { lung: 0.34 }, line: { who: 'luc', text: 'Khẽ thôi! Còn hai nút nữa.' } },
+        { at: [1.35, -7.9], label: 'nút dây thứ hai', action: 'Tháo nút dây', stand: { at: [1.95, -7.5], rot: -2.25 }, work: { tool: 'keo', need: 3, word: 'Tháo dây', cam: { from: [4.7, 1.9, -5.8], look: [1.6, 0.95, -7.9] } }, set: { lung: 0.67 }, line: { who: 'luc', text: 'Cầu lung lay rồi đấy!' } },
+        { at: [-1.35, -7.9], label: 'nút dây cuối', action: 'Tháo nút dây', stand: { at: [-1.95, -7.5], rot: 2.25 }, work: { tool: 'keo', need: 3, word: 'Tháo dây', cam: { from: [-4.7, 1.9, -5.8], look: [-1.6, 0.95, -7.9] } }, set: { lung: 1 }, line: { who: 'luc', text: 'Xong! Giờ buộc chão, kéo cho nó đổ.' } },
+      ],
+    },
+    {
+      kind: 'rhythm', goal: 'Cùng kéo thật khẽ cho cầu đổ', word: 'Kéo!', need: 6, period: 1.3, value: 'keoCau', pull: ['em', 'luc', 'doi-truong'], set: { chao: 1, lung: 1 }, tween: 0,
+      put: { em: { at: [4.7, -3.2], rot: -2.5 }, luc: { at: [5.6, -2], rot: -2.5 }, 'doi-truong': { at: [6.5, -0.8], rot: -2.5 } }, cam: { from: [10.6, 3, -7.4], look: [3.6, 0.9, -5] },
+      miss: { who: 'luc', text: 'Lệch nhịp rồi. Nghe anh đếm nhé!' },
+    },
+    {
+      kind: 'film', set: { ngua: 1 }, tween: 5,
+      shots: [
+        { from: [11, 3.4, -4], to: [12.5, 4, -6], look: [0, 0.6, -13], seconds: 4.5, set: { sap: 1 }, sound: 'go' },
+        { from: [9, 3.6, -9], to: [6, 4.4, -10], look: [0, 1.4, -29], seconds: 6, sound: 'mo', line: { who: 'doi-truong', text: 'Ngựa đứng khựng cả rồi! Thuyền chúng chỉ còn một mình.' } },
+        { from: [-13, 8, -4], to: [-17, 12, 0], look: [0, 0, -22], seconds: 6, line: { who: 'chim', text: 'Sách có chép: cầu bị phá, kị binh Nguyên không đi tiếp được.' } },
+      ],
+    },
+    {
+      kind: 'talk', hide: ['doi-truong', 'canh1', 'canh2', 'canh3'], set: { ngoi: 1, chao: 0, lua: 0.6 }, tween: 0,
+      put: { em: { at: [CAMP[0] - 1.9, CAMP[1] + 0.5], rot: 1.9 }, luc: { at: [CAMP[0] + 1.9, CAMP[1] + 0.5], rot: -1.9 } }, cam: { from: [CAMP[0] + 0.2, 2.1, CAMP[1] + 5.2], look: [CAMP[0], 0.75, CAMP[1]] },
+      lines: [
+        { who: 'luc', text: 'Cơm nắm đây, phần em nửa to.' },
+        { who: 'luc', text: 'Em dặn anh nhớ về. Anh vẫn nhớ đấy.', if: 'dan=nho' },
+        { who: 'luc', text: 'Hôm ấy đòi đi theo. Giờ thì đi thật rồi nhé!', if: 'dan=theo' },
+        { who: 'luc', text: 'Nón này em khen đẹp, nên anh đội suốt.', if: 'dan=dep' },
+        { who: 'luc', text: 'Kim của mẹ em còn giữ à? Đưa đây anh dạy.' },
+      ],
+    },
+    {
+      kind: 'work', goal: 'Tập thắt mắt lưới', cam: { from: [CAMP[0] - 0.3, 1.5, CAMP[1] + 3], look: [CAMP[0] - 1.5, 0.75, CAMP[1] + 0.6] },
+      work: { tool: 'keo', need: 4, word: 'Thắt nút', value: 'nut', cam: { from: [CAMP[0] - 0.1, 1.5, CAMP[1] + 3.1], look: [CAMP[0] - 1.5, 0.7, CAMP[1] + 0.6] } },
+    },
+    { kind: 'talk', cam: { from: [CAMP[0] - 1.6, 1.7, CAMP[1] + 3.6], look: [CAMP[0] + 1.2, 0.85, CAMP[1] + 0.3] }, lines: [{ who: 'luc', text: 'Được rồi đấy! Mẹ mà thấy thì mẹ khen.' }] },
+    {
+      kind: 'choose', question: 'Mai xong việc, em muốn làm gì trước?', key: 'uoc', cam: { from: [CAMP[0] - 1.6, 1.7, CAMP[1] + 3.6], look: [CAMP[0] + 1.2, 0.85, CAMP[1] + 0.3] },
+      options: [
+        { id: 'an', text: 'Ăn một bữa thật no', right: true, reply: { who: 'luc', text: 'Anh sẽ nhờ bà hàng nước nấu. Nhớ phần anh đấy!' } },
+        { id: 'ngu', text: 'Ngủ một giấc thật dài', right: true, reply: { who: 'luc', text: 'Giờ chợp mắt đi. Anh canh con nước cho.' } },
+        { id: 'luoi', text: 'Đan lưới với mẹ anh', right: true, reply: { who: 'luc', text: 'Mẹ mừng lắm đấy. Mẹ cứ khen tay em khéo.' } },
+      ],
+    },
+    {
+      kind: 'film', set: { nonLuc: 0, nonEm: 1 }, tween: 0.1,
+      shots: [
+        { from: [CAMP[0] + 0.4, 1.7, CAMP[1] + 4.4], to: [CAMP[0] - 0.6, 1.5, CAMP[1] + 3.6], look: [CAMP[0] - 0.4, 0.8, CAMP[1]], seconds: 6, set: { lua: 0.2 } },
+        { from: [CAMP[0] - 2, 3, CAMP[1] + 9], to: [CAMP[0] + 4, 11, CAMP[1] + 14], look: [CAMP[0], 1, CAMP[1]], lookTo: [CAMP[0] + 6, 9, -40], seconds: 6, caption: 'Sáng mai, nước lên' },
+      ],
+    },
+  ],
+}
+
+// ---------------------------------------------------------------- Hồi 5, trận đánh
 const lane = (z: number) => Math.sin(z / 17) * 8
+const HAT_AT: XZ = [-6, -100]
+const WRECKS = [{ x: 1.5, z: -62, r: 1.7 }, { x: -3.5, z: -82, r: 1.6 }, { x: 6.5, z: -94, r: 1.5 }]
+const SAVED: { key: string; at: XZ; seat: V3; look: Look }[] = [
+  { key: 'cuuA', at: [-6.5, -56], seat: [0.05, -0.35, 0.75], look: LINH_TAY_KHONG },
+  { key: 'cuuB', at: [7, -76], seat: [0, -0.35, -0.5], look: NGUYEN },
+]
 const FLEET: XZ[] = [[0, 0], [-13, 13], [13, 11], [1, 25], [-17, 33], [16, 32], [-3, 47], [15, 55], [-14, 58], [3, 72]]
 
 const tranDanh: Chapter = {
   id: 'nuoc-rut', title: 'Khi nước rút', when: 'Ngày 9 tháng 4 năm 1288',
   brief: {
     where: 'sông Bạch Đằng', photo: 'nhu-dich',
-    before: 'Cọc gỗ đã cắm xong, nằm kín dưới nước. Quân ta nấp hai bên bờ sông, chờ thuyền địch tới.',
+    before: 'Cọc gỗ nằm kín dưới nước. Cầu đã phá, thuyền địch đi một mình. Quân ta nấp hai bên bờ sông, chờ thuyền địch tới.',
     now: 'Tướng Ô Mã Nhi dẫn đoàn thuyền Nguyên rút ra biển. Quân ta nhử thuyền địch vào bãi cọc, đợi nước rút rồi cùng xông ra đánh.',
-    task: 'Chèo thuyền nhử địch đuổi theo, rồi canh con nước để đánh trống báo hiệu.',
+    task: 'Chèo thuyền nhử địch, canh con nước để nổi trống, rồi chèo đi vớt người.',
     words: [
       { word: 'Nhử', means: 'Giả vờ thua để địch đuổi theo vào chỗ mình bày sẵn.' },
       { word: 'Mắc cạn', means: 'Thuyền vướng đáy sông vì nước nông, không đi được nữa.' },
@@ -714,8 +1205,9 @@ const tranDanh: Chapter = {
     { id: 'luc', name: 'Anh Lực', at: [-37, 44], look: LUC },
     { id: 'chi-do', name: 'Chị chèo đò', at: [-39, 44], look: { top: '#6E4A5A', bottom: '#2F2A26', hat: 'turban' } },
     { id: 'giu-trong', name: 'Người giữ trống', at: [-43.6, -10.6], rot: 1.2, look: { ...LINH_TAY_KHONG, top: '#7A2F2A' } },
+    { id: 'linh-ta', name: 'Người lính trẻ', at: [-38, 46], look: LINH_TAY_KHONG, hidden: true },
   ],
-  start: { trieu: 1, gio: 0, canh: 0, mac: 0, ra: 0, lua: 0, vua: 0, nonEm: 1, nonLuc: 0, nonTroi: 0 },
+  start: { cuuA: 0, cuuB: 0, lucRa: 0, vet: 0, nonTay: 0, trieu: 1, gio: 0, canh: 0, mac: 0, ra: 0, lua: 0, vua: 0, nonEm: 1, nonLuc: 0, nonTroi: 0 },
   build(kit, three, stage) {
     river(kit)
     const boat = sampan(kit, three, -8, 62)
@@ -772,6 +1264,31 @@ const tranDanh: Chapter = {
     for (const [x, z] of [[-53, -3], [-40, 16], [-40, 34], [39, -20], [39, 10], [39, 34]] as const) kit.flag(x, z, { color: '#A62C2B', h: 8 })
     const floating = wideHat(kit, three)
     kit.root.add(floating)
+    // Người bám ván chờ được vớt, và mảnh vỡ trôi sau trận
+    const lost = SAVED.map((s) => {
+      const g = kit.person(0, 0, s.look, { pose: 'kneel' })
+      const plank = kit.box(2.2, 0.16, 0.5, '#7a5b38')
+      kit.root.add(plank)
+      return { ...s, g, plank }
+    })
+    let docked = false
+    const wreck = new three.Group()
+    kit.root.add(wreck)
+    for (let i = 0; i < 34; i++) {
+      const a = kit.box(0.8 + (i % 4) * 0.5, 0.12, 0.26, i % 3 ? '#6b4a32' : '#8a6a42')
+      a.position.set(((i * 37) % 23) - 11.5, 0, -40 - ((i * 53) % 74))
+      a.rotation.y = i * 1.7
+      wreck.add(a)
+    }
+    for (const r of WRECKS) {
+      const mast = kit.cyl(0.16, 0.2, 4.6, '#5d4330', 8)
+      mast.rotation.set(0.5, 0, 0.7)
+      mast.position.set(r.x, -2, r.z)
+      const hull = kit.box(r.r * 1.7, 0.8, r.r * 0.9, '#4a3728')
+      hull.position.set(r.x, -0.5, r.z)
+      hull.rotation.set(0.12, r.z, 0.22)
+      wreck.add(mast, hull)
+    }
     return (t, dt, v) => {
       const tide = (v.trieu ?? 1) * HIGH
       kit.tide = tide
@@ -790,6 +1307,28 @@ const tranDanh: Chapter = {
         mate.position.x += (boat.position.x - 5 - mate.position.x) * Math.min(1, dt)
         mate.position.z = boat.position.z - 5
       }
+      // Thuyền anh Lực lao ra đầu tiên khi trống nổi
+      const lead = v.lucRa ?? 0
+      if (lead > 0) {
+        mate.position.set(mix(-12, -5, lead), tide, mix(-64, -38, lead))
+        mate.rotation.y = Math.atan2(7, 26)
+      }
+      mate.visible = (v.vet ?? 0) < 0.5
+      wreck.visible = (v.vet ?? 0) > 0.5
+      if (wreck.visible && !docked) {
+        docked = true
+        boat.position.set(0, tide, -37)
+        boat.rotation.set(0, PI, 0)
+      }
+      wreck.position.y = -0.62 + tide + Math.sin(t * 1.1) * 0.05
+      lost.forEach((s) => {
+        const k = smooth(v[s.key] ?? 0)
+        s.g.visible = s.plank.visible = wreck.visible
+        const on = boat.localToWorld(new three.Vector3(...s.seat))
+        s.g.position.set(mix(s.at[0], on.x, k), mix(-1.62 + tide + Math.sin(t * 1.7) * 0.06, on.y, k) + Math.sin(k * PI) * 0.4, mix(s.at[1], on.z, k))
+        s.g.rotation.y = k > 0.9 ? boat.rotation.y : t * 0.1
+        s.plank.position.set(s.at[0] + 0.3, -0.62 + tide + Math.sin(t * 1.7) * 0.05, s.at[1] + 0.5)
+      })
       const stuck = v.mac ?? 0
       ships.forEach((s) => {
         const water = -0.6 + tide
@@ -814,18 +1353,22 @@ const tranDanh: Chapter = {
       royal.position.set(-4, tide, mix(190, 132, v.vua ?? 0))
       royal.visible = (v.vua ?? 0) > 0.01
       floating.visible = (v.nonTroi ?? 0) > 0.01
-      floating.position.set(mix(-9.5, -11.4, v.nonTroi ?? 0), -0.52 + tide + Math.sin(t * 1.3) * 0.05, mix(-39, -44, v.nonTroi ?? 0))
+      floating.position.set(HAT_AT[0], -0.5 + tide + Math.sin(t * 1.3) * 0.05, HAT_AT[1])
       floating.rotation.set(Math.sin(t) * 0.08, t * 0.12, 0.1)
     }
   },
   ready(stage, three) {
     wearHat(stage, three, stage.people.get('luc')!, 'nonLuc')
     wearHat(stage, three, stage.player, 'nonEm', 0.06)
+    holdHat(stage, three, stage.player, 'nonTay', [0, 0.62, 0.36])
   },
+  things: [
+    { at: [-45.6, -3], label: 'mép đồi', action: 'Nhìn đoàn thuyền', line: { who: 'giu-trong', text: 'Buồm kín cả sông. Đừng sợ, ta đông hai bờ.' } },
+  ],
   steps: [
     {
       kind: 'film', board: {
-        em: { on: 'thuyen', seat: [0, -0.35, 2.1], rot: 0 }, 'chi-do': { on: 'thuyen', seat: [0, -0.3, -2] }, luc: { on: 'thuyen2', seat: [0, -0.3, -1.6] },
+        em: { on: 'thuyen', seat: [0, -0.35, 1.9], row: 'dam' }, 'chi-do': { on: 'thuyen', seat: [0, -0.3, -2], row: 'cheo' }, luc: { on: 'thuyen2', seat: [0, -0.3, -1.6], row: 'cheo' },
       },
       shots: [{ from: [-20, 5, 36], to: [-4, 7, 44], look: [0, 6, 100], seconds: 8 }],
     },
@@ -878,17 +1421,41 @@ const tranDanh: Chapter = {
       early: { who: 'giu-trong', text: 'Sớm quá! Cọc còn ngập, thuyền địch thoát ra biển mất.' },
       late: { who: 'giu-trong', text: 'Muộn rồi! Địch đã ra khỏi khúc sông.' },
     },
+    {
+      kind: 'work', goal: 'Nổi trống gọi quân hai bờ', set: { canh: 0 }, tween: 0.1, put: { em: { at: [-42.7, -7.63], rot: 1.4 } },
+      cam: { from: [-45.6, 9.9, -5.4], look: [-42.2, 8.5, -7.7] }, aim: [-42.2, 8.8, -7.5], work: { tool: 'dui', need: 6, word: 'Tùng!' },
+    },
     { kind: 'talk', set: { canh: 0 }, tween: 0.1, lines: [{ who: 'giu-trong', text: 'Nghe chưa? Hai bờ đang đáp lại trống của cháu đấy!' }], sound: 'trong' },
     {
-      kind: 'film', set: { canh: 0 }, tween: 0,
+      kind: 'film', show: ['luc'], set: { canh: 0, neo: -4 }, tween: 0,
       shots: [
         { from: [-27.4, 2.6, 13], to: [-26.8, 1.7, 9.5], look: [-21.5, 0.6, 0], seconds: 5, set: { trieu: 0.3, gio: 0.4 }, sound: 'nuoc' },
         { from: [-30, 6, 16], to: [-26, 5, 10], look: [-12, 0, -6], seconds: 6, set: { trieu: 0.06, mac: 1 }, caption: 'Nước rút', sound: 'go' },
+        { from: [-13, 3.6, -45], to: [-10, 3, -46], look: [-9.6, 0.8, -54], lookTo: [-5, 0.8, -38], seconds: 5, set: { lucRa: 1 }, line: { who: 'giu-trong', text: 'Thuyền đầu tiên kia, ai đội chiếc nón rộng thế?' }, sound: 'trong' },
         { from: [-34, 16, -40], to: [30, 14, -34], look: [0, 0, 6], seconds: 8, set: { ra: 1, trieu: 0, gio: 0.6 }, sound: 'trong' },
         { from: [30, 12, 20], to: [24, 15, 26], look: [0, 3, 62], seconds: 8, set: { lua: 1, gio: 0.75 }, sound: 'trong' },
         { from: [-14, 9, 62], to: [-10, 10, 72], look: [-3, 5, 140], seconds: 7, set: { vua: 1, gio: 0.88 }, line: { who: 'chim', text: 'Xa kia là thuyền của hai vua Trần, đến góp sức trận cuối.' }, sound: 'trong' },
         { from: [-34, 13, -52], to: [-28, 21, -58], look: [0, 0, 6], seconds: 8, set: { gio: 1 }, caption: 'Từ sáng tới chiều, sông Bạch Đằng giữ lại cả một đoàn thuyền.' },
-        { from: [-8.4, 1.3, -50], to: [-9.2, 0.9, -49], look: [-10, -0.2, -40], lookTo: [-11.6, -0.3, -43], seconds: 7.5, set: { nonTroi: 1 }, sound: 'nuoc' },
+      ],
+    },
+    {
+      kind: 'talk', show: ['chi-do'], hide: ['luc'], set: { vet: 1, nonTroi: 1, trieu: 0.12, lua: 1 }, tween: 0, board: { em: { on: 'thuyen', seat: [0, -0.35, 1.9], row: 'dam' } },
+      put: { em: { at: [-38, 38] } }, cam: { from: [4.4, 3.2, -44], look: [0, 0.4, -36.6] },
+      lines: [{ who: 'chi-do', text: 'Sông yên rồi. Mình đi vớt người thôi em.' }],
+    },
+    {
+      kind: 'row', goal: 'Chèo thuyền đi vớt người', boat: 'thuyen', from: [0, -37], rot: PI, area: { x: [-11, 11], z: [-112, -34] }, rocks: WRECKS,
+      spots: [
+        { at: SAVED[0]!.at, label: 'người bám ván', action: 'Kéo lên thuyền', work: { tool: 'keo', need: 3, word: 'Kéo lên', value: 'cuuA' }, set: { cuuA: 1 }, line: { who: 'linh-ta', text: 'Cảm ơn em. Thuyền cậu Lực lao lên đầu tiên...' } },
+        { at: SAVED[1]!.at, label: 'người lính Nguyên', action: 'Kéo lên thuyền', work: { tool: 'keo', need: 3, word: 'Kéo lên', value: 'cuuB' }, set: { cuuB: 1 }, line: { who: 'chi-do', text: 'Người bên kia cũng lạnh như mình. Kéo lên em!' } },
+        { at: HAT_AT, label: 'vật đang trôi', action: 'Nhặt lên', set: { nonTroi: 0, nonTay: 1 } },
+      ],
+    },
+    {
+      kind: 'film', set: { nonTroi: 0, nonTay: 1 }, tween: 0, board: { em: { on: 'thuyen', seat: [0, -0.35, 1.9], kneel: true } },
+      shots: [
+        { from: [-3.2, 1.8, -104.6], to: [-3.7, 1.5, -103.8], look: [-6, 0.5, -99], seconds: 6.5, sound: 'nuoc' },
+        { from: [2, 5, -112], to: [6, 10, -118], look: [-6, 0.4, -98], lookTo: [-3, 1, -60], seconds: 7, line: { who: 'chi-do', text: 'Mình mang nón về cho bác ấy nhé.' } },
       ],
     },
   ],
@@ -897,6 +1464,7 @@ const tranDanh: Chapter = {
 // ---------------------------------------------------------------- Hồi 5
 const NAY: V3 = [140, 0, 70]
 const ME_AT: XZ = [15.6, 18]
+const LINH_CAM = { from: [-7.8, 1.9, -5.8] as V3, look: [-5.2, 0.15, -9.2] as V3 }
 const lang5: Chapter = {
   id: 'quan-nuoc', title: 'Quán nước mở lại', when: 'Vài ngày sau trận đánh',
   brief: {
@@ -916,9 +1484,10 @@ const lang5: Chapter = {
     { id: 'ba-nuoc', name: 'Bà hàng nước', at: VILLAGE_PEOPLE_AT.ba, look: BA },
     { id: 'chu-do', name: 'Chú Đô', at: [4.6, -7.4], rot: -0.4, look: DO },
     { id: 'linh-nguyen', name: 'Người lính Nguyên trẻ', at: [-5.6, -9.4], rot: 0.9, look: NGUYEN, pose: 'kneel' },
+    { id: 'be-ti', name: 'Bé Tí', at: [-1.6, -1], rot: PI, look: TI, hidden: true },
     { id: 'me-luc', name: 'Mẹ Lực', at: ME_AT, rot: 0.1, look: ME, pose: 'kneel' },
   ],
-  start: { khoi0: 0, khoi1: 0, khoi2: 0, khoi3: 0, khoi4: 0, quan: 1, bat: 5, luoi: 0, nonTay: 1, nonMe: 0, nonEm: 0 },
+  start: { khoi0: 0, khoi1: 0, khoi2: 0, khoi3: 0, khoi4: 0, quan: 1, bat: 5, luoi: 0, nonTay: 0, nonLung: 1, nonMe: 0, nonEm: 0 },
   build(kit, three, stage) {
     const village5 = village(kit, three, stage)
     kit.crowd({ x: -12, z: 8, w: 8, d: 5 }, 9, DAN, { rot: 0.6 })
@@ -943,36 +1512,75 @@ const lang5: Chapter = {
     me.userData.still = true
     stage.people.get('linh-nguyen')!.userData.still = true
     wearHat(stage, three, player, 'nonEm', 0.06)
-    for (const [who, key, at] of [[player, 'nonTay', [0, 0.62, 0.36]], [me, 'nonMe', [0, 0.72, 0.5]]] as const) {
-      const hat = wideHat(kit, three)
-      hat.position.set(at[0], at[1], at[2])
-      who.add(hat)
-      kit.onTick(() => (hat.visible = (stage.v[key] ?? 0) > 0.5))
-    }
+    // Con chim gỗ trong tay bé Tí
+    const toy = new three.Group()
+    const body = kit.box(0.1, 0.1, 0.26, '#c99a5b')
+    const wing = kit.box(0.34, 0.03, 0.12, '#a9743c')
+    wing.position.y = 0.06
+    toy.add(body, wing)
+    toy.position.set(-0.14, 0.72, 0.3)
+    stage.people.get('be-ti')!.add(toy)
+    // Nón đeo sau lưng suốt lúc đi quanh làng
+    const back = wideHat(kit, three)
+    back.position.set(0, 0.78, -0.2)
+    back.rotation.x = -1.35
+    back.scale.setScalar(0.72)
+    player.add(back)
+    kit.onTick(() => (back.visible = (stage.v.nonLung ?? 0) > 0.5))
+    for (const [who, key, at] of [[player, 'nonTay', [0, 0.62, 0.36]], [me, 'nonMe', [0, 0.72, 0.5]]] as const) holdHat(stage, three, who, key, [...at] as V3)
   },
+  things: [
+    { at: [-6, 7.6], label: 'trống làng', action: 'Gõ trống làng', sound: 'trong', line: { who: 'ba-nuoc', text: 'Nghe trống lại nhớ hôm cả làng ra đi.' } },
+    { at: [15, 29.4], label: 'lũ trẻ', action: 'Vẫy lũ trẻ', line: { who: 'chu-do', text: 'Có tiếng trẻ con là làng sống lại rồi!' } },
+  ],
   steps: [
     {
       kind: 'film',
       shots: [
-        { from: [-20, 24, 44], to: [-22, 18, 38], look: [2, 0, -6], seconds: 5, set: { khoi1: 1, khoi2: 1 } },
-        { from: [-22, 18, 38], to: [2, 9, 40], look: [4, 1, 2], lookTo: [14, 2, 10], seconds: 6, set: { khoi3: 1, khoi4: 1 } },
+        { from: [-20, 24, 44], to: [-22, 18, 38], look: [2, 0, -6], seconds: 5, set: { khoi2: 1 } },
+        { from: [-22, 18, 38], to: [2, 9, 40], look: [4, 1, 2], lookTo: [14, 2, 10], seconds: 6, set: { khoi4: 1 } },
       ],
     },
     {
       kind: 'talk', at: 'ba-nuoc',
       lines: [
         { who: 'ba-nuoc', text: 'Bát này bà mời. Hôm ấy cháu canh khéo lắm.', set: { bat: 4 } },
+        { who: 'ba-nuoc', text: 'Lực nhắn bà nấu cho cháu bữa thật no.', if: 'uoc=an' },
+        { who: 'ba-nuoc', text: 'Lực bảo cháu thèm ngủ. Trưa nay ngủ ở đây nhé.', if: 'uoc=ngu' },
+        { who: 'ba-nuoc', text: 'Lực khoe cháu sắp đan lưới với mẹ nó đấy.', if: 'uoc=luoi' },
         { who: 'chu-do', text: 'Tướng thủy Ô Mã Nhi bị bắt sống! Ta lấy hơn bốn trăm thuyền!' },
       ],
     },
     {
       kind: 'talk', at: 'linh-nguyen',
       lines: [
-        { who: 'linh-nguyen', text: 'Tôi chỉ muốn về nhà.' },
+        { who: 'linh-nguyen', text: 'Tôi chỉ muốn về nhà.', cam: LINH_CAM },
         { who: 'ba-nuoc', text: 'Đói thì ngồi xuống ăn đã. Rồi hãy về.' },
       ],
     },
-    { kind: 'film', at: 'me-luc', shots: [{ from: [9, 5, 28], to: [10.6, 3.4, 24.5], look: [15.6, 1.4, 17], seconds: 3 }] },
+    {
+      kind: 'errand', goal: 'Bưng cơm cho người lính trẻ', home: { at: [3, -6.6], label: 'quán nước' },
+      spots: [{ at: [-4.7, -8.4], label: 'người lính trẻ', load: 'bat', action: 'Đưa bát cơm', line: { who: 'linh-nguyen', text: 'Cảm ơn em.' } }],
+    },
+    {
+      kind: 'talk', at: 'linh-nguyen',
+      lines: [
+        { who: 'linh-nguyen', text: 'Chiếc nón ấy! Anh ấy đã kéo tôi lên thuyền.', cam: LINH_CAM },
+        { who: 'linh-nguyen', text: 'Anh ấy đâu rồi? Tôi chưa kịp cảm ơn.', cam: LINH_CAM },
+      ],
+    },
+    { kind: 'film', shots: [{ from: [3.4, 2, -7.4], to: [2.8, 1.8, -7.9], look: [1.4, 1.05, -10.2], seconds: 5, set: { bat: 5 }, sound: 'nuoc' }] },
+    { kind: 'talk', at: 'be-ti', show: ['be-ti'], lines: [{ who: 'be-ti', text: 'Anh Lực hứa đẽo cho em con nữa mà.' }] },
+    {
+      kind: 'errand', goal: 'Giúp làng dựng lại nhà',
+      home: { at: [4, 13], label: 'đống rạ', leave: { who: 'chu-do', text: 'Gắng chút nữa, sắp tới nhà rồi!' } },
+      helper: { id: 'chu-do', then: [4.6, -7.4] },
+      spots: [
+        { at: [-10.6, 13], label: 'mái nhà dột', load: 'ra', action: 'Đặt bó rạ', work: { tool: 'phu', need: 4, word: 'Rải rạ', cover: '#d9b85e' }, set: { khoi1: 1 }, line: { who: 'chu-do', text: 'Có rạ mới, mưa không dột nữa.' } },
+        { at: [20, 1.4], label: 'nhà đang dựng', load: 'cot', action: 'Hạ cột xuống', work: { tool: 'cuoc', need: 5, word: 'Vun đất', cover: '#8d6b45', raise: true }, set: { khoi3: 1 }, line: { who: 'chu-do', text: 'Cột vững rồi. Nhóm bếp thôi!' } },
+      ],
+    },
+    { kind: 'film', at: 'me-luc', set: { nonTay: 1, nonLung: 0 }, tween: 0, shots: [{ from: [9, 5, 28], to: [10.6, 3.4, 24.5], look: [15.6, 1.4, 17], seconds: 3 }] },
     {
       kind: 'film', put: { em: { at: [14, 19.6], rot: 2.4 } },
       shots: [
@@ -981,7 +1589,7 @@ const lang5: Chapter = {
         { from: [12, 1.8, 22.4], to: [12.4, 1.7, 21.8], look: [14.4, 1, 19], seconds: 5, set: { nonMe: 0, nonEm: 1 } },
       ],
     },
-    { kind: 'talk', cam: { from: [11.6, 2.2, 22], look: [15.6, 1, 17.6] }, lines: [{ who: 'me-luc', text: 'Cầm đầu dây giúp bác. Còn năm mắt nữa thôi.' }] },
+    { kind: 'talk', cam: { from: [11.6, 2.2, 22], look: [15.6, 1, 17.6] }, lines: [{ who: 'me-luc', text: 'Kim này cháu vẫn giữ à? Mắt này ai dạy cháu?' }, { who: 'me-luc', text: 'Cầm đầu dây giúp bác. Còn năm mắt nữa thôi.' }] },
     {
       kind: 'panel', cam: { from: [17.4, 3.4, 23], look: [16.4, 0.2, 16.6] },
       panel: {
@@ -1069,8 +1677,8 @@ export const story: Story = {
   role: 'Em là em bé làng chài ven sông, rành con nước và chèo thuyền giỏi.',
   question: 'Một đội quân rất mạnh, vì sao lại thua một con sông?',
   map,
-  chapters: [lang1, vanDon, baiCoc, tranDanh, lang5],
-  ending: 'Có hạt thóc giấu đi, có người dò đá, có người vác gỗ, có người canh con nước.',
+  chapters: [lang1, vanDon, baiCoc, demCau, tranDanh, lang5],
+  ending: 'Có hạt thóc giấu đi, có người vác gỗ, có người tháo cầu trong đêm, có người canh con nước.',
   review: [
     {
       kind: 'order', title: 'Chuyện nào xảy ra trước?',
@@ -1110,6 +1718,7 @@ export const story: Story = {
     'quan-nuoc': { chapter: 'quan-nuoc', from: [9, 4.6, 1], look: [1, 1, -11], v: {} },
     'thuyen-gao': { chapter: 'van-don', from: [29, 9, -126], look: [50, 0, -146], v: { luong: 1, ra: 1, nghieng: 1, thoc: 1 } },
     'cam-coc': { chapter: 'rung-coc', from: [-34, 7, 22], look: [-19, 0.4, -10], v: { coc: 1, keo: 0.8 } },
+    'pha-cau': { chapter: 'pha-cau', from: [13, 5, -2], look: [-1, 1, -18], v: { sap: 0.42, lung: 1, ngua: 1 }, hide: ['luc', 'doi-truong', 'canh1', 'canh2', 'canh3'] },
     'nhu-dich': { chapter: 'nuoc-rut', from: [18, 11, 28], look: [-3, 2, 72], v: { trieu: 1, neo: 74, phao: 1 } },
     'con-nuoc': { ...tideShot, v: { trieu: 0.5 } },
     'nuoc-lon': { ...tideShot, v: { trieu: 1 } },

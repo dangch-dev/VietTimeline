@@ -34,7 +34,7 @@ Mỗi bản có đủ: yêu cầu cần đạt, tóm tắt, nhân vật, từng 
 | [938: Tấm biển chưa có tên](tu-chu/bach-dang-938.md) | Đứa trẻ giữ ngựa, con nuôi nhỏ tuổi nhất trong nhà Dương Đình Nghệ | Hơn nghìn năm người khác đặt tên cho mình. Làm sao để tự viết lấy tên? | 5 và 6, 7, 11, 1 | 5 |
 | [1010: Viên gạch đi xa](tu-chu/doi-do-1010.md) | Đứa trẻ học việc ở lò gạch kinh đô Hoa Lư, cháu của ông thợ gạch già | Nơi ở cũ vẫn yên ổn, vì sao phải rời đi? | 4 và 5, 7, 10 | 5 |
 | [1075 – 1077: Phiên chợ biên giới](tu-chu/chong-tong-1077.md) | Đứa trẻ vùng núi biên giới, theo mẹ buôn muối nên biết cả hai thứ tiếng | Làm sao thắng một cuộc chiến mà không phải đánh mãi? | 5, 7, 11 | 6 |
-| [1288: Con nước Bạch Đằng](tu-chu/bach-dang-1288.md) | Em bé làng chài ven sông Bạch Đằng, rành con nước, chèo thuyền giỏi | Một đội quân rất mạnh, vì sao lại thua một con sông? | 5 và 7, 11 | 5 |
+| [1288: Con nước Bạch Đằng](tu-chu/bach-dang-1288.md) | Em bé làng chài ven sông Bạch Đằng, rành con nước, chèo thuyền giỏi | Một đội quân rất mạnh, vì sao lại thua một con sông? | 5 và 7, 11 | 6 |
 | [1400: Chiếc cân của bà Xén](tu-chu/nha-ho-1400.md) | Đứa cháu theo bà bán hàng xén, giữ chiếc cân tay | Dám đổi mới nhiều điều như thế, vì sao nhà Hồ vẫn mất nước? | 7, 11, 10 | 6 |
 | [1418: Tiếng chuông voi Lam Sơn](tu-chu/lam-son-1418.md) | Đứa trẻ chăn trâu ở Lam Sơn, chạy nhanh, thuộc đường rừng, trở thành người đưa thư của nghĩa quân | Mấy trăm người đói trên núi, làm sao thắng được cả một đội quân lớn? | 5 và 7, 11, 2 và 4 | 6 |
 | [1460: Nghiên mực đi khắp nước](tu-chu/le-thanh-tong-1460.md) | Trẻ mài mực, chạy giấy cho thầy thư lại | Muốn cả nước chạy đều, chỉ có một ông vua giỏi thì đã đủ chưa? | 5 và 7, 11, 10, 4 | 6 |

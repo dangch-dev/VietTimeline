@@ -10,7 +10,7 @@ const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.split('=')
 const film = process.argv.includes('--phim')
 const id = arg('truyen') ?? 'bach-dang-1288'
 const phone = arg('may') === 'dien-thoai'
-const chapters = arg('hoi') ? [Number(arg('hoi')) - 1] : [0, 1, 2, 3, 4]
+const chapters = arg('hoi') ? [Number(arg('hoi')) - 1] : [0, 1, 2, 3, 4, 5]
 const OUT = 'tests/screenshots/truyen'
 mkdirSync(OUT, { recursive: true })
 
@@ -35,7 +35,7 @@ async function start() {
 
 const state = (page) => page.evaluate(() => {
   const d = window.__truyen?.debug()
-  return d && { chapter: d.chapter, mode: d.mode, index: d.index, kind: d.step?.kind, line: d.line?.text, near: d.near, panel: d.step?.panel, step: JSON.parse(JSON.stringify(d.step ?? null)), gameT: d.gameT, gap: d.gap, boat: d.boat, v: d.v, caption: d.caption }
+  return d && { chapter: d.chapter, mode: d.mode, index: d.index, kind: d.step?.kind, line: d.line?.text, near: d.near, panel: d.step?.panel, step: JSON.parse(JSON.stringify(d.step ?? null)), gameT: d.gameT, gap: d.gap, boat: d.boat, working: d.working, busy: d.hud.busy, carrying: d.hud.carrying, alert: d.alert, hiding: d.hiding, memory: d.memory, target: d.target, progress: d.hud.progress, extra: d.extra, v: d.v, caption: d.caption }
 })
 const btn = (page, name) => page.getByRole('button', { name, exact: true })
 
@@ -101,7 +101,7 @@ async function chapter(n) {
     while (true) {
       const s = await state(page)
       if (!s || s.mode === 'done' || s.chapter !== n) break
-      const key = `${s.index}|${s.mode}|${s.line ?? ''}|${s.caption}`
+      const key = `${s.index}|${s.mode}|${s.line ?? ''}|${s.caption}|${s.working}|${s.carrying ?? ''}|${s.kind === 'row' ? s.progress : s.kind === 'sneak' ? s.target : ''}`
       if (key !== last) {
         last = key
         stuck = Date.now()
@@ -110,12 +110,81 @@ async function chapter(n) {
           await snap(`${s.index}-${s.mode}-${s.kind}`)
         }
       }
-      if (Date.now() - stuck > 70000) throw Error(`đứng ở bước ${key}`)
+      if (Date.now() - stuck > 40000) throw Error(`đứng ở bước ${key}`)
       if (s.mode === 'film') {
         if (!film) await btn(page, 'Bỏ qua').click({ timeout: 800 }).catch(() => {})
         else await page.waitForTimeout(250)
       } else if (s.mode === 'talk' || s.mode === 'reply') await btn(page, 'Nghe tiếp').click({ timeout: 800 }).catch(() => {})
-      else if (s.mode === 'walk' || (s.mode === 'game' && s.kind === 'errand')) {
+      else if (s.mode === 'game' && s.working) {
+        // Việc tay chân: giữ nút tròn rồi thả, như người chơi. Nhát đầu thả sớm để thử nhát nhẹ.
+        const b = await page.locator('button.vong-tron').boundingBox({ timeout: 800 }).catch(() => null)
+        if (!b) continue
+        await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2)
+        await page.mouse.down()
+        await page.waitForTimeout(failed.has(`nhe-${s.index}`) ? 720 : 120)
+        failed.add(`nhe-${s.index}`)
+        await page.mouse.up()
+        await page.waitForTimeout(320)
+      } else if (s.mode === 'game' && s.busy) await page.waitForTimeout(80)
+      else if (s.carrying && !failed.has('dat')) {
+        // Đặt xuống giữa đường rồi nhấc lại.
+        failed.add('dat')
+        await page.waitForTimeout(500)
+        await btn(page, 'Đặt xuống').click({ timeout: 800 }).catch(() => {})
+        await page.waitForFunction(() => { const d = window.__truyen.debug(); return !d.hud.busy && !d.hud.carrying }, null, { timeout: 5000 })
+      } else if (s.extra && !failed.has(s.extra)) {
+        failed.add(s.extra)
+        await btn(page, s.extra).click({ timeout: 800 }).catch(() => {})
+      } else if (s.mode === 'game' && s.kind === 'sneak') {
+        if (!failed.has('len')) {
+          // Lần đầu cứ đứng giữa vệt đuốc, để thử lúc bị thấy.
+          failed.add('len')
+          await page.evaluate(() => new Promise((done) => {
+            const e = window.__truyen
+            const g = e.debug().guards[0]
+            const t0 = Date.now()
+            const tick = () => {
+              const d = e.debug()
+              if (d.note || Date.now() - t0 > 9000) return done()
+              const w = d.guards[0]
+              e.player.position.set(w.x + (w.dir || 1) * 2.5, e.player.position.y, w.z)
+              requestAnimationFrame(tick)
+            }
+            if (g) tick()
+            else done()
+          }))
+          const d = await state(page)
+          if (d.kind !== 'sneak') throw Error('bị thấy mà vẫn qua')
+        } else if (s.hiding || s.target !== 'chỗ nấp kế tiếp' || !failed.has(`di-${s.target}`)) {
+          // Đợi người canh ở quãng trước mặt đi ra xa rồi mới chạy.
+          await page.waitForFunction(() => {
+            const d = window.__truyen.debug()
+            if (d.step.kind !== 'sneak') return true
+            const g = d.guards.filter((x) => x.z < d.player[2] + 1).sort((a, b) => b.z - a.z)[0]
+            return !g || (Math.abs(g.x) > 2 && Math.sign(g.x) === g.dir) || d.mode !== 'game'
+          }, null, { timeout: 20000 })
+          await page.locator('button.bg-nhan').first().click({ timeout: 800 }).catch(() => {})
+          const z = s.target
+          await page.waitForFunction((k) => { const d = window.__truyen.debug(); return d.step.kind !== 'sneak' || d.hiding || d.target !== k }, z, { timeout: 6000 }).catch(() => {})
+          await page.waitForTimeout(700)
+        }
+      } else if (s.kind === 'row' && s.mode === 'game') {
+        if (!failed.has('row')) {
+          // Tự lái một đoạn bằng phím: bấm trái thì mũi quay sang trái.
+          failed.add('row')
+          const turn = () => page.evaluate(() => window.__truyen.stage.props.thuyen.rotation.y)
+          const a = await turn()
+          await page.keyboard.down('KeyA')
+          await page.keyboard.down('KeyW')
+          await page.waitForTimeout(700)
+          await snap('tu-lai')
+          await page.keyboard.up('KeyA')
+          await page.keyboard.up('KeyW')
+          if ((await turn()) <= a) throw Error('bấm trái mà thuyền không rẽ trái')
+        }
+        await page.locator('button.bg-nhan').first().click({ timeout: 800 }).catch(() => {})
+        await page.waitForTimeout(250)
+      } else if (s.mode === 'walk' || (s.mode === 'game' && s.kind === 'errand')) {
         await page.locator('button.bg-nhan').first().click({ timeout: 800 }).catch(() => {})
         await page.waitForTimeout(120)
       } else if (s.mode === 'choose') {
@@ -175,8 +244,12 @@ async function chapter(n) {
         }
       }
     }
+    if (n === 0 || n === 3) {
+      const m = await page.evaluate((x) => JSON.parse(localStorage.getItem(`viettimeline-nho-${x}`) ?? '{}'), id)
+      if (!m[n ? 'uoc' : 'dan']) throw Error('không nhớ câu em chọn')
+    }
     say(true, tag, `${Math.round((Date.now() - t0) / 1000)}s`)
-    if (n === 4) await review(page)
+    if (n === 5) await review(page)
   } catch (e) {
     await page.screenshot({ path: `${OUT}/ket-${n + 1}.png` })
     say(false, tag, `${last} :: ${e.message.split('\n')[0]}`)

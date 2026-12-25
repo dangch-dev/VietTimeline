@@ -11,7 +11,7 @@ const files = args.length ? all.filter((f) => args.some((a) => f.endsWith(a.repl
 if (!files.length) console.log('Không thấy file nào.')
 
 const SECTIONS = ['1. Cần học được gì', '2. Tóm tắt', '3. Nhân vật', '4. Kịch bản', '5. Đoạn phim', '6. Ôn bài', '7. Thật và hư cấu', '8. Cho giáo viên', '9. Cho người dựng game', '10. Nguồn']
-const CODES = ['ĐI', 'TÌM', 'MANG', 'CHỌN', 'XẾP', 'CANH', 'LÁI', 'NHỊP', 'GHÉP', 'NGẮM']
+const CODES = ['ĐI', 'TÌM', 'MANG', 'LÀM', 'CHỌN', 'XẾP', 'CANH', 'LÁI', 'NHỊP', 'GHÉP', 'NGẮM']
 const words = (s) => s.replace(/\([^)]*\)/g, ' ').match(/[\p{L}\p{N}]+/gu)?.length ?? 0
 
 let bad = 0
@@ -40,7 +40,7 @@ for (const file of files) {
     }
     if (bird > 2) errors.push(`${n}: Chim Lạc nói ${bird} câu, tối đa 2`)
   })
-  if (lines < 45 || lines > 80) errors.push(`có ${lines} câu thoại, cần 45–80`)
+  if (lines < 45 || lines > 120) errors.push(`có ${lines} câu thoại, cần 45–120`)
   if (speakers.size < 9) errors.push(`mới ${speakers.size} nhân vật có lời`)
   if (/mở cõi/i.test(text.split('## 8.')[0])) errors.push('dùng chữ "mở cõi"')
   const links = (text.split('## 10.')[1]?.match(/\]\(https?:/g) ?? []).length

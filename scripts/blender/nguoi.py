@@ -1,4 +1,4 @@
-"""Dựng nhân vật có xương và 6 cử động, xuất public/models/nguoi.glb.
+"""Dựng nhân vật có xương và 9 cử động, xuất public/models/nguoi.glb.
 
 blender -b --factory-startup -P scripts/blender/nguoi.py [-- anh_kiem_tra.png]
 Trục Blender: z lên, mặt nhìn về -Y, bên trái nhân vật là +X.
@@ -446,7 +446,48 @@ def quy(s):
     return d, (0, 0, 0), 0
 
 
-CLIPS = [("dung", dung, 96), ("di", di, 24), ("noi", noi, 72), ("reo", reo, 29), ("danh", danh, 38), ("quy", quy, 72)]
+RUN = [(-34, 16, 6), (-20, 40, -10), (2, 34, -20), (26, 18, 14), (20, 72, 34), (-12, 108, 18), (-46, 92, 4), (-52, 46, -2)]
+
+
+def chay(s):
+    c, q = math.cos(TAU * s), math.sin(TAU * s)
+    d = base()
+    for side, ph, sg in (("L", s, 1), ("R", s + .5, -1)):
+        t, k, f = cyc(RUN, ph)
+        d["thigh" + side], d["shin" + side], d["foot" + side] = (t, -1 * sg, 0), (max(4, k), 0, 0), (f, 0, 0)
+        w = c * sg
+        d["upperArm" + side] = (44 * w + 8, 9 * sg, 0)
+        d["foreArm" + side] = (-78 + 16 * w, 0, 6 * sg)
+    d.update(hips=(8, -2 * q, -9 * c), spine=(6, 2 * q, 8 * c), chest=(3, 0, 9 * c), neck=(-6, 0, -4 * c), head=(-8, 0, -4 * c))
+    return d, (.01 * q, 0, 0), .075 * max(0.0, math.cos(2 * TAU * (s - .44)))
+
+
+def cui(s):
+    a = math.sin(TAU * s)
+    d = base()
+    d.update(hips=(26, 0, 0), spine=(14 + a, 0, 0), chest=(12 - a, 0, 0), neck=(-14, 0, 0), head=(-10, 0, 2 * a))
+    both(d, "thigh", (-112, -14, 0))
+    both(d, "shin", (112, 0, 0))
+    both(d, "foot", (-26, 6, 0))
+    both(d, "upperArm", (-52 - a, 4, 0))
+    both(d, "foreArm", (-14, 0, 0))
+    return d, (0, 0, 0), 0
+
+
+def ngoi(s):
+    a = math.sin(TAU * s)
+    d = base()
+    d.update(hips=(4, 0, 0), spine=(4 + a, 0, 0), chest=(2 - a, 0, 0), neck=(1, 0, 0), head=(-2, 0, 4 * a))
+    both(d, "thigh", (-84, -9, 0))
+    both(d, "shin", (62, 0, 0))
+    both(d, "foot", (18, 4, 0))
+    both(d, "upperArm", (-26 - a, 5, 0))
+    both(d, "foreArm", (-44, 0, -8))
+    return d, (0, 0, 0), 0
+
+
+CLIPS = [("dung", dung, 96), ("di", di, 24), ("noi", noi, 72), ("reo", reo, 29), ("danh", danh, 38), ("quy", quy, 72),
+         ("chay", chay, 16), ("cui", cui, 72), ("ngoi", ngoi, 72)]
 arm.animation_data_create()
 tracks = {}
 for name, fn, n in CLIPS:
@@ -493,7 +534,8 @@ print("TRI", tri, "SIZE", os.path.getsize(OUT))
 if PREVIEW:
     dg = bpy.context.evaluated_depsgraph_get()
     shots = [("dung", 0, 0, 0), ("dung", 24, 1, 35), ("di", 0, 1, 80), ("di", 6, 0, 80), ("di", 15, 1, 40), ("noi", 40, 1, 25),
-             ("reo", 7, 0, 0), ("reo", 21, 0, 30), ("danh", 0, 0, 50), ("danh", 10, 0, 80), ("quy", 10, 1, 40), ("quy", 10, 0, 80), ("dung", 0, 1, 180)]
+             ("reo", 7, 0, 0), ("reo", 21, 0, 30), ("danh", 0, 0, 50), ("danh", 10, 0, 80), ("quy", 10, 1, 40), ("quy", 10, 0, 80), ("dung", 0, 1, 180),
+             ("chay", 0, 0, 80), ("chay", 4, 0, 80), ("chay", 8, 0, 80), ("chay", 12, 0, 40), ("cui", 0, 0, 80), ("cui", 0, 0, 30), ("ngoi", 0, 0, 80)]
     for i, (clip, fr, lng, yaw) in enumerate(shots):
         for k, tr in tracks.items():
             tr.mute = k != clip

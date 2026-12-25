@@ -6,7 +6,7 @@ Mỗi mốc lịch sử là một câu chuyện nhiều hồi. Học sinh nhập
 - **4–6 hồi.** Trả lời lần lượt: Vì sao xảy ra? Chuẩn bị ra sao? Diễn ra thế nào? Kết quả gì? Để lại gì hôm nay?
 - Không phải mốc nào cũng là trận đánh. Mốc cải cách, văn hóa, kinh tế kể qua đời sống của người dân trước và sau thay đổi. Phải có mâu thuẫn, lựa chọn, hậu quả.
 - **10–18 nhân vật** cả câu chuyện, mỗi hồi 3–5 người. Có 2–3 nhân vật đi suốt để người chơi thương và nhớ. Sau biến cố phải gặp lại họ.
-- **45–80 câu thoại** cả câu chuyện. Mỗi câu **tối đa 14 từ**, mỗi lượt nói tối đa 3 câu.
+- **45–120 câu thoại** cả câu chuyện, tính cả các câu đáp theo lựa chọn (mỗi lần chơi chỉ nghe một nhánh). Mỗi câu **tối đa 14 từ**, mỗi lượt nói tối đa 3 câu.
 - Mỗi hồi có **một việc chính** cho người chơi làm và **một khung hình lớn** đáng nhớ.
 - **Chim Lạc** bằng đồng là bạn dẫn đường, có mặt trong mọi câu chuyện. Chỉ chim được nói bằng giọng người thời nay (giải thích từ khó, nêu năm, nói điều người trong cảnh chưa thể biết). Mỗi hồi tối đa 2 câu.
 
@@ -15,7 +15,8 @@ Mỗi mốc lịch sử là một câu chuyện nhiều hồi. Học sinh nhập
 |---|---|---|
 | ĐI | Đi theo, dẫn đường, đưa người | Dắt đoàn sơ tán qua cầu |
 | TÌM | Tìm vật hoặc người trong cảnh | Tìm 3 dấu mực nước |
-| MANG | Mang vật tới đúng chỗ | Gánh thóc ra hầm |
+| MANG | Mang vật tới đúng chỗ. Ghi rõ cách mang (xem bảng dưới) | Khiêng sọt thóc ra hầm |
+| LÀM | Việc tay chân, bấm từng nhát | Đẽo cọc, vun lá, nện cọc, đánh trống |
 | CHỌN | Chọn một trong 2–3 cách, thấy ngay hậu quả | Chọn chỗ đóng cọc |
 | XẾP | Xếp đúng thứ tự | Xếp 4 bước của kế hoạch |
 | CANH | Bấm đúng thời điểm | Đợi triều rút rồi đánh trống |
@@ -23,6 +24,22 @@ Mỗi mốc lịch sử là một câu chuyện nhiều hồi. Học sinh nhập
 | NHỊP | Bấm theo nhịp | Trống trận, hò kéo gỗ |
 | GHÉP | Ghép các mảnh | Ghép hoa văn, bản đồ, chiếu chỉ |
 | NGẮM | Leo lên cao, nhìn, chỉ ra điểm | Đếm thuyền từ vọng gác |
+
+**Cách mang** (game có sẵn hoạt ảnh, đi chậm lại theo sức nặng, đặt xuống nghỉ được): `gio` ôm giỏ, `cui` ôm bó củi, `bat` bưng bát, `bao` vác bao, `ra` vác bó rạ, `day` khoác cuộn dây, `ganh` gánh hai thúng, `nuoc` gánh nước, `khieng` hai người khiêng sọt, `coc` hai người khiêng cọc nhọn, `cot` hai người khiêng cột nhà.
+
+**Việc tay chân** (3–6 nhát mỗi việc): `vo` nện vồ (giữ lấy đà rồi thả), `riu` đẽo, chặt, `cuoc` cuốc, `bua` đóng búa, `dui` đánh trống, `mo` gõ mõ, `keo` kéo dây, `day` đẩy, `phu` vun, phủ, bới, `quat` quạt bếp, `non` phất nón, phất cờ.
+
+**Chèo thuyền:** `cheo` đứng chèo hai mái, `dam` ngồi chèo mái dầm, `sao` cầm sào dò đáy. Rẽ trái thì mái phải đẩy mạnh, rẽ phải thì mái trái đẩy mạnh.
+
+**Độ sâu mỗi hồi:** 2–4 việc nối nhau thành một chuỗi có lí do (có đồ mới làm được, làm xong thì cảnh đổi), không lặp cùng một cách mang trong một hồi. Mỗi hồi có 1–3 thứ "chạm cho vui", mỗi thứ một câu ngắn.
+
+**Độ sâu cốt truyện:**
+- 2–4 "sợi dây" đi qua nhiều hồi: một đồ vật, một lời hứa, một người gặp lại. Gieo ở hồi đầu, trả ở hồi cuối.
+- 1–2 lần em **tự chọn câu nói** (không có đúng sai). Hồi sau phải có người nhắc lại đúng câu ấy. Trong mã: bước `choose` có `key`, mỗi lựa chọn có `id`, câu nhắc lại khai `if: 'key=id'`; ai vào thẳng hồi sau thì câu ấy được bỏ qua, nên đoạn thoại vẫn phải trọn nghĩa khi thiếu nó.
+- Cảnh xúc động nhất phải do em tự làm (tự nhặt, tự kéo, tự đưa), không để thành đoạn phim ngồi xem.
+- Có ít nhất một hồi đổi nhịp: đêm, im lặng, hồi hộp, hoặc nghỉ chân trò chuyện.
+
+**Các việc lớn máy có sẵn thêm:** `sneak` lẻn qua lính canh theo bụi cây, `row` tự lái thuyền tới từng chỗ, `errand` có `find` là đi tìm người hoặc vật, `follow` cho một người chạy theo sau em.
 
 - Làm sai không thua, không mất điểm: nhân vật nhắc nhẹ rồi cho làm lại. Lựa chọn trái lịch sử thì cho thấy hậu quả trong vài giây rồi quay lại.
 - Người chơi không trực tiếp đâm chém, bắn người. Vai của em là đưa tin, chèo thuyền, đánh trống, cứu người, dựng, tìm.

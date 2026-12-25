@@ -5,7 +5,8 @@ import { buildEnvironment, growGrass } from './environment'
 import { Kit } from './kit'
 import { getQuality, markSlow, type Quality } from './quality'
 import { polish, version, type Polished } from './refine'
-import type { Npc, WorldAnimation, WorldSpec } from './types'
+import { PathFinder } from './path'
+import type { Npc, WorldAnimation, WorldSpec, XZ } from './types'
 
 export type Phase = 'intro' | 'walk' | 'talk' | 'finale' | 'end'
 
@@ -24,7 +25,9 @@ export interface Options {
 }
 
 export const TALK = 3.4
-const SPEED = 6.4
+/** Mét mỗi giây: đi thường, và khi giữ Shift hoặc tự đi xa. */
+const JOG = 5.6
+const RUN = 8.4
 export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -54,9 +57,22 @@ export class WorldEngine {
   protected goal: THREE.Vector3 | null = null
   protected goalNpc: string | null = null
   protected stuck = 0
+  /** Các điểm phải đi qua để vòng tránh vật cản, tính một lần khi đặt đích. */
+  protected path: XZ[] = []
+  private finder: PathFinder | null = null
+  /** Cần điều khiển trên màn cảm ứng, mỗi trục -1 tới 1. */
+  protected stick = { x: 0, y: 0 }
+  protected vel = { x: 0, z: 0 }
+  /** Người đang khiêng cùng, không tính là vật cản. */
+  protected ghost: string | null = null
+  /** Người đang chạy theo sau, cũng không tính là vật cản. */
+  protected mate: string | null = null
+  private lastDrag = -9
   protected yaw = 0
   protected pitch = 0.3
   protected dist = 8.5
+  /** Máy quay nhìn vào điểm cao chừng này so với chân người chơi. */
+  protected eye = 1.9
   protected look = new THREE.Vector3()
   protected t = 0
   protected phaseT = 0
@@ -206,9 +222,25 @@ export class WorldEngine {
     if (!n || this.state.phase !== 'walk') return
     // Bấm dồn khi đang đi: giữ nguyên bộ đếm kẹt, nếu không sẽ kẹt mãi.
     if (this.goal && this.goalNpc === n.id) return
-    this.goalNpc = n.id
-    this.goal = new THREE.Vector3(n.at[0], 0, n.at[1])
+    this.goTo(n.at[0], n.at[1], n.id)
+  }
+
+  /** Đặt đích và tìm đường vòng qua nhà cửa, cây cối. */
+  protected goTo(x: number, z: number, npc: string | null = null) {
+    this.goalNpc = npc
+    this.goal = new THREE.Vector3(x, 0, z)
     this.stuck = 0
+    this.finder ??= new PathFinder(this.spec.bounds ?? 45, (a, b) => this.open(a, b))
+    const p = this.player.position
+    this.path = this.finder.find([p.x, p.z], [x, z], npc ? TALK - 0.9 : 0.4)
+  }
+
+  /** Cần tròn trên màn cảm ứng. */
+  tilt(x: number, y: number) {
+    this.stick = { x, y }
+    if (Math.hypot(x, y) < 0.12) return
+    this.goal = null
+    this.goalNpc = null
   }
 
   talk() {
@@ -251,13 +283,15 @@ export class WorldEngine {
   press(key: string, on: boolean) {
     if (on) {
       this.keys.add(key)
+      // Giữ Shift chỉ đổi tốc độ, không bỏ dở đích đang đi.
+      if (key === 'run') return
       this.goal = null
       this.goalNpc = null
     } else this.keys.delete(key)
   }
 
   protected bindInput() {
-    const MAP: Record<string, string> = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' }
+    const MAP: Record<string, string> = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right', ShiftLeft: 'run', ShiftRight: 'run' }
     const on = <K extends keyof WindowEventMap>(type: K, fn: (e: WindowEventMap[K]) => void) => {
       addEventListener(type, fn)
       this.off.push(() => removeEventListener(type, fn))
@@ -281,6 +315,7 @@ export class WorldEngine {
       const dx = e.clientX - this.drag.x
       const dy = e.clientY - this.drag.y
       this.drag = { x: e.clientX, y: e.clientY, moved: this.drag.moved + Math.abs(dx) + Math.abs(dy) }
+      this.lastDrag = this.t
       this.yaw -= dx * 0.005
       this.pitch = Math.min(0.95, Math.max(0.06, this.pitch + dy * 0.004))
     }
@@ -305,16 +340,12 @@ export class WorldEngine {
       const d = ray.ray.distanceToPoint(n.body.position.clone().setY(n.body.position.y + 1.2))
       if (d < 1.1 && (!best || d < best.d)) best = { id, d }
     }
-    this.stuck = 0
     if (best) {
-      this.goalNpc = best.id
-      this.goal = this.npcs.get(best.id)!.body.position.clone()
-      return
+      const at = this.npcs.get(best.id)!.body.position
+      return this.goTo(at.x, at.z, best.id)
     }
     const hit = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -this.player.position.y), new THREE.Vector3())
-    if (!hit) return
-    this.goalNpc = null
-    this.goal = hit
+    if (hit) this.goTo(hit.x, hit.z)
   }
 
   protected resize() {
@@ -328,62 +359,86 @@ export class WorldEngine {
     this.print?.resize()
   }
 
+  /** Tốc độ tối đa lúc này. Truyện hạ xuống khi đang mang đồ. */
+  protected topSpeed(left: number): number {
+    return this.keys.has('run') || left > 9 ? RUN : JOG
+  }
+
   protected move(dt: number) {
     const p = this.player.position
     let dx = 0
     let dz = 0
-    if (this.keys.size) {
+    let left = 0
+    const v = Math.max(-1, Math.min(1, (this.keys.has('up') ? 1 : 0) - (this.keys.has('down') ? 1 : 0) + this.stick.y))
+    const h = Math.max(-1, Math.min(1, (this.keys.has('right') ? 1 : 0) - (this.keys.has('left') ? 1 : 0) + this.stick.x))
+    const hands = Math.hypot(v, h) > 0.12
+    if (hands) {
       const fx = -Math.sin(this.yaw)
       const fz = -Math.cos(this.yaw)
-      const v = (this.keys.has('up') ? 1 : 0) - (this.keys.has('down') ? 1 : 0)
-      const h = (this.keys.has('right') ? 1 : 0) - (this.keys.has('left') ? 1 : 0)
       dx = fx * v - fz * h
       dz = fz * v + fx * h
+      // Rẽ thì máy quay từ từ quay theo, trừ khi người chơi vừa tự xoay.
+      if (!this.drag && this.t - this.lastDrag > 1.4) this.yaw -= h * dt * 0.75
     } else if (this.goal) {
-      dx = this.goal.x - p.x
-      dz = this.goal.z - p.z
-      if (Math.hypot(dx, dz) < (this.goalNpc ? TALK - 0.9 : 0.3)) {
+      left = Math.hypot(this.goal.x - p.x, this.goal.z - p.z)
+      if (left < (this.goalNpc ? TALK - 0.9 : 0.35)) {
         const arrived = this.goalNpc
         this.goal = null
         this.goalNpc = null
+        this.path = []
         if (arrived) {
+          this.vel.x = this.vel.z = 0
           this.arrived(arrived)
+          return
         }
-        return
+      } else {
+        while (this.path.length && Math.hypot(this.path[0]![0] - p.x, this.path[0]![1] - p.z) < 0.6) this.path.shift()
+        const [x, z] = this.path[0] ?? [this.goal.x, this.goal.z]
+        dx = x - p.x
+        dz = z - p.z
       }
     }
     const len = Math.hypot(dx, dz)
+    const top = len > 0.01 ? this.topSpeed(left) * (hands ? Math.min(1, len) : 1) : 0
+    // Lấy đà rồi mới nhanh, buông phím thì chững lại thay vì đứng khựng.
+    const k = 1 - Math.exp(-dt * (len > 0.01 ? 9 : 13))
+    this.vel.x += ((len > 0.01 ? (dx / len) * top : 0) - this.vel.x) * k
+    this.vel.z += ((len > 0.01 ? (dz / len) * top : 0) - this.vel.z) * k
+    const speed = Math.hypot(this.vel.x, this.vel.z)
     const legs = (this.player.userData.legs ?? []) as THREE.Object3D[]
     const arms = (this.player.userData.arms ?? []) as THREE.Object3D[]
-    const swing = len > 0.01 ? Math.sin(this.t * 10) * 0.65 : 0
+    const swing = speed > 0.3 ? Math.sin(this.t * 10) * 0.65 : 0
     legs.forEach((l, i) => (l.rotation.x = i ? -swing : swing))
     arms.forEach((a, i) => (a.rotation.x = i ? swing * 0.7 : -swing * 0.7))
-    if (len < 0.01) return
+    if (speed < 0.08) return
 
-    const step = Math.min(SPEED * dt, this.goal ? len : Infinity)
-    const heading = Math.atan2(dx, dz)
+    const step = speed * dt
+    const heading = Math.atan2(this.vel.x, this.vel.z)
     const before = p.clone()
-    // Đi thẳng, nếu vướng thì lách dần sang hai bên.
-    for (const turn of [0, 0.6, -0.6, 1.2, -1.2]) {
-      const x = p.x + Math.sin(heading + turn) * step
-      const z = p.z + Math.cos(heading + turn) * step
-      if (this.free(x, z)) {
-        p.x = x
-        p.z = z
-        break
-      }
-      if (this.keys.size && Math.abs(turn) >= 0.6 && turn < 0) break
+    // Đi thẳng, nếu vướng thì trượt dọc theo vật cản.
+    let went = false
+    for (const turn of [0, 0.35, -0.35, 0.75, -0.75, 1.2, -1.2]) {
+      const s = step * Math.cos(turn)
+      const x = p.x + Math.sin(heading + turn) * s
+      const z = p.z + Math.cos(heading + turn) * s
+      if (!this.free(x, z)) continue
+      p.x = x
+      p.z = z
+      went = true
+      break
     }
+    if (!went) this.vel.x = this.vel.z = 0
     p.y += (this.kit.standY(p.x, p.z) - p.y) * Math.min(1, dt * 12)
-    const turnTo = Math.atan2(Math.sin(heading - this.player.rotation.y), Math.cos(heading - this.player.rotation.y))
-    this.player.rotation.y += turnTo * Math.min(1, dt * 10)
+    const face = len > 0.01 ? Math.atan2(dx, dz) : heading
+    const turnTo = Math.atan2(Math.sin(face - this.player.rotation.y), Math.cos(face - this.player.rotation.y))
+    this.player.rotation.y += turnTo * Math.min(1, dt * 11)
 
     if (this.goal) {
       // Camera từ từ quay theo hướng tự đi.
       const want = Math.atan2(-dx, -dz)
       const d = Math.atan2(Math.sin(want - this.yaw), Math.cos(want - this.yaw))
       if (!this.drag) this.yaw += d * Math.min(1, dt * 1.6)
-      this.stuck = before.distanceTo(p) < step * 0.35 ? this.stuck + dt : Math.max(0, this.stuck - dt * 0.5)
+      this.stuck = before.distanceTo(p) < step * 0.3 || !went ? this.stuck + dt : Math.max(0, this.stuck - dt * 0.5)
       if (this.stuck > 0.9) this.hopToGoal()
     }
   }
@@ -401,6 +456,7 @@ export class WorldEngine {
   protected hopToGoal() {
     const g = this.goal!
     this.stuck = 0
+    this.path = []
     for (let r = 1.8; r < 5; r += 0.6)
       for (let a = 0; a < 6.28; a += 0.5) {
         const x = g.x + Math.sin(a) * r
@@ -413,11 +469,20 @@ export class WorldEngine {
     this.goal = null
   }
 
-  protected free(x: number, z: number) {
+  /** Trong bản đồ và trên mặt đất đi được. */
+  private dry(x: number, z: number) {
     const b = this.spec.bounds ?? 45
-    if (Math.abs(x) > b || Math.abs(z) > b) return false
-    if (this.kit.standY(x, z) < (this.spec.terrain?.minY ?? -0.45)) return false
-    for (const n of this.npcs.values()) if (n.body.visible && Math.hypot(x - n.body.position.x, z - n.body.position.z) < 0.9) return false
+    return Math.abs(x) <= b && Math.abs(z) <= b && this.kit.standY(x, z) >= (this.spec.terrain?.minY ?? -0.45)
+  }
+
+  /** Ô trống để tìm đường, chừa rộng hơn một chút so với lúc đi thật. */
+  private open(x: number, z: number) {
+    return this.dry(x, z) && !this.kit.blockers.some((c) => Math.hypot(x - c.x, z - c.z) < c.r + 0.5)
+  }
+
+  protected free(x: number, z: number) {
+    if (!this.dry(x, z)) return false
+    for (const n of this.npcs.values()) if (n.body.visible && n.spec.id !== this.ghost && n.spec.id !== this.mate && Math.hypot(x - n.body.position.x, z - n.body.position.z) < 0.9) return false
     const p = this.player.position
     return !this.kit.blockers.some((c) => {
       const d = Math.hypot(x - c.x, z - c.z)
@@ -544,7 +609,7 @@ export class WorldEngine {
     const cp = Math.cos(this.pitch) * this.dist
     return {
       want: new THREE.Vector3(p.x + Math.sin(this.yaw) * cp, p.y + 1.4 + Math.sin(this.pitch) * this.dist, p.z + Math.cos(this.yaw) * cp),
-      look: new THREE.Vector3(p.x, p.y + 1.9, p.z),
+      look: new THREE.Vector3(p.x, p.y + this.eye, p.z),
     }
   }
 

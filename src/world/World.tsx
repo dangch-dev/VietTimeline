@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Hud } from '../components/Hud'
+import { Stick } from './Stick'
 import { Notebook } from '../components/Notebook'
 import { themeStyle } from '../components/theme'
 import { eventById, events, themeOf } from '../content'
@@ -192,9 +193,10 @@ export default function World({ event, onExit, onGo, still = null }: Props) {
                 <span className="tabular-nums">
                   Đã gặp {state.met.length}/{spec.npcs.length}.
                 </span>{' '}
-                <span className="pointer-coarse:hidden">Đi bằng WASD hoặc phím mũi tên, kéo chuột để nhìn quanh.</span>
-                <span className="hidden pointer-coarse:inline">Chạm để đi, kéo để nhìn quanh.</span>
+                <span className="pointer-coarse:hidden">WASD để đi, giữ Shift để chạy, kéo chuột để nhìn quanh.</span>
+                <span className="hidden pointer-coarse:inline">Kéo cần tròn hoặc chạm để đi.</span>
               </p>
+              <Stick onTilt={(x, y) => engine.current?.tilt(x, y)} />
             </div>
           )}
 

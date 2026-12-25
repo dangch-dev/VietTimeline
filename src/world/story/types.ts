@@ -2,6 +2,9 @@ import type * as THREE from 'three'
 import type { Kit } from '../kit'
 import type { Cue } from '../sound'
 import type { Look, Npc, WorldSpec, XZ } from '../types'
+import type { LoadKind } from './carry'
+import type { RowKind } from './rowing'
+import type { Work } from './work'
 
 /** Lớp lớn học thêm phần của lớp nhỏ. */
 export type V3 = [number, number, number]
@@ -36,6 +39,8 @@ export interface Line {
   text: string
   /** Lời của người có thật: ghi rõ sách nào chép. */
   source?: string
+  /** Chỉ nói khi em từng chọn câu ấy: 'uoc=an'. '!uoc' là chưa chọn gì. */
+  if?: string
   set?: Values
   cam?: Cam
 }
@@ -54,9 +59,34 @@ export interface PickPanel extends Panel { kind: 'pick'; options: { text: string
 export interface CardPanel extends Panel { kind: 'card'; text: string; question?: string; source?: string }
 export type AnyPanel = OrderPanel | SortPanel | PickPanel | CardPanel
 
-export interface Seat { on: string; seat: V3; rot?: number; kneel?: boolean }
+/** `row`: người này chèo; mái chèo tự khua đúng bên theo hướng rẽ của thuyền. */
+export interface Seat { on: string; seat: V3; rot?: number; kneel?: boolean; row?: RowKind }
+
+/** Vật hoặc người chạm vào cho vui, không bắt buộc. Lời hiện thành một câu ngắn. */
+export interface Thing { at: string | XZ; label: string; action: string; line: Line; sound?: Cue; set?: Values }
+
+export interface Spot {
+  at: XZ
+  label: string
+  /** Chữ trên nút khi tới nơi. */
+  action: string
+  line?: Line
+  set?: Values
+  /** Món phải mang tới đây, lấy ở `home`. */
+  load?: LoadKind
+  /** Tên món, nếu khác tên mặc định. */
+  item?: string
+  /** Việc tay chân phải làm ở đây sau khi đặt đồ. */
+  work?: Work
+  /** Chỗ đứng làm, khi phải đứng đúng một phía (mặt trống, đầu cọc). */
+  stand?: { at: XZ; rot: number; aim?: XZ }
+}
 
 interface Base {
+  /** Bỏ qua cả bước khi điều kiện không đúng, viết như ở `Line.if`. */
+  if?: string
+  /** Người chạy theo sau em từ bước này; null là thôi theo. */
+  follow?: string | null
   /** Đi tới người này (hoặc chỗ này) rồi mới bắt đầu. */
   at?: string | XZ
   /** Chữ trên nút khi đi tới một chỗ. */
@@ -76,21 +106,58 @@ interface Base {
   sound?: Cue
 }
 
-export interface Option { text: string; right?: boolean; reply: Line; look?: Cam; film?: Shot[] }
+/** Lính canh đi qua đi lại, vệt sáng trên đất là chỗ người ấy nhìn thấy. */
+export interface Watcher { id: string; walk: [XZ, XZ]; pace: number; reach: number; /** Nửa góc nhìn, radian. */ half: number }
+
+export interface Option { /** Tên để nhớ, khi bước có `key`. */ id?: string; text: string; right?: boolean; reply: Line; look?: Cam; film?: Shot[] }
 
 export type Step = Base &
   (
     | { kind: 'film'; shots: Shot[] }
     | { kind: 'talk'; lines: Line[] }
-    | { kind: 'choose'; question: string; options: Option[] }
+    | { kind: 'choose'; question: string; options: Option[]; /** Nhớ câu em chọn dưới tên này. */ key?: string }
     | {
         /** Đi tới vài chỗ, có thể gánh đồ từ `home` tới đó. */
         kind: 'errand'
         goal: string
-        home?: { at: XZ; label: string }
-        /** Người gánh cùng chuyến đầu, rồi đi tới `then`. */
+        /** Nơi để đồ. Có `home` thì làm lần lượt theo thứ tự `spots`; `leave` là lời nhắc khi đặt đồ giữa đường. */
+        home?: { at: XZ; label: string; leave?: Line }
+        /** Người khiêng cùng món hai người, xong thì đi tới `then`. */
         helper?: { id: string; then: XZ }
-        spots: { at: XZ; label: string; action: string; line?: Line; set?: Values }[]
+        spots: Spot[]
+        /** Đi tìm: tới đúng chỗ thứ mấy thì xong, các chỗ khác chỉ nghe gợi ý. */
+        find?: number
+      }
+    | {
+        /** Lẻn qua lính canh, từ chỗ nấp này sang chỗ nấp kia rồi tới `to`. */
+        kind: 'sneak'
+        goal: string
+        to: XZ
+        label: string
+        action: string
+        covers: { at: XZ; r: number }[]
+        watchers: Watcher[]
+        seen: Line
+      }
+    | {
+        /** Tự lái thuyền tới từng chỗ, làm lần lượt. */
+        kind: 'row'
+        goal: string
+        boat: string
+        from: XZ
+        rot: number
+        /** Giới hạn trên sông: x và z nhỏ nhất, lớn nhất. */
+        area: { x: [number, number]; z: [number, number] }
+        rocks?: { x: number; z: number; r: number }[]
+        spots: Spot[]
+      }
+    | {
+        /** Làm tại chỗ, không phải đi: phất nón, nện cọc, đánh trống. */
+        kind: 'work'
+        goal: string
+        work: Work
+        /** Chỗ nhát rơi xuống. */
+        aim?: V3
       }
     | {
         /** Lái thuyền xuôi về -z. */
@@ -111,7 +178,7 @@ export type Step = Base &
         limit?: number
         late?: Line
       }
-    | { kind: 'rhythm'; goal: string; word: string; need: number; period: number; value: string; miss: Line }
+    | { kind: 'rhythm'; goal: string; word: string; need: number; period: number; value: string; miss: Line; /** Những người cùng kéo dây theo nhịp. */ pull?: string[] }
     | {
         /** Canh đúng lúc. `value` chạy từ 1 về 0. */
         kind: 'watch'
@@ -171,6 +238,7 @@ export interface Chapter {
   /** Chạy một lần sau khi đã có đủ người. */
   ready?(stage: Stage, three: typeof THREE): void
   steps: Step[]
+  things?: Thing[]
 }
 
 export interface Story {
